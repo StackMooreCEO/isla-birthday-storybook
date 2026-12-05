@@ -2290,7 +2290,7 @@ const once = (k, fn) => { if (!flag(k)) { setFlag(k); fn(); return true; } retur
 ===================================================================== */
 function setTitle(lines, sub) {
   $('#title').classList.toggle('solo', lines.length === 1);
-  let html = '<h1>';
+  let html = '<h1 aria-label="' + lines.map(l => l.t).join(' ') + '">';
   lines.forEach((ln, li) => {
     html += '<div class="' + (ln.cls || '') + '">';
     [...ln.t].forEach((ch, i) => { html += ch === ' ' ? '<span class="sp">&nbsp;</span>' : '<span style="animation-delay:' + (li * 0.4 + i * 0.06).toFixed(2) + 's,' + (i * 0.13).toFixed(2) + 's"><i aria-hidden="true">' + ch + '</i><b>' + ch + '</b></span>'; });
