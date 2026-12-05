@@ -14,7 +14,7 @@ function setTitle(lines, sub) {
 /* ---------- 1. the present ---------- */
 Scenes._gift = {
   enter(S) {
-    const I = App.intro; setTitle([{ t: 'For ' + NAME, cls: 'nm' }], '👆 🎁');
+    const I = App.intro; setTitle([{ t: 'For ' + NAME, cls: 'nm' }]);
     S.d.hearts = Array.from({ length: 26 }, () => ({ x: rand(S.w), y: rand(S.h), s: rand(8, 26), v: rand(14, 40), p: rand(TAU) }));
     S.d.size = Math.min(S.w, S.h) * 0.33;
     const cols = ['#ffc93e', '#7fe0ff', '#b784ff', '#8ef0a7', '#ff8f4f', '#ff5fa8'];
@@ -62,45 +62,42 @@ Scenes._gift = {
 };
 
 /* ---------- 2. the cake! ---------- */
-function showStartButtons() {
-  let b = $('#tBtns'); if (b) b.remove(); if (App.S.id !== '_cake') return;
-  b = el('div'); b.id = 'tBtns'; document.body.appendChild(b);
-  const go1 = el('button', 'big', G.run ? '📖 Keep reading ▶' : '📖 Start the story ▶');
-  go1.onclick = () => { Snd.init(); goFull(); sfx.good(); G.look ? beginStory(false) : openCreator(() => beginStory(false)); };
-  b.appendChild(go1);
-  if (G.run) { const n = el('button', 'big alt', '✨ New story'); n.onclick = () => { Snd.init(); sfx.good(); beginStory(true); }; b.appendChild(n); }
-}
 function beginStory(fresh) {
-  if (fresh || !G.run) { G.run = newRun(); G.album.stories++; }
-  R = G.run; if (!G.look) G.look = defaultLook();
-  badge('open'); Store.save(); go(Scenes[R.page] ? R.page : 'room');
+  if (fresh || !G.run || G.cur == null) {
+    if (G.run && G.cur == null && !fresh) G.cur = Math.max(0, G.slots.findIndex(s => !s));
+    else if (!newStory()) { toast('📚', 'All 5 stories are full', 'Delete one first'); openMenu(); return; }
+  }
+  R = G.run;
+  const start = () => { badge('open'); Store.save(); go(Scenes[R.page] ? R.page : 'room'); };
+  G.look ? start() : openCreator(start);                     // every new story gets its own hero
 }
 function cakeBoom(S) {
-  if (App.S !== S || S.d.gone > 0) return; const d = S.d;
+  if (App.S !== S || S.d.gone > 0) return; const d = S.d, I = App.intro, by = d.cy - d.W * 0.45;
   sfx.boom(); App.shake = 28; App.flash = 0.95; App.punch = 0.11;
-  Confetti.explode(d.cx, d.cy - d.W * 0.45, 380, 1.15, S.u / 7, { z: 140, toward: 0.85 }); Confetti.streamers(d.cx, d.cy - d.W * 0.45, 14, 1.1, S.u / 7, 140);
+  Confetti.explode(d.cx, by, 380, 1.15, S.u / 7, { z: 140, toward: 0.85 }); Confetti.streamers(d.cx, by, 14, 1.1, S.u / 7, 140);
+  Confetti.explode(d.cx, by, 46, 0.8, S.u / 7, { z: 120, toward: 0.7, ball: 1, big: 2.2, cols: ['#ff7fbf', '#ffa6d6', '#fff6fb', '#ffc9e6'] });   // flying cake crumbs
   if (S.b3) for (const b of S.b3) if (b.alive) { const dx = b.wx - d.cx, dy = b.wy - d.cy; b.vx += Math.sign(dx) * 500; b.vy += dy * 0.8 - 200; b.vz += rand(-300, 300); b.vyaw += rand(-8, 8); }
   FX.burst(d.cx, d.cy - d.W * 0.4, { n: 60, v: 900, s: 18, life: 1.6 }); FX.ring(d.cx, d.cy - d.W * 0.4, '#fff', S.u * 60);
-  d.gone = 1.7; d.rain = 6; d.wish = d.wish || { t: 0 };
-  const first = !App.intro.boomed; App.intro.boomed = true; const p = $('#title p'); if (p) p.textContent = '';
-  if (first) setTimeout(() => { if (App.S.id !== '_cake') return; sfx.good(); showStartButtons(); Voice.say('Hooray! Your birthday wish flew away, into the storybook! Let us go and find it!', true); }, 1300);
+  d.gone = 9; d.rain = 6; d.wish = d.wish || { t: 0 }; I.boomed = true;
+  if (I.starting) return; I.starting = true;                 // no button to press: the story begins by itself
+  const start = () => { if (App.S !== S || I.started) return; I.started = true; goFull(); const fresh = !!I.fresh; I.fresh = false; beginStory(fresh); };
+  setTimeout(() => { if (App.S !== S) return; sfx.good(); Voice.say('Hooray! Your birthday wish flew away, into the storybook! Let us go and find it!', true, () => setTimeout(start, 500)); setTimeout(start, 8000); }, 1200);
 }
 Scenes._cake = {
   enter(S) {
-    const I = App.intro; setTitle([{ t: 'Happy Birthday' }, { t: NAME + '!', cls: 'nm' }], I.boomed ? '' : '👆 🕯️🕯️🕯️');
-    const W = Math.min(S.w * 0.5, S.h * 0.45), cx = S.w / 2, cy = S.h * 0.84, geo = cakeGeom(cx, cy, W);
-    S.d = { W, cx, cy, lit: Array(AGE).fill(true), gone: 0, pop: 1, rain: 0, wish: I.boomed ? { t: 0 } : null };
+    const I = App.intro; setTitle([{ t: 'Happy Birthday' }, { t: NAME + '!', cls: 'nm' }]); I.starting = I.started = false;
+    const W = Math.min(S.w * 0.5, S.h * 0.44), cx = S.w / 2, cy = S.h * 0.83;
+    S.d = { W, cx, cy, lit: Array(AGE).fill(true), gone: 0, pop: 1, rain: 0, wish: I.boomed ? { t: 0 } : null, cands: [], yaw: 0.4 };
     const d = S.d;
-    S.add({ x: cx, y: geo.cy, r: W * 0.45, tap() { if (d.gone > 0) return; d.lit.forEach((v, i) => v && setTimeout(() => blow(i), i * 90)); } });
-    const blow = i => { if (App.S !== S || !d.lit[i] || d.gone > 0) return; d.lit[i] = false; sfx.puff(); const c = geo.candles[i]; FX.smoke(c.x, c.y - c.h * 1.3, 5); if (d.lit.every(v => !v)) setTimeout(() => cakeBoom(S), 380); };
-    geo.candles.forEach((c, i) => S.add({ x: c.x, y: c.y - c.h * 0.9, r: W * 0.055, hint: true, upd(th) { th.hint = d.lit[i] && d.gone <= 0; }, tap() { if (!d.lit[i] || d.gone > 0) return false; blow(i); } }));
+    const blow = i => { if (App.S !== S || !d.lit[i] || d.gone > 0) return; d.lit[i] = false; sfx.puff(); const c = d.cands[i]; if (c) FX.smoke(c.x, c.y - c.h * 0.5, 5); if (d.lit.every(v => !v)) setTimeout(() => cakeBoom(S), 380); };
+    S.add({ x: cx, y: cy - W * 0.36, r: W * 0.45, dz: -2, tap() { if (d.gone > 0) return; d.lit.forEach((v, i) => v && setTimeout(() => blow(i), i * 90)); } });
+    for (let i = 0; i < AGE; i++) S.add({ x: cx, y: cy - W * 0.9, r: W * 0.055, hint: true, dz: -3, upd(th) { const c = d.cands[i]; if (c) { th.x = c.x; th.y = c.y; } th.hint = d.lit[i] && d.gone <= 0; }, tap() { if (!d.lit[i] || d.gone > 0) return false; blow(i); } });
     const cols = ['#ff5fa8', '#ffc93e', '#7fe0ff', '#b784ff', '#8ef0a7', '#ff8f4f'];
     for (let i = 0; i < 10; i++) { const left = i % 2 === 0; B3.add(S, { x: S.w * (left ? rand(0.04, 0.22) : rand(0.78, 0.96)), y: S.h * rand(0.28, 0.72), r: S.u * rand(6.5, 9.5), col: cols[i % cols.length], pat: i === 3 ? 'num' : undefined }); }
     if (!I.tune) {
       I.tune = true; Music.stop(); const dur = playBirthdayTune(); setTimeout(() => Music.play('party'), dur * 1000 + 500);
-      setTimeout(() => Voice.say('Happy birthday ' + NAME + '! Tap the candles to blow them out, and make a wish!', true), 400);
+      setTimeout(() => Voice.say('Happy birthday {N}! Tap the candles to blow them out, and make a wish!', true), 400);
     } else Music.play('party');
-    if (I.boomed || G.run) showStartButtons();
   },
   bg(g, S) {
     const { w, h } = S, rn = RNG(5);
@@ -126,11 +123,12 @@ Scenes._cake = {
   draw(g, S, t, dt) {
     const d = S.d;
     if (d.rain > 0) { d.rain -= dt; Confetti.rain(S.w, 2, S.u / 7); }
+    d.yaw += dt * 0.55;
     if (d.gone > 0) { d.gone -= dt; if (d.gone <= 0) { d.lit.fill(true); d.pop = 0; sfx.boing(); FX.sparkle(d.cx, d.cy - d.W * 0.4, 24); } }
     else {
-      d.pop = Math.min(1, d.pop + dt * 2.2); const k = d.pop < 1 ? 1 + Math.sin(d.pop * Math.PI) * 0.25 - (1 - d.pop) : 1;
-      g.save(); g.translate(d.cx, d.cy); g.scale(Math.max(0.01, k), Math.max(0.01, k)); g.translate(-d.cx, -d.cy);
-      drawCake(g, d.cx, d.cy, d.W, t, d.lit); g.restore();
+      d.pop = Math.min(1, d.pop + dt * 2.2); const k = d.pop < 1 ? Math.max(0.01, 1 + Math.sin(d.pop * Math.PI) * 0.25 - (1 - d.pop)) : 1;
+      g.save(); g.translate(d.cx, d.cy); g.scale(k, k); g.translate(-d.cx, -d.cy);
+      d.cands = cake3D(g, d.cx, d.cy - d.W * 0.09, d.W, { yaw: d.yaw, t, lit: d.lit, sq: Math.sin(t * 2.2) * 0.012 }); g.restore();
     }
   },
   over(g, S, t, dt) {
@@ -170,38 +168,43 @@ function openCreator(done) {
   (function loop() { if (!alive || !pc.isConnected && pc._seen) return; pc._seen = pc.isConnected; pg.clearRect(0, 0, 560, 720); pg.lineJoin = pg.lineCap = 'round'; drawHero(pg, 280, 690, 520, App.t, look, { wave: Math.sin(App.t * 0.8) > 0.5, happy: Math.sin(App.t * 0.8) > 0.5 }); requestAnimationFrame(loop); })();
   card.querySelector('#crOk').onclick = () => { alive = false; G.look = look; Store.save(); sfx.good(); closeOverlay(); if (done) done(); };
   openOverlay(card, null);
-  Voice.say('Pick your hero! Then dress her up any way you like.', true);
+  Voice.say('Pick your hero! Then dress her up, any way you like.', true);
 }
 
-/* ---------- 4. menu & bookmarks ---------- */
+/* ---------- 4. menu: five stories, each with its own hero ---------- */
 function openMenu() {
-  Voice.stop(); const card = el('div', 'card'); card.style.width = 'min(720px,96vw)';
+  Voice.stop(); syncSlot(); const card = el('div', 'card'); card.style.width = 'min(900px,96vw)';
   const tog = (k, e, n) => '<button class="mb' + (G.opts[k] ? ' sel' : '') + '" data-t="' + k + '"><i>' + e + '</i>' + n + '</button>';
   card.innerHTML = '<button class="x">✕</button><h2>🏠 ' + NAME + '’s Storybook</h2>' +
-    '<div class="row"><button class="mb" data-a="back"><i>▶️</i>Keep reading</button><button class="mb" data-a="dress"><i>👗</i>Dress up</button><button class="mb" data-a="cake"><i>🎂</i>Birthday cake</button><button class="mb" data-a="new"><i>✨</i>New story</button></div>' +
-    '<h3>🔖 Bookmarks — save your story</h3><div class="row" id="slots"></div>' +
-    '<h3>Sound</h3><div class="row">' + tog('read', '🗣️', 'Read to me') + tog('music', '🎵', 'Music') + tog('snd', '🔔', 'Sounds') + '</div>';
-  const slots = card.querySelector('#slots');
+    '<div class="row"><button class="mb" data-a="back"><i>▶️</i>Keep reading</button><button class="mb" data-a="dress"><i>👗</i>Dress up</button><button class="mb" data-a="cake"><i>🎂</i>Birthday cake</button></div>' +
+    '<h3>📚 My stories — saved by themselves, each with its own hero</h3><div class="row" id="slots"></div>' +
+    '<h3>Sound</h3><div class="row">' + tog('read', '🗣️', 'Read to me') + tog('music', '🎵', 'Music') + tog('snd', '🔔', 'Sounds') + '</div>' +
+    '<p style="font-size:clamp(10px,1.6vmin,13px);opacity:.75;margin-top:10px">Music by Kevin MacLeod (incompetech.com), Creative Commons Attribution 4.0 · Voices made with Kokoro</p>';
+  const slots = card.querySelector('#slots'); let armed = -1;
   const drawSlots = () => {
     slots.innerHTML = '';
     G.slots.forEach((s, i) => {
-      const def = s && Scenes[s.run.page], box = el('div', 'mb'); box.style.cursor = 'default';
-      box.innerHTML = '<i>' + (def ? def.icon : '➕') + '</i>' + (def ? def.title : 'Empty') + '<div class="row" style="margin:4px 0 0;gap:6px"><button class="tab" data-s="' + i + '">💾</button>' + (s ? '<button class="tab on" data-l="' + i + '">▶</button>' : '') + '</div>';
+      const box = el('div', 'slot' + (i === G.cur ? ' cur' : '') + (s ? '' : ' empty'));
+      if (!s) { box.innerHTML = '<button class="slotNew" data-n="' + i + '"><i>➕</i>New story</button>'; slots.appendChild(box); return; }
+      const def = Scenes[s.run.page], pic = heroThumb(s.look || defaultLook()), nf = s.run.friends.length, ni = Object.keys(s.run.items).length;
+      box.appendChild(pic);
+      box.insertAdjacentHTML('beforeend', '<div class="slotT">' + (s.title ? s.title.replace(/[<>&]/g, '') : 'Story ' + (i + 1)) + '</div><div class="slotI">' + (def ? def.icon : '📖') + ' &nbsp;👯' + nf + ' &nbsp;💎' + ni + '</div>' +
+        '<div class="slotB"><button class="tab on" data-l="' + i + '">▶</button><button class="tab" data-r="' + i + '">✏️</button>' + (i === G.cur ? '' : '<button class="tab" data-d="' + i + '">' + (armed === i ? '❓' : '🗑️') + '</button>') + '</div>');
       slots.appendChild(box);
     });
-    slots.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { const i = +b.dataset.s; G.slots[i] = { run: JSON.parse(JSON.stringify(R)) }; Store.save(); sfx.good(); toast('🔖', 'Saved!', 'Bookmark ' + (i + 1)); drawSlots(); });
-    slots.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { const i = +b.dataset.l; G.run = JSON.parse(JSON.stringify(G.slots[i].run)); R = G.run; Store.save(); closeOverlay(); go(R.page); });
+    slots.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { const i = +b.dataset.l; sfx.good(); closeOverlay(); if (i !== G.cur || !App.S.def.world) { useSlot(i); Store.save(); G.look ? go(Scenes[R.page] ? R.page : 'room') : beginStory(false); } });
+    slots.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { const i = +b.dataset.r, t = window.prompt('A name for this story:', G.slots[i].title || ''); if (t != null) { G.slots[i].title = t.trim().slice(0, 18); Store.save(); drawSlots(); } });
+    slots.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { const i = +b.dataset.d; if (armed !== i) { armed = i; sfx.no(); drawSlots(); return; } armed = -1; G.slots[i] = null; Store.save(); sfx.pop(); drawSlots(); });
+    slots.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { sfx.good(); closeOverlay(); newStory(+b.dataset.n); beginStory(false); });
   };
   drawSlots();
   card.querySelector('.x').onclick = closeOverlay;
   card.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { const k = b.dataset.t; G.opts[k] = !G.opts[k]; b.classList.toggle('sel', G.opts[k]); Snd.apply(); if (!G.opts.read) Voice.stop(); syncHud(); Store.save(); sfx.tap(); });
-  let armed = false;
   card.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
     const a = b.dataset.a; sfx.tap();
     if (a === 'back') closeOverlay();
-    else if (a === 'dress') openCreator(() => { });
+    else if (a === 'dress') openCreator(() => { Store.save(); });
     else if (a === 'cake') { closeOverlay(); go('_cake'); }
-    else if (a === 'new') { if (!armed) { armed = true; b.innerHTML = '<i>❓</i>Tap again!'; b.classList.add('sel'); } else { closeOverlay(); beginStory(true); } }
   });
   openOverlay(card, closeOverlay);
 }
@@ -211,7 +214,7 @@ function syncHud() { $('#bRead').classList.toggle('off', !G.opts.read); $('#bMus
 function openAlbum(tab = 'friends') {
   Voice.stop(); const A = G.album, card = el('div', 'card');
   const cnt = o => Object.keys(o).length;
-  const TABS = [['friends', '👯', cnt(A.friends), FRIEND_IDS.length], ['items', '💎', cnt(A.items), cnt(ITEMS)], ['badges', '🏅', cnt(A.badges), cnt(BADGES)], ['endings', '📚', cnt(A.endings), cnt(ENDINGS)]];
+  const TABS = [['friends', '👯', cnt(A.friends), FRIEND_IDS.length], ['badges', '🏅', cnt(A.badges), cnt(BADGES)], ['endings', '📚', cnt(A.endings), cnt(ENDINGS)]];
   const render = () => {
     card.innerHTML = '<button class="x">✕</button><h2>📖 ' + NAME + '’s Sticker Book</h2><div class="tabs"></div><div class="grid"></div><p style="margin-top:12px">🗺️ Pages explored: <b>' + Math.min(20, Object.keys(A.pages).filter(p => Scenes[p] && Scenes[p].world && p !== 'secret').length) + ' / 20</b> &nbsp; ⭐ Stories: <b>' + A.stories + '</b></p>';
     card.querySelector('.x').onclick = closeOverlay;
@@ -222,9 +225,25 @@ function openAlbum(tab = 'friends') {
       const F = FRIENDS[id], r = id === 'sprinkles' ? 4 : 1;
       if (A.friends[id]) { const c = document.createElement('canvas'); c.width = c.height = 168; F.draw(c.getContext('2d'), 84, 158, 124, 1.2, {}); cell(true, c, F.n, r, F.what.replace('the ', '')); } else cell(false, '❓', '???', r, id === 'sprinkles' ? 'secret' : '');
     }
-    else if (tab === 'items') for (const id in ITEMS) { const it = ITEMS[id]; cell(!!A.items[id], it.e, A.items[id] ? it.n : '???', it.r, RARITY[it.r].n, A.items[id]); }
     else if (tab === 'badges') for (const id in BADGES) { const b = BADGES[id]; cell(!!A.badges[id], b.e, A.badges[id] ? b.n : (b.h || '???'), b.r, RARITY[b.r].n); }
     else for (const id in ENDINGS) { const e = ENDINGS[id]; cell(!!A.endings[id], e.e, A.endings[id] ? e.n : '???', e.r, RARITY[e.r].n, A.endings[id]); }
   };
   render(); openOverlay(card, closeOverlay);
+}
+
+/* ---------- 6. the treasure collection: 20 collectibles in five rarities ---------- */
+function openTreasures() {
+  Voice.stop(); const A = G.album, card = el('div', 'card'), ids = Object.keys(ITEMS), found = ids.filter(i => A.items[i]).length;
+  let html = '<button class="x">✕</button><h2>💎 ' + NAME + '’s Treasures<small>' + found + ' / ' + ids.length + '</small></h2>';
+  RARITY.forEach((Q, r) => {
+    const list = ids.filter(i => ITEMS[i].r === r), got = list.filter(i => A.items[i]).length;
+    html += '<div class="tier" style="--rc:' + Q.c + '"><div class="tierH"><b>' + Q.n + '</b><span>' + '★'.repeat(r + 1) + '<i>' + '★'.repeat(4 - r) + '</i> &nbsp;' + Q.d + '</span><em>' + got + ' / ' + list.length + '</em></div><div class="tierG">';
+    for (const id of list) {
+      const it = ITEMS[id], n = A.items[id] || 0, where = it.at && Scenes[it.at] ? Scenes[it.at].icon : '❓';
+      html += n ? '<div class="tr"><i>' + it.e + '</i><div>' + it.n + '</div>' + (n > 1 ? '<span class="ct">×' + n + '</span>' : '') + '</div>'
+        : '<div class="tr no"><span class="wh">' + where + '</span><i>' + it.e + '</i><div>? ? ?</div></div>';
+    }
+    html += '</div></div>';
+  });
+  card.innerHTML = html; card.querySelector('.x').onclick = closeOverlay; openOverlay(card, closeOverlay);
 }

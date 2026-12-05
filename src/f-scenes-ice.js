@@ -31,7 +31,7 @@ function flake(g, x, y, r, rot, col = '#fff', lw = 2) {
 Scenes.bridge = {
   world: 'ice', title: 'The Snowflake Bridge', icon: '❄️', music: 'ice', hero: { x: 0.12, y: 0.96, s: 0.28 },
   text: () => pal('waddles') ? 'The Snowflake Bridge sparkled like glass under the dancing sky-lights. Waddles tooted his postman whistle. “Which way shall we deliver ourselves?”'
-    : 'Brrr! The Snowflake Bridge sparkled like glass. Big fluffy snowflakes drifted down. Wheee! A <b>penguin postman</b> zoomed past on his tummy. Can ' + NAME + ' catch him?',
+    : 'Brrr! The Snowflake Bridge sparkled like glass. Big fluffy snowflakes drifted down. Wheee! A <b>penguin postman</b> zoomed past on his tummy. Can {N} catch him?',
   choices: () => [{ e: '🏰', n: 'Ice palace', to: 'palace' }, { e: '🧊', n: 'Frozen lake', to: 'lake' }, { e: '🚪', n: 'Home', to: 'room' }],
   hints: () => [['❄️❄️❄️', 'Catch the big snowflakes!'], pal('waddles') ? ['❄️ x5', 'Catch five snowflakes!'] : ['🐧💌', 'Tap the sliding penguin!']],
   enter(S) {
@@ -46,7 +46,7 @@ Scenes.bridge = {
       x: w * 0.2, y: 0, r: S.u * 6, dir: 1, hint: true,
       upd(th, dt) { th.x += th.dir * w * 0.2 * dt; if (th.x > w * 0.86) th.dir = -1; if (th.x < w * 0.14) th.dir = 1; th.y = d.archY(th.x) - S.u * 3; },
       draw(g, th, t) { g.save(); g.translate(th.x, th.y + S.u * 2.5); g.rotate(th.dir * 1.25); FRIENDS.waddles.draw(g, 0, S.u * 5, S.u * 11, t, { flip: th.dir < 0, happy: true }); g.restore(); if (Math.random() < 0.4) FX.add({ x: th.x - th.dir * S.u * 4, y: th.y + S.u * 3, vx: -th.dir * 40, vy: -20, g: 60, max: 0.5, s: 6, c: '#fff', k: 'dot', rot: 0, vr: 0, drag: 1 }); },
-      tap(th) { th.dead = true; give('letter', th.x, th.y); befriend('waddles', th.x, th.y); tell('Got him! “Special delivery!” puffed <b>Waddles</b> the penguin postman. “A birthday letter for ' + NAME + '! May I come along? I know every snowy path.”'); },
+      tap(th) { th.dead = true; give('letter', th.x, th.y); befriend('waddles', th.x, th.y); tell('Got him! “Special delivery!” puffed <b>Waddles</b> the penguin postman. “A birthday letter for {N}! May I come along? I know every snowy path.”'); },
     });
   },
   bg(g, S) {
@@ -96,10 +96,10 @@ Scenes.palace = {
         if (d.cur !== i) { sfx.tap(); return; }
         th.lit = 1; d.spin = 1; sfx.note(d.n); FX.sparkle(th.x, th.y, 12, ['#fff', '#bfe9ff', '#ffd1f0']); S.jump.hero = { y: 0.01, v: S.u * 70 };
         d.n++; let nx; do nx = (Math.random() * 4) | 0; while (nx === i); d.cur = nx; d.tm = 3;
-        if (d.n === 5) { badge('dance'); Confetti.explode(w * 0.6, sh * 0.5, 110, 0.7, S.u / 7); if (!has('tiara')) { give('tiara', w * 0.68, sh * 0.4); tell('What a wonderful dance! Princess Winterbell placed a sparkling <b>Snow Tiara</b> on ' + NAME + '’s head. “Now you are a snow princess too!”'); } }
+        if (d.n === 5) { badge('dance'); Confetti.explode(w * 0.6, sh * 0.5, 110, 0.7, S.u / 7); if (!has('tiara')) { give('tiara', w * 0.68, sh * 0.4); tell('What a wonderful dance! Princess Winterbell placed a sparkling <b>Snow Tiara</b> on {N}’s head. “Now you are a snow princess too!”'); } }
       },
     }));
-    S.add({ x: w * 0.66, y: sh * 0.6, r: S.u * 9, tap(th) { d.spin = 1; sfx.chime(); FX.hearts(th.x, th.y - S.u * 12, 5); say(th.x, th.y - S.u * 18, '💃❄️', 'Dance with me! Step on the glowing tiles.', true); } });
+    S.add({ x: w * 0.66, y: sh * 0.6, r: S.u * 9, tap(th) { d.spin = 1; sfx.chime(); FX.hearts(th.x, th.y - S.u * 12, 5); say(th.x, th.y - S.u * 18, '💃❄️', '@princess Dance with me! Step on the glowing tiles.', true); } });
     S.add({ x: w * 0.5, y: sh * 0.17, r: S.u * 9, tap(th) { d.sv += 2.4; for (let i = 0; i < 5; i++) Snd.tone(midi(84 + [0, 4, 7, 12, 16][i]), 0.6, { vol: 0.09, at: i * 0.07 }); FX.sparkle(th.x, th.y + S.u * 4, 16, ['#fff', '#bfe9ff']); } });
   },
   bg(g, S) {
@@ -148,7 +148,7 @@ Scenes.lake = {
   text: () => pal('twinkle') ? 'The magic pond went plip, plop! Twinkle did a happy flip in his bubble. Deep down under the ice, the water led all the way to the <b>sea.</b>'
     : 'The frozen lake was as smooth as a mirror. In the middle, a magic pond went plip… plop! Someone with a <b>twisty horn</b> popped up to say hello!',
   choices: () => [pal('twinkle') ? { e: '🐚', n: 'Dive in!', to: 'lagoon' } : { e: '🐚', n: 'Dive in!', lock: 'The water is too deep and cold! A swimming friend could take you.', lockE: '🐳❓' }, { e: '🐲', n: 'Mountain', to: 'peak' }, { e: '❄️', n: 'Bridge', to: 'bridge' }],
-  hints: () => [pal('twinkle') ? ['💧👆', 'Draw on the water with your finger!'] : ['🐳🐳🐳', 'Tap the narwhal three times when he pops up!'], ['⛄', 'Tickle the snowman!']],
+  hints: () => [pal('twinkle') ? ['💧👆', 'Draw on the water with your finger!'] : ['🐳🐳🐳', 'Tap the narwhal three times when he pops up!'], ['⛄', 'Build the snowman, then tickle him!']],
   enter(S) {
     const d = S.d, { w, sh } = S; d.cx = w * 0.6; d.cy = sh * 0.74; d.rx = w * 0.27; d.ry = sh * 0.15; d.n = 0;
     d.rp = new Ripple2D(168, 96);
@@ -179,7 +179,7 @@ Scenes.lake = {
         if (++d.n >= 3) { th.dead = true; d.nar = null; befriend('twinkle', th.x, th.y); tell('Splash! The baby narwhal jumped into a floating bubble. “I’m <b>Twinkle!</b> I can swim to the bottom of the sea. Want to come?”'); }
       },
     });
-    S.add({ x: w * 0.26, y: sh * 0.5, r: S.u * 8, j: 0, upd(th, dt) { th.j = Math.max(0, th.j - dt * 2); }, tap(th) { th.j = 1; sfx.giggle(); FX.burst(th.x, th.y, { n: 10, k: 'dot', c: ['#fff'], v: 220, s: 9 }); }, draw(g, th, t) { const s = S.u * 6, x = th.x + Math.sin(t * 30) * th.j * 4, y = th.y + s * 1.9; circ(g, x, y - s * 0.9, s * 1.1, '#fff'); circ(g, x, y - s * 2.3, s * 0.8, '#fff'); circ(g, x, y - s * 3.3, s * 0.6, '#fff'); g.save(); g.translate(x, y - s * 3.35); eyes(g, s * 0.22, 0, s * 0.1, t, 6, th.j > 0); smile(g, 0, s * 0.22, s * 0.16, 1.6); g.beginPath(); g.moveTo(0, s * 0.02); g.lineTo(s * 0.5, s * 0.12); g.lineTo(0, s * 0.2); g.closePath(); g.fillStyle = '#ff9b2f'; g.fill(); rr(g, -s * 0.45, -s * 1.05, s * 0.9, s * 0.6, 3, '#5b4fa8'); rr(g, -s * 0.7, -s * 0.52, s * 1.4, s * 0.14, 3, '#5b4fa8'); g.restore(); rr(g, x - s * 0.8, y - s * 2.95, s * 1.6, s * 0.3, s * 0.15, '#ff4f6e'); circ(g, x, y - s * 2.1, s * 0.09, INK); circ(g, x, y - s * 1.6, s * 0.09, INK); } });
+    addSnowman(S, w * 0.26, sh * 0.5);
   },
   tap(S, x, y) { const d = S.d; if (!d.inPond(x, y)) return false; const [rx, ry] = d.toRp(x, y); d.rp.drop(rx, ry, 4, 300); sfx.splash(); FX.bubbles(x, y, 3); },
   move(S, x, y, down) { const d = S.d; if (down && d.inPond(x, y)) { const [rx, ry] = d.toRp(x, y); d.rp.drop(rx, ry, 3, 90); } },
@@ -210,7 +210,7 @@ Scenes.lake = {
 /* ---------------- 10. AURORA PEAK ---------------- */
 Scenes.peak = {
   world: 'ice', title: 'Aurora Peak', icon: '🐲', music: 'ice', hero: { x: 0.11, y: 0.96, s: 0.27 },
-  text: () => flag('honeyGift') === 1 ? 'Sniff, sniff! The shy baby dragon smelled the honey pot. Slurp! “Yummy!” he squeaked, and gave ' + NAME + ' a snowy hug. Now <b>Flurry</b> is her friend!'
+  text: () => flag('honeyGift') === 1 ? 'Sniff, sniff! The shy baby dragon smelled the honey pot. Slurp! “Yummy!” he squeaked, and gave {N} a snowy hug. Now <b>Flurry</b> is her friend!'
     : pal('flurry') ? 'On top of Aurora Peak the sky-lights danced green and purple. Flurry puffed a tiny snow cloud. “Hop on! I can fly us up to the <b>rainbow!</b>”'
       : 'At the very top of Aurora Peak, the sky-lights danced. A shy <b>baby dragon</b> peeked out from behind the snow. Draw in the sky with your finger to paint the lights!',
   choices: () => [pal('flurry') ? { e: '🌈', n: 'Fly up!', to: 'crossroads' } : { e: '🌈', n: 'Fly up!', lock: 'It is much too high to jump! A flying dragon friend could carry you.', lockE: '🐲❓' }, { e: '🏰', n: 'Ice palace', to: 'palace' }, { e: '🧊', n: 'Mirror pond', to: 'lake' }],

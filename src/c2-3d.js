@@ -125,8 +125,8 @@ function gift3D(g, S, o) {
 const B3 = {
   PATS: ['dots', 'stars', 'hearts', 'num'],
   add(S, o) {
-    const b = Object.assign({ z: rand(-40, 420), r: S.u * 8, col: '#ff5fa8', pat: this.PATS[(Math.random() * 4) | 0], respawn: true, seed: rand(100) }, o);
-    if (!b.pat) b.pat = this.PATS[(Math.random() * 4) | 0];
+    const b = Object.assign({ z: rand(-40, 420), r: S.u * 8, col: '#ff5fa8', pat: null, respawn: true, seed: rand(100) }, o);
+    if (!b.pat) b.pat = this.PATS[(Math.random() * 3) | 0];        // the number balloon only appears where a scene asks for it
     b.sx0 = o.x; b.sy0 = o.y; b.z0 = b.z; b.vx = b.vy = b.vz = 0; b.yaw = rand(TAU); b.vyaw = 0; b.spin = (Math.random() < 0.5 ? -1 : 1) * rand(0.35, 0.8); b.tilt = 0; b.sway = 0; b.alive = true; b.off = 0; b.init = false;
     const n = b.pat === 'num' ? 3 : b.pat === 'dots' ? 16 : 9; b.dec = [];
     for (let i = 0; i < n; i++) b.dec.push(b.pat === 'num' ? [0.05, i * TAU / 3] : [Math.asin(((i + 0.5) / n * 2 - 1) * 0.82), i * 2.39996]);
@@ -186,3 +186,57 @@ const B3 = {
     for (const o of S.b3) { if (o === b || !o.alive) continue; const dx = o.wx - b.wx, dy = o.wy - b.wy, dz = o.wz - b.wz, d = Math.hypot(dx, dy, dz); if (d < b.r * 5) { const k = (1 - d / (b.r * 5)) * 520 / (d || 1); o.vx += dx * k; o.vy += dy * k; o.vz += dz * k; o.vyaw += rand(-5, 5); } }
   },
 };
+
+/* ---------------------------------------------------------------------
+   THE 3-D BIRTHDAY CAKE — three round tiers on a turntable.
+   Hearts, stars, sprinkles, frosting drips and candles are all placed
+   around the cake by angle, so they travel round as it turns.
+--------------------------------------------------------------------- */
+const CAKE_TIERS = [{ r: 0.5, h: 0.27, col: '#ff7fbf', frost: '#fff6fb', drips: 9, deco: 'heart', n: 9 }, { r: 0.37, h: 0.23, col: '#ffa6d6', frost: '#fff6fb', drips: 7, deco: 'star', n: 7 }, { r: 0.25, h: 0.2, col: '#ffc9e6', frost: '#fffdfe', drips: 6, deco: null, n: 0 }];
+const CAKE_SPR = ['#ffffff', '#ffe066', '#7fe0ff', '#b784ff', '#ff4f9f', '#8ef0a7'], CANDLE_COL = ['#7fe0ff', '#ffe066', '#b784ff', '#8ef0a7', '#ff8ecb'];
+function cake3D(g, x, y, W, o = {}) {          // x,y = centre of the base · W = width of the bottom tier · returns where the candle tops are
+  const p = o.tilt == null ? 0.17 : o.tilt, cp = Math.cos(p), sp = Math.sin(p), yaw = o.yaw || 0, t = o.t || 0, sq = o.sq || 0, cands = [];
+  g.save(); g.translate(x, y); g.scale(1 + sq, 1 - sq);
+  ell(g, 0, W * 0.035, W * 0.68, W * 0.68 * sp + W * 0.02, 0, 'rgba(60,0,50,.2)');
+  ell(g, 0, 0, W * 0.64, W * 0.64 * sp, 0, '#ffffff'); ell(g, 0, -W * 0.006, W * 0.58, W * 0.58 * sp, 0, '#ffe9f4');
+  g.beginPath(); g.ellipse(0, 0, W * 0.64, W * 0.64 * sp, 0, 0.3, 1.2); g.lineWidth = W * 0.012; g.strokeStyle = 'rgba(255,255,255,.9)'; g.stroke();
+  let Y = -W * 0.012;
+  CAKE_TIERS.forEach((T, ti) => {
+    const r = T.r * W, h = T.h * W * cp, yb = Y, yt = Y - h, rn = RNG(11 + ti * 12), col = T.col;
+    // the side of the tier, shaded like a cylinder
+    g.beginPath(); g.moveTo(-r, yt); g.lineTo(-r, yb); g.ellipse(0, yb, r, r * sp, 0, Math.PI, 0, true); g.lineTo(r, yt); g.closePath();
+    g.fillStyle = lg(g, -r, 0, r, 0, 0, shade(col, -0.22), 0.26, col, 0.5, shade(col, 0.2), 0.76, col, 1, shade(col, -0.28)); g.fill();
+    const onSide = (th, hh, fn) => { const ph = th + yaw, c = Math.cos(ph); if (c < 0.08) return; g.save(); g.translate(r * Math.sin(ph), yb - hh * h + r * c * sp); g.scale(c, 1); g.globalAlpha = Math.min(1, (c - 0.08) * 3); fn(); g.restore(); };
+    for (let i = 0; i < 26 + ti * -6; i++) { const th = rn() * TAU, hh = 0.06 + rn() * 0.5, a = rn() * TAU, c = CAKE_SPR[(rn() * 6) | 0]; onSide(th, hh, () => { g.strokeStyle = c; g.lineWidth = Math.max(1.2, W * 0.012); g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(a) * W * 0.024, Math.sin(a) * W * 0.024); g.stroke(); }); }
+    for (let i = 0; i < T.n; i++) onSide(i * TAU / T.n + ti, 0.36, () => { if (T.deco === 'heart') heart(g, 0, 0, W * 0.056, '#ffffff'); else star(g, 0, 0, W * 0.032, '#ffe066'); });
+    g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = lg(g, -r * 0.72, 0, -r * 0.28, 0, 0, 'rgba(255,255,255,0)', 0.5, 'rgba(255,255,255,.34)', 1, 'rgba(255,255,255,0)'); g.fillRect(-r * 0.72, yt, r * 0.44, h + r * sp * 0.8); g.restore();   // glossy streak
+    // frosting that drips down the side (the drips belong to the cake, so they turn with it)
+    const drip = th => h * 0.44 * (0.28 + 0.72 * Math.pow(0.5 + 0.5 * Math.sin(th * T.drips + ti * 1.7), 1.7));
+    g.beginPath();
+    for (let i = 0; i <= 44; i++) { const xx = -r + 2 * r * i / 44, ph = Math.asin(clamp(xx / r, -1, 1)); g.lineTo(xx, yt + r * Math.cos(ph) * sp + drip(ph - yaw)); }
+    g.ellipse(0, yt, r, r * sp, 0, 0, Math.PI, false); g.closePath(); g.fillStyle = lg(g, -r, 0, r, 0, 0, shade(T.frost, -0.1), 0.4, T.frost, 1, shade(T.frost, -0.14)); g.fill();
+    ell(g, 0, yt, r, r * sp, 0, T.frost); ell(g, -r * 0.2, yt - r * sp * 0.2, r * 0.55, r * sp * 0.5, 0, 'rgba(255,255,255,.6)');
+    Y = yt;
+  });
+  // candles stand in a ring on the top tier and ride round with it
+  const rt = CAKE_TIERS[2].r * W, rc = AGE === 1 ? 0 : rt * 0.6, ch = W * 0.15 * cp, cw = W * 0.034, list = [];
+  for (let k = 0; k < AGE; k++) { const ph = k * TAU / AGE + yaw, c = Math.cos(ph); list.push({ k, c, px: rc * Math.sin(ph), py: Y + rc * c * sp, ph }); }
+  list.sort((a, b) => a.c - b.c);
+  g.save(); g.globalCompositeOperation = 'lighter'; if (!o.lit || o.lit.some(v => v)) glow(g, 0, Y - ch * 0.6, W * 0.42, '#ffd27a', 0.3); g.restore();
+  for (const c of list) {
+    const col = CANDLE_COL[c.k % 5], bx = c.px, by = c.py;
+    rr(g, bx - cw / 2, by - ch, cw, ch, cw * 0.3, col);
+    g.save(); rr(g, bx - cw / 2, by - ch, cw, ch, cw * 0.3); g.clip(); g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = cw * 0.3; const off = ((c.ph * 0.5) % 1) * ch * 0.24; for (let q = -1; q < 7; q++) line(g, bx - cw, by - q * ch * 0.24 + off, bx + cw, by - q * ch * 0.24 - cw * 1.2 + off); g.restore();
+    ell(g, bx - cw * 0.16, by - ch * 0.5, cw * 0.1, ch * 0.4, 0, 'rgba(255,255,255,.45)');
+    line(g, bx, by - ch, bx, by - ch - W * 0.018, Math.max(1, W * 0.006), '#5a3a4a');
+    if (!o.lit || o.lit[c.k]) {
+      const fy = by - ch - W * 0.05, fl = 1 + Math.sin(t * 13 + c.k * 2) * 0.12, fs = W * 0.03, sw = Math.sin(t * 7 + c.k) * fs * 0.15;
+      g.save(); g.globalCompositeOperation = 'lighter'; glow(g, bx, fy, W * 0.13, '#ffc45e', 0.5); g.restore();
+      g.beginPath(); g.moveTo(bx + sw, fy - fs * 1.7 * fl); g.bezierCurveTo(bx + fs * 1.1, fy - fs * 0.2, bx + fs * 0.7, fy + fs, bx, fy + fs); g.bezierCurveTo(bx - fs * 0.7, fy + fs, bx - fs * 1.1, fy - fs * 0.2, bx + sw, fy - fs * 1.7 * fl);
+      g.fillStyle = lg(g, 0, fy - fs * 1.7, 0, fy + fs, 0, '#fff7c2', 0.5, '#ffc93e', 1, '#ff7a2f'); g.fill(); ell(g, bx, fy + fs * 0.3, fs * 0.3, fs * 0.5, 0, '#fff');
+    }
+    cands[c.k] = { x: x + bx * (1 + sq), y: y + (by - ch * 0.9) * (1 - sq), h: ch };
+  }
+  g.restore();
+  return cands;
+}

@@ -1,3 +1,4 @@
+@font-face{font-family:"Princess";src:url(/*FONT_PRINCESS*/) format("truetype");font-display:swap}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 html,body{margin:0;height:100%;overflow:hidden;background:#2a1030;overscroll-behavior:none;touch-action:none;
   font-family:ui-rounded,"SF Pro Rounded","Baloo 2","Fredoka","Nunito","Chalkboard SE","Comic Sans MS","Trebuchet MS",system-ui,sans-serif;color:#5b2350}
@@ -15,9 +16,9 @@ button{font-family:inherit;border:0;cursor:pointer;color:inherit}
   background:linear-gradient(#fff,#ffd9ec);box-shadow:0 4px 0 #e56aa9,0 6px 12px rgba(80,0,60,.3);display:grid;place-items:center;transition:transform .12s}
 .hb:active{transform:translateY(3px) scale(.95);box-shadow:0 1px 0 #e56aa9}
 .hb.off{filter:grayscale(1);opacity:.6}
-#bookN{position:absolute;right:-4px;top:-4px;min-width:22px;height:22px;border-radius:11px;background:#ff3d94;color:#fff;font:700 13px/22px inherit;font-style:normal;padding:0 5px}
-#bookN:empty{display:none}
-#bBook.ping{animation:ping .7s ease 2}
+#bookN,#gemN{position:absolute;right:-4px;top:-4px;min-width:22px;height:22px;border-radius:11px;background:#ff3d94;color:#fff;font:700 13px/22px inherit;font-style:normal;padding:0 5px}
+#bookN:empty,#gemN:empty{display:none}
+#bBook.ping,#bGem.ping{animation:ping .7s ease 2}
 
 /* ---------- Story bar (picture choices) ---------- */
 #panel{position:fixed;z-index:4;left:0;right:0;bottom:0;height:clamp(108px,20vh,176px);padding:8px 12px calc(8px + env(safe-area-inset-bottom));
@@ -153,3 +154,33 @@ button{font-family:inherit;border:0;cursor:pointer;color:inherit}
   #pChoices.many .ch{width:clamp(48px,15.5vw,70px);height:clamp(48px,15.5vw,70px)}#pChoices.many .ch .em{font-size:clamp(22px,8vw,38px)}
   #bag span{font-size:15px}.hb{width:42px;height:42px;font-size:19px}
 }
+
+/* ---------- princess lettering for titles ---------- */
+#title h1,.card h2,.big{font-family:"Princess","Berkshire Swash",ui-rounded,"Baloo 2","Comic Sans MS",cursive,sans-serif;font-weight:400;letter-spacing:.015em}
+#title h1{font-size:clamp(34px,10vmin,112px)}
+#title h1 .nm span{font-size:1.42em}
+.card h2 small{font-family:ui-rounded,system-ui,sans-serif;font-size:.5em;font-weight:800;color:#b04488;vertical-align:middle;margin-left:.4em}
+/* ---------- the treasure collection ---------- */
+.tier{--rc:#8a9bb0;margin:10px 0 0;border-radius:22px;padding:8px 10px 10px;background:color-mix(in srgb,var(--rc) 12%,#fff);box-shadow:inset 0 0 0 3px var(--rc)}
+.tierH{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--rc);font-size:clamp(13px,2.4vmin,19px);margin:0 4px 6px}
+.tierH b{background:var(--rc);color:#fff;border-radius:999px;padding:2px 12px;text-transform:uppercase;letter-spacing:.06em;font-size:.86em}
+.tierH span{flex:1;text-align:left;letter-spacing:.04em}.tierH span i{font-style:normal;opacity:.25}
+.tierH em{font-style:normal}
+.tierG{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(84px,15vmin,124px),1fr));gap:8px}
+.tr{position:relative;border-radius:18px;padding:6px 4px;background:#fff;box-shadow:0 4px 0 var(--rc),0 0 14px color-mix(in srgb,var(--rc) 45%,transparent);font-weight:700;font-size:clamp(10px,1.8vmin,14px);color:#6a3a5c;min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.tr i{font-style:normal;font-size:clamp(32px,7vmin,54px);line-height:1.1}
+.tr.no{background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--rc) 40%,#fff);color:#b9a6b3}
+.tr.no i{filter:grayscale(1) brightness(0) opacity(.17)}
+.tr .ct{position:absolute;right:5px;top:5px;background:var(--rc);color:#fff;border-radius:10px;padding:0 6px;font-size:12px}
+.tr .wh{position:absolute;left:5px;top:4px;font-size:clamp(14px,2.6vmin,20px)}
+
+/* ---------- the five story slots ---------- */
+.slot{position:relative;width:clamp(118px,17vmin,150px);border-radius:24px;padding:8px 6px 10px;background:linear-gradient(#fff,#ffe9f4);box-shadow:0 5px 0 #f3a9cf,inset 0 0 0 3px #fff;display:flex;flex-direction:column;align-items:center;gap:2px}
+.slot.cur{box-shadow:0 5px 0 #ea5fa6,0 0 0 4px #ff4f9f,0 0 22px #ff9fcc}
+.slot.empty{background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 3px #f7c6df;justify-content:center;min-height:190px}
+.slot canvas{width:92px!important;height:110px!important}
+.slotT{font-weight:800;font-size:clamp(12px,2vmin,15px);color:#a03578;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slotI{font-size:clamp(11px,1.8vmin,14px);font-weight:700;color:#b04488}
+.slotB{display:flex;gap:4px;margin-top:4px}.slotB .tab{padding:5px 9px;font-size:clamp(14px,2.4vmin,19px)}
+.slotNew{background:none;font-weight:800;color:#c0669c;font-size:clamp(11px,2vmin,15px);display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;height:100%;padding:20px 0}
+.slotNew i{font-style:normal;font-size:clamp(34px,7vmin,54px)}

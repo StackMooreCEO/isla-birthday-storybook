@@ -20,39 +20,42 @@ const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls)
 /* ---------------------------------------------------------------------
    DATA: friends, treasures, badges, endings
 --------------------------------------------------------------------- */
-const RARITY = [
-  { n: 'Common', c: '#ff9fcc' }, { n: 'Rare', c: '#4fb6ff' }, { n: 'Epic', c: '#a56bff' },
-  { n: 'Legendary', c: '#ffb300' }, { n: 'Mythic', c: '#ff3d6e' }];
+const RARITY = [      // colour · how hard it is to find
+  { n: 'Common', c: '#8a9bb0', d: 'Easy' }, { n: 'Uncommon', c: '#2fbf6a', d: 'Medium' }, { n: 'Rare', c: '#3d8bff', d: 'Hard' },
+  { n: 'Epic', c: '#a855f7', d: 'Difficult' }, { n: 'Legendary', c: '#ff9a1f', d: 'Very difficult' }];
 
 const FRIENDS = {   // draw() functions are attached in b-art.js
-  crumb:     { n: 'Crumb', e: '🧸', what: 'the gingerbread bear cub', fly: 0, say: ['Hee hee! I smell cookies!', 'Bear hugs are the best hugs!', 'I am made of gingerbread. Do not nibble me!'] },
-  glimmer:   { n: 'Glimmer', e: '✨', what: 'the little firefly', fly: 1, say: ['Blink blink! I will light the way!', 'I am not scared of the dark!', 'Twinkle twinkle!'] },
-  pip:       { n: 'Pip', e: '🧚', what: 'the mushroom fairy', fly: 1, say: ['La la la! Sing with me!', 'Fairy dust makes everything sparkle!', 'Whee! I love to fly!'] },
-  waddles:   { n: 'Waddles', e: '🐧', what: 'the penguin postman', fly: 0, say: ['Special delivery! A birthday hug!', 'Waddle waddle waddle!', 'I slide on my tummy. Wheee!'] },
-  flurry:    { n: 'Flurry', e: '🐲', what: 'the baby snow dragon', fly: 1, say: ['Rawr! That was my tiny roar!', 'I can fly you anywhere!', 'I sneeze snowflakes. Ah-choo!'] },
-  twinkle:   { n: 'Twinkle', e: '🐳', what: 'the baby narwhal', fly: 1, say: ['Splish splash! I love bubbles!', 'My horn is magic, you know!', 'Blub blub! Hello!'] },
-  nebby:     { n: 'Nebby', e: '🪐', what: 'the cosmic fluffy', fly: 1, say: ['Boop! I am so fluffy!', 'I come from the stars!', 'Zoom zoom zoom!'] },
-  sprinkles: { n: 'Sprinkles', e: '🦄', what: 'the secret caticorn', fly: 0, say: ['Meow-gic! I am a caticorn!', 'You found my secret garden!', 'Purrrr. Happy birthday!'] },
+  crumb:     { n: 'Crumb', e: '🧸', what: 'the gingerbread bear cub', fly: 0, hi: 'Crumb the gingerbread bear cub is your new friend!', say: ['Hee hee! I smell cookies!', 'Bear hugs are the best hugs!', 'I am made of gingerbread. Do not nibble me!'] },
+  glimmer:   { n: 'Glimmer', e: '✨', what: 'the little firefly', fly: 1, hi: 'Glimmer the little firefly is your new friend!', say: ['Blink blink! I will light the way!', 'I am not scared of the dark!', 'Twinkle twinkle!'] },
+  pip:       { n: 'Pip', e: '🧚', what: 'the mushroom fairy', fly: 1, hi: 'Pip the mushroom fairy is your new friend!', say: ['La la la! Sing with me!', 'Fairy dust makes everything sparkle!', 'Whee! I love to fly!'] },
+  waddles:   { n: 'Waddles', e: '🐧', what: 'the penguin postman', fly: 0, hi: 'Waddles the penguin postman is your new friend!', say: ['Special delivery! A birthday hug!', 'Waddle waddle waddle!', 'I slide on my tummy. Wheee!'] },
+  flurry:    { n: 'Flurry', e: '🐲', what: 'the baby snow dragon', fly: 1, hi: 'Flurry the baby snow dragon is your new friend!', say: ['Rawr! That was my tiny roar!', 'I can fly you anywhere!', 'I sneeze snowflakes. Ah-choo!'] },
+  twinkle:   { n: 'Twinkle', e: '🐳', what: 'the baby narwhal', fly: 1, hi: 'Twinkle the baby narwhal is your new friend!', say: ['Splish splash! I love bubbles!', 'My horn is magic, you know!', 'Blub blub! Hello!'] },
+  nebby:     { n: 'Nebby', e: '🪐', what: 'the cosmic fluffy', fly: 1, hi: 'Nebby the cosmic fluffy is your new friend!', say: ['Boop! I am so fluffy!', 'I come from the stars!', 'Zoom zoom zoom!'] },
+  sprinkles: { n: 'Sprinkles', e: '🦄', what: 'the secret caticorn', fly: 0, hi: 'Sprinkles the secret caticorn is your new friend!', say: ['Meow-gic! I am a caticorn!', 'You found my secret garden!', 'Purrrr. Happy birthday!'] },
 };
 const FRIEND_IDS = Object.keys(FRIENDS);
 
-const ITEMS = {
-  gumdrop:   { n: 'Gumdrop', e: '🍬', r: 0 },
-  honey:     { n: 'Honey Pot', e: '🍯', r: 0 },
-  shroom:    { n: 'Glow Mushroom', e: '🍄', r: 0 },
-  snowflake: { n: 'Snowflake', e: '❄️', r: 0 },
-  cheese:    { n: 'Moon Cheese', e: '🧀', r: 0 },
-  pearl:     { n: 'Pearl Shell', e: '🐚', r: 0 },
-  letter:    { n: 'Birthday Letter', e: '💌', r: 1 },
-  tiara:     { n: 'Snow Tiara', e: '👑', r: 1 },
-  stardust:  { n: 'Stardust', e: '✨', r: 1 },
-  feather:   { n: 'Owl Feather', e: '🦉', r: 1 },
-  rainbowfly:{ n: 'Rainbow Butterfly', e: '🦋', r: 2 },
-  sock:      { n: 'The Lost Sock', e: '🧦', r: 2 },
-  trident:   { n: 'Mermaid Trident', e: '🔱', r: 2 },
-  acorn:     { n: 'Golden Acorn', e: '🌰', r: 3, treasure: 1 },
-  iceheart:  { n: 'Ice Heart', e: '💎', r: 3, treasure: 1 },
-  starseed:  { n: 'Star Seed', e: '🌟', r: 3, treasure: 1 },
+const ITEMS = {       // the 20 collectibles — `at` is the page where each one hides
+  gumdrop:   { n: 'Gumdrop', e: '🍬', r: 0, at: 'woods' },
+  honey:     { n: 'Honey Pot', e: '🍯', r: 0, at: 'river' },
+  snowflake: { n: 'Snowflake', e: '❄️', r: 0, at: 'bridge' },
+  cheese:    { n: 'Moon Cheese', e: '🧀', r: 0, at: 'moon' },
+  stardust:  { n: 'Stardust', e: '✨', r: 0, at: 'comet' },
+  shroom:    { n: 'Glow Mushroom', e: '🍄', r: 1, at: 'hollow' },
+  letter:    { n: 'Birthday Letter', e: '💌', r: 1, at: 'bridge' },
+  pearl:     { n: 'Pearl Shell', e: '🐚', r: 1, at: 'lagoon' },
+  feather:   { n: 'Owl Feather', e: '🦉', r: 1, at: 'hollow' },
+  snowman:   { n: 'Snowman Buddy', e: '⛄', r: 1, at: 'lake' },
+  rainbowfly:{ n: 'Rainbow Butterfly', e: '🦋', r: 2, at: 'woods' },
+  tiara:     { n: 'Snow Tiara', e: '👑', r: 2, at: 'palace' },
+  cookie:    { n: 'Candy Cottage Cookie', e: '🍪', r: 2, at: 'cottage' },
+  sock:      { n: 'The Lost Sock', e: '🧦', r: 2, at: 'blackhole' },
+  acorn:     { n: 'Golden Acorn', e: '🌰', r: 3, at: 'cottage', treasure: 1 },
+  iceheart:  { n: 'Ice Heart', e: '💎', r: 3, at: 'cavern', treasure: 1 },
+  starseed:  { n: 'Star Seed', e: '🌟', r: 3, at: 'fluff', treasure: 1 },
+  trident:   { n: 'Mermaid Trident', e: '🔱', r: 4, at: 'lagoon' },
+  bell:      { n: 'Caticorn Bell', e: '🔔', r: 4, at: 'secret' },
   goldstar:  { n: 'Golden Wishing Star', e: '💫', r: 4 },
 };
 const TREASURES = ['acorn', 'iceheart', 'starseed'];
@@ -84,6 +87,11 @@ const BADGES = {
   hunter:  { n: 'Treasure Hunter', e: '🏆', r: 3, h: 'Find all 3 great treasures' },
   gold:    { n: 'Golden Star', e: '💫', r: 4, h: '???' },
   secret:  { n: 'The Secret Page', e: '🦄', r: 4, h: '???' },
+  smash:   { n: 'Asteroid Smasher', e: '☄️', r: 1, h: 'Smash the space rocks' },
+  launch:  { n: 'Blast Off!', e: '🚀', r: 0, h: 'Launch the rocket' },
+  boo:     { n: 'Brave Heart', e: '👻', r: 1, h: 'Get a fright… three times' },
+  monsters:{ n: 'Monster Finder', e: '👾', r: 3, h: 'Find every hiding monster' },
+  collector:{ n: 'Super Collector', e: '💎', r: 4, h: 'Find all 20 treasures' },
   story:   { n: 'Storyteller', e: '📚', r: 2, h: 'Find 4 endings' },
   queen:   { n: 'Queen of Stories', e: '👸', r: 4, h: 'Find every ending' },
 };
@@ -105,12 +113,12 @@ const ENDINGS = {
 const SAVE_KEY = 'isla-storybook-v1';
 const Store = {
   load() { try { const s = localStorage.getItem(SAVE_KEY); if (s) return JSON.parse(s); } catch (e) { } return null; },
-  save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(G)); } catch (e) { } },
+  save() { try { syncSlot(); localStorage.setItem(SAVE_KEY, JSON.stringify(G)); } catch (e) { } },
 };
 function freshGame() {
   return {
-    v: 1, run: null, look: null, slots: [null, null, null],
-    album: { items: {}, friends: {}, badges: {}, endings: {}, pages: {}, wish: {}, stories: 0 },
+    v: 1, run: null, look: null, cur: null, slots: [null, null, null, null, null],
+    album: { items: {}, friends: {}, badges: {}, endings: {}, pages: {}, wish: {}, boo: {}, stories: 0 },
     opts: { snd: true, music: true, read: true },
   };
 }
@@ -119,10 +127,19 @@ let G = (() => {
   const d = freshGame(), s = Store.load();
   if (!s || s.v !== 1) return d;
   s.album = Object.assign(d.album, s.album || {}); s.opts = Object.assign(d.opts, s.opts || {});
-  if (!Array.isArray(s.slots)) s.slots = d.slots;
+  if (!Array.isArray(s.slots) || s.slots.length !== 5) {         // older saves had three bookmarks and one shared hero
+    const old = Array.isArray(s.slots) ? s.slots.filter(q => q && q.run) : []; s.slots = [null, null, null, null, null]; s.cur = null;
+    if (s.run) { s.slots[0] = { run: s.run, look: s.look, title: '' }; s.cur = 0; }
+    old.forEach(q => { const i = s.slots.findIndex(z => !z); if (i >= 0) s.slots[i] = { run: q.run, look: s.look, title: '' }; });
+  }
+  if (s.cur != null && s.slots[s.cur]) { s.run = s.slots[s.cur].run; s.look = s.slots[s.cur].look; } else if (!s.run) s.cur = null;
   return s;
 })();
 let R = G.run;                       // the current story run (null until a story starts)
+/* Five story slots. The story being played is always kept in its slot, together with its hero. */
+function syncSlot() { if (G.cur != null && G.run) { const s = G.slots[G.cur] || {}; G.slots[G.cur] = { run: G.run, look: G.look, title: s.title || '' }; } }
+function useSlot(i) { syncSlot(); const s = G.slots[i]; G.cur = i; G.run = s.run; G.look = s.look; R = G.run; }
+function newStory(i) { syncSlot(); if (i == null) i = G.slots.findIndex(s => !s); if (i < 0) return false; G.cur = i; G.slots[i] = null; G.run = newRun(); G.look = null; G.album.stories++; return true; }
 const has = id => !!(R && R.items[id]);
 const pal = id => !!(R && R.friends.includes(id));
 const flag = k => (R && R.flags[k]) || 0;
@@ -143,13 +160,15 @@ const Snd = {
       const comp = c.createDynamicsCompressor(); comp.connect(c.destination);
       this.out = c.createGain(); this.out.gain.value = G.opts.snd ? 0.9 : 0; this.out.connect(comp);
       this.mus = c.createGain(); this.mus.gain.value = G.opts.music ? 0.55 : 0; this.mus.connect(comp);
+      this.vox = c.createGain(); this.vox.gain.value = 1.3; this.vox.connect(comp);
+      this.song = c.createGain(); this.song.gain.value = G.opts.music ? 0.55 : 0; this.song.connect(comp);
       const dl = c.createDelay(1); dl.delayTime.value = 0.34; const fb = c.createGain(); fb.gain.value = 0.32;
       this.mus.connect(dl); dl.connect(fb); fb.connect(dl); const wet = c.createGain(); wet.gain.value = 0.5; dl.connect(wet); wet.connect(comp);
       const len = c.sampleRate; this.nbuf = c.createBuffer(1, len, c.sampleRate);
       const d = this.nbuf.getChannelData(0); for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
     } catch (e) { this.ctx = null; }
   },
-  apply() { if (!this.ctx) return; this.out.gain.value = G.opts.snd ? 0.9 : 0; this.mus.gain.value = G.opts.music ? 0.55 : 0; },
+  apply() { if (!this.ctx) return; this.out.gain.value = G.opts.snd ? 0.9 : 0; this.mus.gain.value = this.song.gain.value = G.opts.music ? 0.55 : 0; },
   tone(f, d = 0.2, o = {}) {
     const c = this.ctx; if (!c) return;
     const t = c.currentTime + (o.at || 0), os = c.createOscillator(), g = c.createGain();
@@ -190,9 +209,11 @@ const sfx = {
   zap() { Snd.tone(1400, 0.25, { type: 'sawtooth', vol: 0.07, to: 200 }); },
 };
 
-/* Gentle generative music-box, one mood per world */
+/* Music: a real track per world (music/<mood>.mp3 — see music/CREDITS.txt).
+   If a track can't be loaded, a gentle generated music-box plays instead. */
+const SONGS = new Set('/*MUSICLIST*/'.split(' '));
 const Music = {
-  cur: null, timer: null, step: 0, next: 0, pos: 3,
+  cur: null, timer: null, step: 0, next: 0, pos: 3, src: null, real: false, tok: 0,
   tracks: {
     home:  { bpm: 104, root: 60, sc: [0, 2, 4, 7, 9], bass: [0, 5, 7, 0], wave: 'triangle', dens: 0.5, len: 0.5 },
     woods: { bpm: 100, root: 67, sc: [0, 2, 4, 7, 9], bass: [0, -3, 5, 7], wave: 'triangle', dens: 0.55, len: 0.45 },
@@ -205,10 +226,22 @@ const Music = {
   play(name) {
     if (this.cur === name) return; this.cur = name; this.step = 0; this.next = 0;
     if (!this.timer) this.timer = setInterval(() => this.tick(), 110);
+    this.song(name);
   },
-  stop() { this.cur = null; },
+  stop() { this.cur = null; this.tok++; this.fade(); },
+  fade() { const s = this.src; this.src = null; this.real = false; if (s) { try { s.g.gain.setTargetAtTime(0, Snd.ctx.currentTime, 0.25); s.n.stop(Snd.ctx.currentTime + 1.3); } catch (e) { } } },
+  song(name) {
+    const c = Snd.ctx, my = ++this.tok; this.fade();
+    if (!SONGS.has(name) || !c || !/^https?:$/.test(location.protocol)) return;
+    this.real = true;                                          // the music-box stays quiet while a real track plays
+    fetch('music/' + name + '.mp3').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => new Promise((ok, no) => c.decodeAudioData(b, ok, no))).then(buf => {
+      if (my !== this.tok) return; const n = c.createBufferSource(), g = c.createGain();
+      n.buffer = buf; n.loop = true; g.gain.value = 0; g.gain.setTargetAtTime(0.6, c.currentTime, 0.6); n.connect(g); g.connect(Snd.song); n.start(); this.src = { n, g };
+    }).catch(() => { if (my === this.tok) this.real = false; });
+  },
+  kick() { if (this.cur && !this.src && !this.real && Snd.ctx) this.song(this.cur); },      // called once sound is unlocked
   tick() {
-    const c = Snd.ctx; if (!c || !this.cur || !G.opts.music || c.state !== 'running') return;
+    const c = Snd.ctx; if (!c || !this.cur || this.real || !G.opts.music || c.state !== 'running') return;
     const tr = this.tracks[this.cur], spb = 30 / tr.bpm;
     if (this.next < c.currentTime) this.next = c.currentTime + 0.05;
     while (this.next < c.currentTime + 0.4) { this.note(tr, this.step++, this.next - c.currentTime); this.next += spb; }
@@ -239,33 +272,81 @@ function playBirthdayTune() {
 }
 
 /* ---------------------------------------------------------------------
-   STORYTELLER VOICE (speech synthesis reads every page aloud)
+   STORYTELLER VOICE
+   Every sentence of the story is a recorded clip in voice/<hash>.mp3
+   (made by tools/make-voice.py).  If a clip is missing, or the app is
+   opened straight from a file, the device's own voice is used instead.
 --------------------------------------------------------------------- */
+const VOX = new Set('/*VOXLIST*/'.split(' '));
 const Voice = {
-  v: null, ready: false, talking: false,
+  v: null, ready: false, talking: false, seq: 0, src: null, bufs: new Map(),
   choose() {
     if (!window.speechSynthesis) return;
     const vs = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
     if (!vs.length) return;
-    const prefs = [/Samantha/i, /Google UK English Female/i, /Microsoft (Aria|Jenny|Sonia|Libby)/i, /Karen|Moira|Tessa|Serena|Fiona/i, /Google US English/i, /female/i, /Zira|Hazel|Susan/i];
+    const prefs = [/Premium|Enhanced|Natural|Neural|Online/i, /Samantha|Ava|Allison|Zoe|Nicky/i, /Google UK English Female/i, /Microsoft (Aria|Jenny|Sonia|Libby)/i, /Karen|Moira|Tessa|Serena|Fiona/i, /Google US English/i, /female/i, /Zira|Hazel|Susan/i];
     for (const p of prefs) { const f = vs.find(v => p.test(v.name)); if (f) { this.v = f; break; } }
     if (!this.v) this.v = vs[0]; this.ready = true;
   },
-  clean(t) { return String(t).replace(/<[^>]+>/g, ' ').replace(/[\u{1F000}-\u{1FFFF}\u{2190}-\u{2BFF}\u{FE0F}\u{200D}]/gu, ' ').replace(/\s+/g, ' ').trim(); },
-  say(txt, force) {
-    if (!window.speechSynthesis || (!G.opts.read && !force)) return;
-    try {
-      speechSynthesis.cancel(); if (!this.ready) this.choose();
-      const u = new SpeechSynthesisUtterance(this.clean(txt));
-      if (this.v) { u.voice = this.v; u.lang = this.v.lang; } else u.lang = 'en-US';
-      u.rate = 0.88; u.pitch = 1.18; u.volume = 1;
-      const btn = $('#pSay');
-      u.onstart = () => { this.talking = true; btn && btn.classList.add('talk'); this.duck(true); };
-      u.onend = u.onerror = () => { this.talking = false; btn && btn.classList.remove('talk'); this.duck(false); };
-      speechSynthesis.speak(u);
-    } catch (e) { }
+  fmt(t) { return String(t).replace(/\{N\}/g, NAME); },
+  clean(t) { return this.fmt(t).replace(/<[^>]+>/g, ' ').replace(/[\u{1F000}-\u{1FFFF}\u{2190}-\u{2BFF}\u{FE0F}\u{200D}]/gu, ' ').replace(/\s+/g, ' ').trim(); },
+  /* cut into sentences — tools/make-voice.py uses exactly the same rule */
+  split(t) {
+    const out = [], n = t.length; let a = 0;
+    for (let i = 0; i < n; i++) {
+      if ('.!?…'.indexOf(t[i]) < 0) continue;
+      let j = i + 1; while (j < n && '.!?…'.indexOf(t[j]) >= 0) j++; while (j < n && '”’"\''.indexOf(t[j]) >= 0) j++;
+      let k = j; while (k < n && t[k] === ' ') k++;
+      if (k >= n || (k > j && /[A-Z“"]/.test(t[k]))) { const s = t.slice(a, j).trim(); if (s) out.push(s); a = k; }
+      i = j - 1;
+    }
+    const rest = t.slice(a).trim(); if (rest) out.push(rest); return out;
   },
-  duck(on) { try { if (Snd.ctx && G.opts.music) Snd.mus.gain.setTargetAtTime(on ? 0.18 : 0.55, Snd.ctx.currentTime, 0.25); } catch (e) { } },
-  stop() { try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) { } this.duck(false); },
+  hash(s) { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16).padStart(8, '0'); },
+  clip(h) {
+    let p = this.bufs.get(h);
+    if (!p) {
+      p = fetch('voice/' + h + '.mp3').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => new Promise((ok, no) => Snd.ctx.decodeAudioData(b, ok, no)));
+      this.bufs.set(h, p); p.catch(() => this.bufs.delete(h)); if (this.bufs.size > 70) this.bufs.delete(this.bufs.keys().next().value);
+    }
+    return p;
+  },
+  preload(txt) { if (!Snd.ctx) return; for (const s of this.split(this.clean(txt))) { const h = this.hash(s); if (VOX.has(h)) this.clip(h).catch(() => { }); } },
+  say(txt, force, done) {
+    if (!G.opts.read && !force) { if (done) done(); return; }
+    let who = ''; const pm = /^@(\w+) /.exec(String(txt)); if (pm) { who = pm[1] + '|'; txt = String(txt).slice(pm[0].length); }   // '@crumb Hello!' is spoken in Crumb's voice
+    this.stop(); const my = ++this.seq, parts = this.split(this.clean(txt)), btn = $('#pSay');
+    if (!parts.length) { if (done) done(); return; }
+    this.talking = true; btn && btn.classList.add('talk'); this.duck(true);
+    const next = i => {
+      if (my !== this.seq) return;
+      if (i >= parts.length) { this.talking = false; btn && btn.classList.remove('talk'); this.duck(false); if (done) done(); return; }
+      const s = parts[i], hw = this.hash(who + s), h = VOX.has(hw) ? hw : this.hash(s), c = Snd.ctx;
+      if (VOX.has(h) && c && c.state === 'running') {
+        this.clip(h).then(buf => {
+          if (my !== this.seq) return; const src = c.createBufferSource(); src.buffer = buf; src.connect(Snd.vox); this.src = src;
+          src.onended = () => { if (this.src === src) this.src = null; setTimeout(() => next(i + 1), 120); }; src.start();
+        }).catch(() => this.tts(s, my, () => next(i + 1)));
+      } else this.tts(s, my, () => next(i + 1));
+    };
+    next(0);
+  },
+  tts(s, my, cb) {                                           // the device's own voice
+    let fired = false; const go = () => { if (!fired) { fired = true; if (my === this.seq) cb(); } };
+    try {
+      if (!window.speechSynthesis) return setTimeout(go, 300);
+      if (!this.ready) this.choose();
+      const u = new SpeechSynthesisUtterance(s);
+      if (this.v) { u.voice = this.v; u.lang = this.v.lang; } else u.lang = 'en-US';
+      u.rate = 0.9; u.pitch = 1.1; u.volume = 1; u.onend = u.onerror = go; speechSynthesis.speak(u);
+      setTimeout(go, 1500 + s.length * 110);
+    } catch (e) { setTimeout(go, 300); }
+  },
+  duck(on) { try { if (Snd.ctx && G.opts.music) { Snd.mus.gain.setTargetAtTime(on ? 0.16 : 0.55, Snd.ctx.currentTime, 0.25); Snd.song.gain.setTargetAtTime(on ? 0.14 : 0.55, Snd.ctx.currentTime, 0.25); } } catch (e) { } },
+  stop() {
+    this.seq++; if (this.src) { try { this.src.onended = null; this.src.stop(); } catch (e) { } this.src = null; }
+    try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) { }
+    if (this.talking) { this.talking = false; const b = $('#pSay'); b && b.classList.remove('talk'); } this.duck(false);
+  },
 };
 if (window.speechSynthesis) { Voice.choose(); speechSynthesis.onvoiceschanged = () => Voice.choose(); }

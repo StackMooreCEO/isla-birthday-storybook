@@ -1,5 +1,6 @@
 .claude/
 tools/.tmp/
+tools/.voice/
 _fftest/
 *.pyc
 __pycache__/

@@ -5,7 +5,7 @@
 /* ---------------- 17. THE RAINBOW CROSSROADS ---------------- */
 Scenes.crossroads = {
   world: 'sky', title: 'The Rainbow Crossroads', icon: '🌈', music: 'sky', hero: { x: 0.11, y: 0.96, s: 0.26 },
-  text: () => R.friends.length ? 'High in the sky floated the Rainbow Crossroads, with a bridge to every world. And because ' + NAME + ' had a friend to hold hands with, the <b>golden star stairs</b> appeared!'
+  text: () => R.friends.length ? 'High in the sky floated the Rainbow Crossroads, with a bridge to every world. And because {N} had a friend to hold hands with, the <b>golden star stairs</b> appeared!'
     : 'High in the sky floated the Rainbow Crossroads, with a bridge to every world. The golden star stairs were hiding… they only appear for <b>friends holding hands.</b>',
   choices: () => [{ e: '🌲', n: 'Woods', to: 'woods' }, { e: '❄️', n: 'Ice', to: 'bridge' }, { e: '🚀', n: 'Space', to: 'moon' }, { e: '🐚', n: 'Rain slide', to: 'lagoon' },
   R.friends.length ? { e: '⭐', n: 'Star stairs', to: 'nest', gold: true } : { e: '⭐', n: 'Star stairs', lock: 'The star stairs only appear for friends holding hands. Go and make a friend first!', lockE: '👯❓' }],
@@ -120,7 +120,11 @@ const TWINKLE = [72, 72, 79, 79, 81, 81, 79, 77, 77, 76, 76, 74, 74, 72];
 function themedEnding() { for (const w of R.worlds) { if (w === 'woods' && pal('crumb')) return 'feast'; if (w === 'ice' && has('tiara')) return 'ball'; if (w === 'space' && pal('nebby')) return 'parade'; } return null; }
 Scenes.nest = {
   world: 'sky', title: 'The Nest of Stars', icon: '⭐', music: 'sky', hero: { x: 0.12, y: 0.96, s: 0.26 }, noWish: true,
-  text: () => { const f = R.worlds.find(w => w === 'woods' || w === 'ice' || w === 'space'), nm = { woods: 'the Gumdrop Woods', ice: 'the snowy Frostglass Kingdom', space: 'the Starfluff Galaxy' }[f] || 'the storybook'; return 'At the very top of the sky, in a nest of sleepy baby stars, sat the <b>birthday wish!</b> “You found me!” it giggled. “I flew through ' + nm + ' to see the whole wide world before I came true. Now, ' + NAME + '… what shall we wish for?”'; },
+  text: () => {
+    const f = R.worlds.find(w => w === 'woods' || w === 'ice' || w === 'space');
+    const mid = { woods: '“I flew through the Gumdrop Woods, to see the whole wide world before I came true.', ice: '“I flew through the snowy Frostglass Kingdom, to see the whole wide world before I came true.', space: '“I flew through the Starfluff Galaxy, to see the whole wide world before I came true.' }[f] || '“I flew through the storybook, to see the whole wide world before I came true.';
+    return 'At the very top of the sky, in a nest of sleepy baby stars, sat the <b>birthday wish!</b> “You found me!” it giggled. ' + mid + ' Now, {N}… what shall we wish for?”';
+  },
   choices: () => {
     const n = R.friends.length, th = themedEnding(), T = { feast: ['🍰', 'Gingerbread feast'], ball: ['⛄', 'Snowflake ball'], parade: ['🚀', 'Star parade'] };
     const pickE = id => () => setFlag('ending', id);
@@ -132,7 +136,7 @@ Scenes.nest = {
   hints: () => [['💖🤗', 'Give the wish a cuddle!'], ['⭐🎵', 'Tap the baby stars to play a lullaby!']],
   enter(S) {
     const d = S.d, { w, sh } = S, u = S.u; d.k = 0; d.hug = 0; d.wx = w * 0.58; d.wy = sh * 0.5;
-    S.add({ x: d.wx, y: d.wy, r: u * 10, hint: true, tap(th) { d.hug = 1; sfx.giggle(); FX.hearts(th.x, th.y, 10); FX.sparkle(th.x, th.y, 12); say(th.x, th.y - u * 12, '💖', pick(['I missed you!', 'That tickles!', 'You are the best wisher ever!']), true); } });
+    S.add({ x: d.wx, y: d.wy, r: u * 10, hint: true, tap(th) { d.hug = 1; sfx.giggle(); FX.hearts(th.x, th.y, 10); FX.sparkle(th.x, th.y, 12); say(th.x, th.y - u * 12, '💖', pick(['@wish I missed you!', '@wish That tickles!', '@wish You are the best wisher ever!']), true); } });
     [[0.36, 0.3], [0.46, 0.16], [0.7, 0.14], [0.82, 0.3], [0.9, 0.52]].forEach(([fx, fy], i) => S.add({ x: w * fx, y: sh * fy, r: u * 4.5, lit: 0, upd(th, dt) { th.lit = Math.max(0, th.lit - dt * 1.5); }, draw(g, th, t) { const r = u * (3.4 + th.lit * 1.2); g.save(); g.globalCompositeOperation = 'lighter'; glow(g, th.x, th.y, r * 3, '#fff7a8', 0.4 + th.lit * 0.5); g.restore(); g.save(); g.translate(th.x, th.y + Math.sin(t * 1.4 + i) * u); g.rotate(Math.sin(t + i) * 0.15); g.lineJoin = 'round'; starPath(g, 0, 0, r, 5, 0.56); g.fillStyle = '#ffe680'; g.fill(); g.lineWidth = r * 0.14; g.strokeStyle = '#fff'; g.stroke(); eyes(g, r * 0.24, 0, r * 0.11, t, i, th.lit < 0.2); smile(g, 0, r * 0.2, r * 0.1, 1.2); g.restore(); if (th.lit < 0.2) emoji(g, '💤', th.x + r * 1.1, th.y - r * 1.1, r * 0.8, 0.8); }, tap(th) { th.lit = 1; const n = TWINKLE[d.k++ % TWINKLE.length]; Snd.tone(midi(n), 0.7, { type: 'triangle', vol: 0.22 }); Snd.tone(midi(n + 12), 0.5, { vol: 0.08 }); FX.sparkle(th.x, th.y, 8, ['#fff7a8', '#fff']); } }));
   },
   bg(g, S) {
@@ -165,19 +169,19 @@ const PARTY_THEME = {
   caticorn: { sky: ['#ff9fd8', '#d3b8ff', '#bff0ff'], ground: '#ffe0f3', rb: 1, night: 1, fw: 3 },
 };
 const END_TEXT = {
-  cozy: 'The wish flew home with ' + NAME + ' and landed — plip! — right on top of her birthday cake. She closed her eyes and wished… and it came true: the cosiest, happiest birthday ever, with all the people who love her.',
-  friends: NAME + ' wished for a party with her new friends — and POP! There they all were, in party hats, singing “Happy Birthday” as loudly as they could!',
-  biggest: NAME + ' wished for the BIGGEST party ever. Friends came from the woods, the ice and the stars! There was dancing, and fireworks, and a cake as tall as a house.',
-  feast: NAME + ' wished for a Gingerbread Feast! The bear family baked a cake as big as their cottage, with gumdrops on top — and Crumb got icing all over his nose.',
-  ball: NAME + ' wished for a Snowflake Ball! Princess Winterbell made it snow sparkles, and everybody danced on the shiny floor until the stars came out.',
-  parade: NAME + ' wished for a Starlight Parade! Rockets, comets and cosmic fluffies zoomed across the sky, writing “HAPPY BIRTHDAY ' + NAME.toUpperCase() + '” in stars.',
-  rainbow: 'With the Golden Acorn, the Ice Heart and the Star Seed, ' + NAME + ' wished for ALL the worlds to be joined by a rainbow, for ever and ever. And so they were! Everybody cheered for ' + NAME + ', Queen of the Rainbow!',
+  cozy: 'The wish flew home with {N} and landed — plip! — right on top of her birthday cake. She closed her eyes and wished… and it came true: the cosiest, happiest birthday ever, with all the people who love her.',
+  friends: '{N} wished for a party with her new friends — and POP! There they all were, in party hats, singing “Happy Birthday” as loudly as they could!',
+  biggest: '{N} wished for the BIGGEST party ever. Friends came from the woods, the ice and the stars! There was dancing, and fireworks, and a cake as tall as a house.',
+  feast: '{N} wished for a Gingerbread Feast! The bear family baked a cake as big as their cottage, with gumdrops on top — and Crumb got icing all over his nose.',
+  ball: '{N} wished for a Snowflake Ball! Princess Winterbell made it snow sparkles, and everybody danced on the shiny floor until the stars came out.',
+  parade: '{N} wished for a Starlight Parade! Rockets, comets and cosmic fluffies zoomed across the sky, writing “Happy Birthday {N}” in stars.',
+  rainbow: 'With the Golden Acorn, the Ice Heart and the Star Seed, {N} wished for ALL the worlds to be joined by a rainbow, for ever and ever. And so they were! Everybody cheered for {N}, Queen of the Rainbow!',
   caticorn: 'Sprinkles the caticorn touched the wish with her magic horn. It became a hundred wishes — one for every friend! Rainbows filled the sky. It was the most magical birthday in any book, ever.',
 };
 Scenes.party = {
   world: 'party', title: 'The Birthday Party', icon: '🎉', music: 'party', hero: { x: 0.14, y: 0.96, s: 0.3 }, noWish: true,
-  text: () => END_TEXT[flag('ending') || 'cozy'] + ' <b>The End. Happy birthday, ' + NAME + '!</b>',
-  choices: () => [{ e: '📖', n: 'New story!', gold: true, act: () => beginStory(true) }, { e: '🎂', n: 'Cake again', act: () => { G.run = null; Store.save(); go('_cake'); } }],
+  text: () => END_TEXT[flag('ending') || 'cozy'] + ' <b>The End. Happy birthday, {N}!</b>',
+  choices: () => [{ e: '📖', n: 'New story!', gold: true, act: () => beginStory(true) }, { e: '🎂', n: 'Cake again', act: () => { App.intro.fresh = true; go('_cake'); } }],
   hints: () => [['🎂💥', 'Tap the cake!'], ['🎈', 'Pop the balloons!']],
   enter(S) {
     const d = S.d, { w, sh } = S, u = S.u, e = flag('ending') || 'cozy'; d.e = e; d.th = PARTY_THEME[e]; d.fw = 0.5; d.W = sh * 0.3; d.cx = w * 0.6; d.cy = sh * 0.9; d.pop = 1;
@@ -217,7 +221,7 @@ Scenes.party = {
     if (th.snow) snowfall(g, S, t, 40);
     // cake + the wish come true
     d.pop = Math.min(1, d.pop + dt * 2); const k = d.pop < 1 ? Math.max(0.01, 1 + Math.sin(d.pop * Math.PI) * 0.25 - (1 - d.pop)) : 1;
-    g.save(); g.translate(d.cx, d.cy); g.scale(k, k); g.translate(-d.cx, -d.cy); drawCake(g, d.cx, d.cy, d.W, t, null); g.restore();
+    g.save(); g.translate(d.cx, d.cy); g.scale(k, k); g.translate(-d.cx, -d.cy); cake3D(g, d.cx, d.cy - d.W * 0.09, d.W, { yaw: t * 0.5, t, sq: Math.sin(t * 2.2) * 0.012 }); g.restore();
     drawWish(g, d.cx + Math.sin(t * 1.3) * d.W * 0.5, d.cy - d.W * 1.15 + Math.sin(t * 2.1) * u * 3, u * 5, t, wishColor());
   },
 };
@@ -235,7 +239,7 @@ Scenes.secret = {
       x: w * 0.64, y: sh * 0.58, r: u * 10, hint: true, j: 0,
       upd(th, dt) { th.j = Math.max(0, th.j - dt * 2); },
       draw(g, th, t) { cloud(g, th.x, th.y + u * 12, u * 13, '#fff'); FRIENDS.sprinkles.draw(g, th.x, th.y + u * 12 - Math.abs(Math.sin(th.j * 10)) * th.j * u * 3, u * 22, t, { happy: d.n < 3 }); if (d.n < 2) emoji(g, '💤', th.x + u * 9, th.y - u * 11 + Math.sin(t * 2) * 3, u * 5, 0.9); },
-      tap(th) { th.j = 1; sfx.note(d.n * 2 + 3); FX.hearts(th.x, th.y, 6); FX.sparkle(th.x, th.y - u * 10, 10); if (++d.n >= 3) { th.dead = true; App.flash = 0.5; befriend('sprinkles', th.x, th.y); tell('Boop! Sprinkles opened her sparkly eyes. “Meow-gic! You found my secret garden! I’ll come with you — and I’ll make your wish <b>extra magical.</b>”'); } },
+      tap(th) { th.j = 1; sfx.note(d.n * 2 + 3); FX.hearts(th.x, th.y, 6); FX.sparkle(th.x, th.y - u * 10, 10); if (++d.n >= 3) { th.dead = true; App.flash = 0.5; befriend('sprinkles', th.x, th.y); give('bell', th.x, th.y - u * 8); tell('Boop! Sprinkles opened her sparkly eyes. “Meow-gic! You found my secret garden! Take my magic <b>Caticorn Bell.</b> I’ll come with you, and I’ll make your wish extra magical!”'); } },
     });
     RAINBOW.forEach((c, i) => S.add({ x: w * (0.36 + i * 0.1), y: sh * (0.84 + (i % 2) * 0.07) - u * 6, by: sh * (0.84 + (i % 2) * 0.07), r: u * 4.5, b: 0, upd(th, dt) { th.b = Math.max(0, th.b - dt * 1.5); }, draw(g, th, t) { line(g, th.x, th.by, th.x + Math.sin(t * 1.5 + i) * u, th.y, u * 0.7, '#57c48f'); if (th.b > 0) { g.save(); g.globalCompositeOperation = 'lighter'; glow(g, th.x, th.y, u * 9, c, th.b * 0.7); g.restore(); } flower(g, th.x + Math.sin(t * 1.5 + i) * u, th.y, u * (3.4 + th.b * 1.5), c, '#fff'); }, tap(th) { th.b = 1; sfx.note(i + 1); FX.burst(th.x, th.y, { n: 10, k: 'heart', c: [c], v: 160, g: -60, s: 10, life: 1.2 }); } }));
   },

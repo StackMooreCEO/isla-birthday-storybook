@@ -12,7 +12,7 @@ function gumdropArt(g, x, y, s, col) {
 /* ---------------- 1. THE BIRTHDAY ROOM ---------------- */
 Scenes.room = {
   world: 'home', title: 'The Birthday Room', icon: '🎂', music: 'home', hero: { x: 0.13, y: 0.95, s: 0.3 },
-  text: () => 'Whoosh! The birthday wish zoomed out of the cake and into the <b>magic storybook!</b> There are three ways to chase it: the leafy green door, the frosty blue door, or the rocket ship. Which way, ' + NAME + '?',
+  text: () => 'Whoosh! The birthday wish zoomed out of the cake and into the <b>magic storybook!</b> There are three ways to chase it: the leafy green door, the frosty blue door, or the rocket ship. Which way, {N}?',
   choices: () => [{ e: '🌲', n: 'Green door', to: 'woods' }, { e: '❄️', n: 'Blue door', to: 'bridge' }, { e: '🚀', n: 'Rocket', to: 'moon' }],
   hints: () => [['🎈🎈🎈', 'Pop all the balloons!']],
   enter(S) {
@@ -50,9 +50,6 @@ Scenes.room = {
     g.save(); g.clip(); g.fillStyle = '#ff5fa8'; g.fillRect(x - rw, ry - rh, rw * 2, rh * 0.24); g.fillStyle = '#ffc93e'; g.fillRect(x - rw, ry - rh * 0.22, rw * 2, rh * 0.05); g.restore();
     circ(g, x, ry - rh * 0.52, rw * 0.3, '#ff8ecb'); circ(g, x, ry - rh * 0.52, rw * 0.22, '#8fd9ff'); circ(g, x - rw * 0.07, ry - rh * 0.55, rw * 0.06, '#fff');
     star(g, x, ry - rh * 0.3, rw * 0.13, '#ffc93e');
-    // toy blocks
-    const B = [['#7fe0ff', 'I'], ['#ffc93e', 'S'], ['#b784ff', 'L'], ['#8ef0a7', 'A']], bs = sh * 0.06; g.font = '900 ' + bs * 0.7 + 'px ' + FONT; g.textAlign = 'center'; g.textBaseline = 'middle';
-    B.forEach((b, i) => { const bx = w * 0.235 + i * bs * 1.08, by = fy + 4 - (i % 2) * 2; rr(g, bx, by - bs, bs, bs, bs * 0.16, b[0]); g.fillStyle = '#fff'; g.fillText(b[1], bx + bs / 2, by - bs / 2 + 1); });
   },
   draw(g, S, t) {
     const { w, sh } = S, fy = sh * 0.68, bx = w * 0.55, by = fy + (sh - fy) * 0.6, bw = sh * 0.2;
@@ -69,7 +66,7 @@ Scenes.room = {
 /* ---------------- 2. THE GUMDROP PATH ---------------- */
 Scenes.woods = {
   world: 'woods', title: 'The Gumdrop Path', icon: '🌲', music: 'woods', hero: { x: 0.13, y: 0.95, s: 0.3 },
-  text: () => NAME + ' skipped down the Gumdrop Path. The trees were made of <b>cotton candy!</b> A trail of cookie crumbs went one way… and twinkly fireflies went the other.' + (pal('crumb') ? ' “Cookies!” giggled Crumb.' : ''),
+  text: () => '{N} skipped down the Gumdrop Path. The trees were made of <b>cotton candy!</b> A trail of cookie crumbs went one way… and twinkly fireflies went the other.' + (pal('crumb') ? ' “Cookies!” giggled Crumb.' : ''),
   choices: () => [{ e: '🍪', n: 'Cookie crumbs', to: 'cottage' }, { e: '✨', n: 'Fireflies', to: 'hollow' }, { e: '🚪', n: 'Home', to: 'room' }],
   hints: () => [['🦋💗 🦋💛 🦋💙', 'Tap the butterflies. Pink, then yellow, then blue!'], ['🍬', 'Tap the big gumdrops!']],
   enter(S) {
@@ -81,7 +78,7 @@ Scenes.woods = {
       tap(th) {
         sfx.note(k * 2 + 2); th.spin = 1; FX.sparkle(th.x, th.y, 8, [c, '#fff']);
         d.seq.push(k); if (d.seq[d.seq.length - 1] !== d.seq.length - 1) d.seq = k === 0 ? [0] : [];
-        if (d.seq.length === 3) { d.seq = []; badge('flutter'); give('rainbowfly', th.x, th.y); Confetti.explode(th.x, th.y, 80, 0.6, S.u / 7); tell('The three butterflies danced together and made a <b>Rainbow Butterfly!</b> It landed right on ' + NAME + '’s nose.'); }
+        if (d.seq.length === 3) { d.seq = []; badge('flutter'); give('rainbowfly', th.x, th.y); Confetti.explode(th.x, th.y, 80, 0.6, S.u / 7); tell('The three butterflies danced together and made a <b>Rainbow Butterfly!</b> It landed right on {N}’s nose.'); }
       },
     }));
     [[0.47, 0.9, '#ff5fa8'], [0.6, 0.78, '#b784ff'], [0.74, 0.9, '#52d6c4']].forEach(([fx, fy, c], i) => S.add({
@@ -119,7 +116,7 @@ Scenes.woods = {
 /* ---------------- 3. THE GINGERBREAD BEARS ---------------- */
 Scenes.cottage = {
   world: 'woods', title: 'The Cookie Cottage', icon: '🍪', music: 'woods', hero: { x: 0.11, y: 0.95, s: 0.29 },
-  text: () => has('acorn') && flag('acornDust') === 1 ? NAME + ' sprinkled stardust on the cookie house. It sparkled like gold! Papa Bear was so happy, he gave her the <b>Golden Acorn.</b>'
+  text: () => has('acorn') && flag('acornDust') === 1 ? '{N} sprinkled stardust on the cookie house. It sparkled like gold! Papa Bear was so happy, he gave her the <b>Golden Acorn.</b>'
     : pal('crumb') ? 'The gingerbread bears waved hello. Crumb gave Mama Bear a big, squishy hug. “Have you found the wish yet?” asked Papa Bear.'
       : 'A house made of cookies! Papa Bear, Mama Bear and baby Crumb were made of <b>gingerbread.</b> “Happy birthday!” they cheered. “Your wish flew by, giggling!”',
   choices: () => [{ e: '🍯', n: 'Honey River', to: 'river' }, { e: '✨', n: 'Dark hollow', to: 'hollow' }, { e: '🍬', n: 'Gumdrop Path', to: 'woods' }],
@@ -136,10 +133,10 @@ Scenes.cottage = {
         tap(th) {
           th.v = S.u * 70; th.hop = 0.01; sfx.note(b.k * 2); FX.hearts(th.x, th.y - th.r, 3);
           d.seq.push(b.k); if (d.seq[d.seq.length - 1] !== d.seq.length - 1) d.seq = b.k === 0 ? [0] : [];
-          if (b.k === 2 && !pal('crumb') && ++d.peek >= 3) { th.dead = true; befriend('crumb', th.x, th.y); tell('Peekaboo! Baby Crumb laughed so much he did a roly-poly. “Can I come too?” Now <b>Crumb</b> is ' + NAME + '’s friend!'); }
+          if (b.k === 2 && !pal('crumb') && ++d.peek >= 3) { th.dead = true; befriend('crumb', th.x, th.y); tell('Peekaboo! Baby Crumb laughed so much he did a roly-poly. “Can I come too?” Now <b>Crumb</b> is {N}’s friend!'); }
           if (d.seq.length === 3) {
             d.seq = []; badge('choir'); sfx.friend(); Confetti.explode(S.w * 0.58, S.sh * 0.5, 90, 0.6, S.u / 7);
-            if (!has('acorn')) { give('acorn', S.w * 0.58, S.sh * 0.55); tell('The bears sang the Birthday Bear Song — low, middle and squeaky! Then Papa Bear gave ' + NAME + ' a shiny <b>Golden Acorn.</b>'); }
+            if (!has('acorn')) { give('acorn', S.w * 0.58, S.sh * 0.55); tell('The bears sang the Birthday Bear Song — low, middle and squeaky! Then Papa Bear gave {N} a shiny <b>Golden Acorn.</b>'); }
           }
         },
       });
@@ -179,7 +176,7 @@ Scenes.cottage = {
 Scenes.hollow = {
   world: 'woods', title: 'Lantern Hollow', icon: '✨', music: 'woods', hero: { x: 0.12, y: 0.95, s: 0.28 }, noWish: false,
   text: () => pal('glimmer') ? 'Lantern Hollow was dark, but Glimmer glowed like a tiny lamp. The shadows danced behind the trees. Who else is hiding here?'
-    : 'Lantern Hollow was dark and sleepy. ' + NAME + ' held up her <b>magic light.</b> Shadows danced behind the trees! Somebody small was snoring…',
+    : 'Lantern Hollow was dark and sleepy. {N} held up her <b>magic light.</b> Shadows danced behind the trees! Somebody small was snoring…',
   choices: () => [{ e: '🍄', n: 'Fairy ring', to: 'fairy' }, { e: '🍪', n: 'Cottage', to: 'cottage' }, pal('glimmer') ? { e: '💎', n: 'Crystal tunnel', to: 'cavern' } : { e: '💎', n: 'Crystal tunnel', lock: 'The tunnel is too dark! A glowing friend could light the way.', lockE: '✨❓' }],
   hints: () => [['🔦 💤', 'Slide your finger to shine the light on the sleepy firefly. Then tap him!'], ['👀', 'Two eyes are watching from the dark tree!'], ['🍄🍄🍄', 'Find three glowing mushrooms!']],
   enter(S) {
@@ -190,7 +187,7 @@ Scenes.hollow = {
       x: w * 0.655, y: sh * 0.47, r: S.u * 5, hint: true,
       tap(th) { if (d.awake < 0.6) { sfx.no(); say(th.x, th.y - th.r, '💤 🔦', 'Shhh. Somebody is sleeping. Shine your light on him!', true); d.tx = th.x; d.ty = th.y; return; } th.dead = true; d.glim = null; befriend('glimmer', th.x, th.y); tell('The light woke up a tiny firefly. “I’m <b>Glimmer!</b>” he blinked. “I’ll light the way for you!”'); },
     });
-    d.owlT = S.add({ x: w * 0.9, y: sh * 0.25, r: S.u * 5, tap(th) { if (d.owl) { sfx.note(1); return; } d.owl = 1; sfx.chime(); badge('owl'); give('feather', th.x, th.y); tell('“Hoo-hoo! You found me!” said Professor Hoot the owl. He gave ' + NAME + ' a soft <b>owl feather.</b>'); } });
+    d.owlT = S.add({ x: w * 0.9, y: sh * 0.25, r: S.u * 5, tap(th) { if (d.owl) { sfx.note(1); return; } d.owl = 1; sfx.chime(); badge('owl'); give('feather', th.x, th.y); tell('“Hoo-hoo! You found me!” said Professor Hoot the owl. He gave {N} a soft <b>owl feather.</b>'); } });
     [[0.35, 0.9], [0.5, 0.8], [0.81, 0.86]].forEach(([fx, fy], i) => S.add({ x: w * fx, y: sh * fy - S.u * 2, fy: sh * fy, r: S.u * 4, got: 0, i, shroom: 1, hint: true, tap(th) { if (th.got) return false; th.got = 1; th.hint = false; sfx.note(i * 2 + 3); FX.sparkle(th.x, th.y, 12, ['#8ef0ff', '#fff']); if (++d.shrooms >= 3) { give('shroom', th.x, th.y); badge('shrooms'); } } }));
   },
   move(S, x, y) { S.d.tx = x; S.d.ty = Math.min(y, S.sh); },
@@ -261,7 +258,7 @@ Scenes.river = {
       x: w * 0.68, y: d.y0, r: S.u * 5, vis: !has('honey'), hint: true,
       upd(th, dt, t) { th.x += Math.sin(t * 0.5) * S.u * 2 * dt; th.y = d.surf(th.x) - S.u * 2; },
       draw(g, th, t) { const s = S.u * 4.4; g.save(); g.translate(th.x, th.y); g.rotate(Math.sin(t * 2) * 0.12); rr(g, -s * 0.8, -s * 0.9, s * 1.6, s * 1.6, s * 0.5, '#ffb629'); rr(g, -s * 0.9, -s * 1.2, s * 1.8, s * 0.45, s * 0.2, '#b9733a'); rr(g, -s * 0.5, -s * 0.5, s, s * 0.6, s * 0.1, '#fff7d6'); emoji(g, '🐝', 0, -s * 0.2, s * 0.6); g.restore(); },
-      tap(th) { th.vis = false; d.wt.splash(th.x / w, -S.u * 3); give('honey', th.x, th.y); tell(NAME + ' scooped up a little pot of <b>golden honey.</b> Mmm! Somebody in the snowy mountains would love this.'); },
+      tap(th) { th.vis = false; d.wt.splash(th.x / w, -S.u * 3); give('honey', th.x, th.y); tell('{N} scooped up a little pot of <b>golden honey.</b> Mmm! Somebody in the snowy mountains would love this.'); },
     });
     for (let i = 0; i < 4; i++) mover(S, { r: S.u * 3.2, sp: S.u * 14, y0: 0.12, y1: 0.5, loop: 0, draw(g, th, t) { g.save(); g.translate(th.x, th.y); g.rotate(th.loop); th.loop = Math.max(0, th.loop - 0.25); g.scale(th.vx < 0 ? -1 : 1, 1); const s = S.u * 2.6, f = Math.abs(Math.sin(t * 40)); ell(g, -s * 0.2, -s * 0.9, s * 0.8, s * 0.3 + f * s * 0.3, -0.4, 'rgba(255,255,255,.8)'); ell(g, 0, 0, s * 1.1, s * 0.8, 0, '#ffd24d'); g.save(); ell(g, 0, 0, s * 1.1, s * 0.8, 0); g.clip(); g.fillStyle = '#4a2f22'; g.fillRect(-s * 0.5, -s, s * 0.35, s * 2); g.fillRect(s * 0.1, -s, s * 0.35, s * 2); g.restore(); circ(g, s * 0.75, -s * 0.15, s * 0.16, INK); rr(g, -s * 0.5, s * 0.7, s * 0.9, s * 0.7, s * 0.15, '#9fdcff'); g.restore(); }, tap(th) { th.loop = TAU; sfx.zap(); FX.sparkle(th.x, th.y, 6, ['#ffd24d', '#fff']); } });
   },
@@ -311,7 +308,7 @@ Scenes.river = {
 Scenes.fairy = {
   world: 'woods', title: 'The Fairy Ring', icon: '🍄', music: 'woods', hero: { x: 0.11, y: 0.96, s: 0.27 },
   text: () => pal('pip') ? 'The jelly mushrooms wobbled hello. Boing, boing! Pip twirled in the middle of the fairy ring, and it sparkled like a <b>rainbow door.</b>'
-    : 'A ring of giant jelly mushrooms! Boing! <b>Pip the fairy</b> played a little tune on them. Can ' + NAME + ' play the same tune back?',
+    : 'A ring of giant jelly mushrooms! Boing! <b>Pip the fairy</b> played a little tune on them. Can {N} play the same tune back?',
   choices: () => [{ e: '🌈', n: 'Rainbow ring', to: 'crossroads' }, { e: '✨', n: 'Dark hollow', to: 'hollow' }, { e: '🍯', n: 'Honey River', to: 'river' }],
   hints: () => [['👀🎵 🍄🍄🍄', 'Watch which mushrooms light up. Then tap them the same way!'], ['🟢👉', 'Poke the wobbly jelly!']],
   enter(S) {
@@ -328,7 +325,7 @@ Scenes.fairy = {
         if (d.seq[d.inp.length - 1] !== i) { d.inp = []; d.phase = 'wait'; d.tm = 1.4; setTimeout(() => sfx.no(), 250); return; }
         if (d.inp.length === 3) {
           d.phase = 'free'; badge('song'); Confetti.explode(w * 0.57, sh * 0.5, 90, 0.6, S.u / 7);
-          setTimeout(() => { if (App.S !== S) return; befriend('pip', d.px, d.py); tell('“You played my song!” sang Pip, spinning with joy. “Let’s be friends forever!” Now <b>Pip the fairy</b> flies with ' + NAME + '.'); }, 500);
+          setTimeout(() => { if (App.S !== S) return; befriend('pip', d.px, d.py); tell('“You played my song!” sang Pip, spinning with joy. “Let’s be friends forever!” Now <b>Pip the fairy</b> flies with {N}.'); }, 500);
         }
       },
     }));

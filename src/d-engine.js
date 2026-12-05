@@ -23,7 +23,9 @@ function startScene(id) {
   const S = { id, def, w: App.w, h: App.h, sh, u: Math.min(App.w, sh) / 100, things: [], d: {}, time: 0, party: [], jump: {}, wish: null, gold: null, hintT: 0, hintTh: null };
   S.add = th => { S.things.push(th); return th; };
   App.S = S; FX.clear(); Bub.length = 0; App.idle = 0;
+  App.drag = null;
   if (def.enter) def.enter(S);
+  if (def.toys) def.toys(S);                                // things she can pick up and move
   const useGL = def.shader && GLX.has(def.shader);
   $('#gl').style.display = useGL ? 'block' : 'none';
   S.bgc = null;
@@ -66,8 +68,8 @@ function tapMember(S, m) {
   S.jump[m.id] = { y: 0.01, v: S.u * 88 };
   if (m.id === 'hero') { sfx.giggle(); FX.hearts(m.x, m.y - m.H * 0.8, 5); return; }
   const F = FRIENDS[m.id], hints = S.def.hints ? S.def.hints(S) : null; sfx.boing();
-  if (hints && hints.length && Math.random() < 0.7) { const h = pick(hints); say(m.x, m.y - m.H, h[0], h[1], true); }
-  else say(m.x, m.y - m.H, pick(['💖', '🎂', '😊', '🎈']), pick(F.say), true);
+  if (hints && hints.length && Math.random() < 0.7) { const h = pick(hints); say(m.x, m.y - m.H, h[0], '@' + m.id + ' ' + h[1], true); }   // each friend helps in their own voice
+  else say(m.x, m.y - m.H, pick(['💖', '🎂', '😊', '🎈']), '@' + m.id + ' ' + pick(F.say), true);
 }
 
 /* ---------- speech bubbles (pictures, with a spoken line) ---------- */
@@ -124,19 +126,23 @@ function catchGold(S) {
 /* ---------- rewards ---------- */
 function toast(e, title, sub, r = 0) {
   const box = $('#toasts'); while (box.children.length > 2) box.firstChild.remove();
-  const t = el('div', 'toast', '<div class="te">' + e + '</div><div><div class="ts">' + (sub || '') + (r > 0 ? ' · ' + RARITY[r].n : '') + '</div><div class="tt">' + title + '</div></div>');
+  const t = el('div', 'toast', '<div class="te">' + e + '</div><div><div class="ts">' + (sub ? sub + ' · ' : '') + RARITY[r].n + '</div><div class="tt">' + title + '</div></div>');
   t.style.setProperty('--rc', RARITY[r].c); box.appendChild(t); setTimeout(() => t.remove(), 3700);
 }
-function pingBook() { const b = $('#bBook'); b.classList.remove('ping'); void b.offsetWidth; b.classList.add('ping'); }
+function ping(id) { const b = $(id); b.classList.remove('ping'); void b.offsetWidth; b.classList.add('ping'); }
+const pingBook = () => ping('#bBook');
+function renderGem() { const n = Object.keys(G.album.items).filter(k => ITEMS[k]).length; $('#gemN').textContent = n ? n : ''; }
 function renderBag() { $('#bag').innerHTML = R ? Object.keys(R.items).map(id => '<span>' + ITEMS[id].e + '</span>').join('') : ''; }
 function give(id, x, y) {
   if (!R) return false;
   const first = !R.items[id], isNew = !G.album.items[id];
   R.items[id] = (R.items[id] || 0) + 1; G.album.items[id] = (G.album.items[id] || 0) + 1;
   if (first) {
-    const it = ITEMS[id]; toast(it.e, it.n, isNew ? 'New!' : 'Found', it.r); it.r >= 3 ? sfx.secret() : sfx.good();
-    if (x != null) { FX.sparkle(x, y, 14); FX.emo(x, y, it.e, App.S.u * 7); }
-    renderBag(); if (isNew) pingBook(); checkMeta();
+    const it = ITEMS[id], S = App.S; toast(it.e, it.n, isNew ? 'New!' : 'Found', it.r); it.r >= 3 ? sfx.secret() : sfx.good();
+    if (x != null) { FX.sparkle(x, y, 14); FX.emo(x, y, it.e, S.u * 7); }
+    if (it.r >= 2) Confetti.explode(x == null ? S.w / 2 : x, y == null ? S.sh / 2 : y, 30 + it.r * 40, 0.6, S.u / 7, { toward: 0.6 });   // rarer finds get a bigger party
+    if (it.r === 4) { App.flash = 0.5; App.punch = 0.06; Confetti.streamers(x == null ? S.w / 2 : x, y == null ? S.sh / 2 : y, 8, 1, S.u / 7); }
+    renderBag(); renderGem(); if (isNew) ping('#bGem'); checkMeta();
   }
   Store.save(); return first;
 }
@@ -148,6 +154,7 @@ function badge(id) {
 function checkMeta() {
   if (R && R.friends.length >= 7) badge('besties');
   if (TREASURES.every(has)) badge('hunter');
+  if (Object.keys(ITEMS).every(k => G.album.items[k])) badge('collector');
   if (Object.keys(G.album.pages).filter(p => p !== 'secret').length >= 20) badge('explorer');
   const ne = Object.keys(G.album.endings).length; if (ne >= 4) badge('story'); if (ne >= Object.keys(ENDINGS).length) badge('queen');
 }
@@ -164,7 +171,7 @@ function celebrateFriend(id) {
   const c = card.querySelector('canvas'), cg = c.getContext('2d'); let alive = true;
   (function loop() { if (!alive) return; cg.clearRect(0, 0, 440, 440); F.draw(cg, 220, 400, 330, App.t, { happy: Math.sin(App.t * 3) > 0.3 }); requestAnimationFrame(loop); })();
   const done = () => { if (!alive) return; alive = false; closeOverlay(); };
-  openOverlay(card, done); Voice.say(F.n + ' ' + F.what + ' is your new friend!', true);
+  openOverlay(card, done); Voice.say(F.hi, true);
   setTimeout(done, 4200);
 }
 
@@ -179,7 +186,7 @@ const overlayOpen = () => !$('#overlay').classList.contains('hide');
 
 /* ---------- the story bar: caption + picture choices ---------- */
 function fitText() { const t = $('#pText'); t.style.fontSize = ''; let fs = parseFloat(getComputedStyle(t).fontSize), n = 0; while (t.scrollHeight > t.clientHeight + 1 && fs > 9 && n++ < 14) { fs -= 1; t.style.fontSize = fs + 'px'; } }
-function tell(txt, quiet) { const S = App.S; if (!S || !S.def.world) return; S.told = txt; $('#pText').innerHTML = txt; fitText(); if (!quiet) Voice.say(txt); }
+function tell(txt, quiet) { const S = App.S; if (!S || !S.def.world) return; S.told = txt; $('#pText').innerHTML = Voice.fmt(txt); fitText(); if (!quiet) Voice.say(txt); }
 function refreshChoices() {
   const S = App.S; if (!S || !S.def.world || !S.def.choices) return;
   const box = $('#pChoices'); box.innerHTML = '';
@@ -212,7 +219,7 @@ function enterPage(id) {
   if (def.music) Music.play(def.music);
   if (def.world) {
     const txt = typeof def.text === 'function' ? def.text(S) : def.text;
-    tell(txt, true); refreshChoices(); renderBag(); checkMeta(); Store.save();
+    tell(txt, true); Voice.preload(txt); refreshChoices(); renderBag(); renderGem(); checkMeta(); Store.save();
     setTimeout(() => { if (App.S === S) Voice.say(S.told); }, 650);
   }
 }
@@ -220,15 +227,36 @@ function enterPage(id) {
 /* ---------- input ---------- */
 function handleTap(x, y) {
   const S = App.S, slop = Math.max(14, S.u * 2.4);
+  if (S.scare) return;
   if (S.gold && S.gold.on && dist(x, y, S.gold.x, S.gold.y) < S.gold.r + slop * 2) return catchGold(S);
   if (S.wish && S.wish.state !== 'gone' && dist(x, y, S.wish.x, S.wish.y) < S.wish.r * 1.5 + slop) return tickleWish(S);
   for (let i = S.things.length - 1; i >= 0; i--) {
-    const th = S.things[i]; if (th.vis === false || !th.tap || th.dead) continue;
-    if (dist(x, y, th.x, th.y) < th.r + slop) { if (th.tap(th, x, y) !== false) return; }
+    const th = S.things[i]; if (th.vis === false || (!th.tap && !th.grab) || th.dead) continue;
+    if (dist(x, y, th.x, th.y) < th.r + slop) { if (th.grab) return startDrag(th, x, y); if (th.tap(th, x, y) !== false) return; }
   }
   for (let i = S.party.length - 1; i >= 0; i--) { const m = S.party[i]; if (dist(x, y, m.x, m.y - m.H * 0.5) < m.H * 0.5) return tapMember(S, m); }
   if (S.def.tap && S.def.tap(S, x, y) !== false) return;
   FX.sparkle(x, y, 5); sfx.tap();
+}
+/* ---------- picking things up, carrying them, throwing them ---------- */
+function startDrag(th, x, y) {
+  const S = App.S, T = S.things, i = T.indexOf(th); if (i >= 0) { T.splice(i, 1); T.push(th); }
+  App.drag = { th, ox: th.x - x, oy: th.y - y, sx: x, sy: y, vx: 0, vy: 0, pt: performance.now(), t: App.t, moved: false };
+  th.held = true; th.vx = th.vy = 0; th.vr = 0; sfx.tap(); if (th.onGrab) th.onGrab(th);
+}
+function moveDrag(x, y, dx, dy) {
+  const D = App.drag, th = D.th, S = App.S, now = performance.now(), dt = Math.max(0.008, (now - D.pt) / 1000); D.pt = now;
+  D.vx = lerp(D.vx, dx / dt, 0.45); D.vy = lerp(D.vy, dy / dt, 0.45);
+  if (Math.hypot(x - D.sx, y - D.sy) > S.u * 2) D.moved = true;
+  th.x = clamp(x + D.ox, th.r, S.w - th.r); th.y = clamp(y + D.oy, th.r, S.h - th.r); th.rot = (th.rot || 0) + dx * 0.006; App.idle = 0;
+}
+function endDrag(x, y) {
+  const D = App.drag, th = D.th, S = App.S; App.drag = null; th.held = false;
+  if (!D.moved && App.t - D.t < 0.4) { if (th.tap) th.tap(th, x, y); else { th.vy = -S.u * 60; th.vr = rand(-6, 6); sfx.boing(); } return; }
+  const still = performance.now() - D.pt > 90, m = S.u * 260;
+  th.vx = still ? 0 : clamp(D.vx, -m, m); th.vy = still ? 0 : clamp(D.vy, -m, m); th.vr = th.vx / Math.max(8, th.r) * 0.5;
+  for (let i = S.things.length - 1; i >= 0; i--) { const o = S.things[i]; if (o === th || !o.accept || o.vis === false || o.dead) continue; if (dist(th.x, th.y, o.x, o.y) < o.r + th.r * 0.5) { if (o.accept(th, o) !== false) break; } }
+  if (th.onDrop) th.onDrop(th);
 }
 function bindInput() {
   const cv = App.cv;
@@ -239,15 +267,16 @@ function bindInput() {
   });
   cv.addEventListener('pointermove', e => {
     const p = App.ptr, x = e.clientX, y = e.clientY, dx = x - p.x, dy = y - p.y; p.x = x; p.y = y;
-    const S = App.S; if (S && !App.busy && S.def.move) S.def.move(S, x, y, p.down, dx, dy);
+    const S = App.S; if (App.drag) return moveDrag(x, y, dx, dy); if (S && !App.busy && S.def.move) S.def.move(S, x, y, p.down, dx, dy);
   });
-  const up = e => { const p = App.ptr; if (!p.down) return; p.down = false; const S = App.S; if (S && !App.busy && S.def.up) S.def.up(S, e.clientX, e.clientY); };
+  const up = e => { const p = App.ptr; if (!p.down) return; p.down = false; const S = App.S; if (App.drag) return endDrag(e.clientX, e.clientY); if (S && !App.busy && S.def.up) S.def.up(S, e.clientX, e.clientY); };
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
   let unlocked = false;
   const unlock = () => {
     Snd.init();
     if (!unlocked) { unlocked = true; try { if (window.speechSynthesis) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } } catch (_) { } }
     if (App.wantFull) { App.wantFull = false; goFull(); }
+    Music.kick();
   };
   for (const ev of ['pointerup', 'touchend', 'click', 'keydown']) document.addEventListener(ev, unlock, true);
   document.addEventListener('contextmenu', e => e.preventDefault());
@@ -285,8 +314,8 @@ function frame(ts) {
   updWish(g, S, t, dt); updGold(g, S, t, dt);
   FX.update(dt); FX.draw(g);
   Confetti.update(dt, w, h, S.u / 7);
-  const live = Confetti.p.length + Confetti.st.length > 0;          // confetti is painted on its own layer, in front of everything
-  if (live || App.fxDirty) { const fg = App.fg; fg.setTransform(App.dpr, 0, 0, App.dpr, 0, 0); fg.clearRect(0, 0, w, h); if (live) Confetti.draw(fg, w, h); App.fxDirty = live; }
+  const live = Confetti.p.length + Confetti.st.length > 0 || !!S.scare;   // confetti and jump-scare monsters are painted on their own layer, in front of everything
+  if (live || App.fxDirty) { const fg = App.fg; fg.setTransform(App.dpr, 0, 0, App.dpr, 0, 0); fg.clearRect(0, 0, w, h); if (S.scare) drawScare(fg, S, dt); if (live) Confetti.draw(fg, w, h); App.fxDirty = live; }
   drawBubbles(g, S, dt);
   // the helping hand
   if (App.idle > 6 && !overlayOpen()) {
@@ -294,8 +323,10 @@ function frame(ts) {
     const th = S.hintTh;
     if (th) {
       S.hintT += dt; const bob = Math.abs(Math.sin(S.hintT * 5)) * S.u * 2.4;
-      g.beginPath(); g.arc(th.x, th.y, th.r * (1.1 + 0.25 * Math.sin(S.hintT * 5)), 0, TAU); g.lineWidth = 4; g.strokeStyle = 'rgba(255,255,255,.85)'; g.stroke();
-      emoji(g, '👆', th.x + th.r * 0.2, th.y + th.r + S.u * 5 + bob, S.u * 8);
+      const hr = th.r * (1.15 + 0.22 * Math.sin(S.hintT * 5)) + bob * 0.2;
+      g.save(); g.globalCompositeOperation = 'lighter'; glow(g, th.x, th.y, hr * 1.7, '#fff7a8', 0.35); g.restore();
+      g.beginPath(); g.arc(th.x, th.y, hr, 0, TAU); g.lineWidth = 4; g.strokeStyle = 'rgba(255,255,255,.9)'; g.stroke();
+      for (let k = 0; k < 4; k++) { const a = S.hintT * 2.4 + k * TAU / 4; sparkle4(g, th.x + Math.cos(a) * hr, th.y + Math.sin(a) * hr, S.u * 2.2, '#fff', a); }
       if (S.hintT > 2.6) { App.idle = 1.5; S.hintTh = null; }
     } else App.idle = 0;
   }

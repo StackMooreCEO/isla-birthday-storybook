@@ -60,7 +60,6 @@ Scenes.moon = {
     hills(g, w, sh * 0.6, sh * 0.03, w * 0.25, 1.2, '#8f86c9', h); hills(g, w, sh * 0.7, sh * 0.025, w * 0.18, 0.2, '#b3abe0', h); hills(g, w, sh * 0.84, sh * 0.02, w * 0.14, 2.6, '#cfc8f0', h);
     for (let i = 0; i < 16; i++) { const x = rn() * w, y = sh * (0.66 + rn() * 0.4), r = sh * (0.015 + rn() * 0.03); ell(g, x, y, r * 2, r * 0.7, 0, 'rgba(90,80,150,.35)'); g.beginPath(); g.ellipse(x, y, r * 2, r * 0.7, 0, 0.1, Math.PI - 0.1); g.lineWidth = 2; g.strokeStyle = 'rgba(255,255,255,.5)'; g.stroke(); }
     ell(g, w * 0.64, sh * 0.67, sh * 0.1, sh * 0.03, 0, '#6f66a8'); g.beginPath(); g.ellipse(w * 0.64, sh * 0.67, sh * 0.1, sh * 0.03, 0, 0.1, Math.PI - 0.1); g.lineWidth = 3; g.strokeStyle = 'rgba(255,255,255,.6)'; g.stroke();
-    rocketArt(g, w * 0.27, sh * 0.72, sh * 0.3, -0.08);
     line(g, w * 0.4, sh * 0.72, w * 0.4, sh * 0.56, 3, '#fff'); g.beginPath(); g.moveTo(w * 0.4, sh * 0.56); g.lineTo(w * 0.4 + sh * 0.08, sh * 0.585); g.lineTo(w * 0.4, sh * 0.61); g.closePath(); g.fillStyle = '#ff5fa8'; g.fill(); heart(g, w * 0.4 + sh * 0.028, sh * 0.585, sh * 0.03, '#fff');
   },
   draw(g, S, t) {
@@ -71,9 +70,9 @@ Scenes.moon = {
 /* ---------------- 13. PLANET FLUFFERNOVA ---------------- */
 Scenes.fluff = {
   world: 'space', title: 'Planet Fluffernova', icon: '🪐', music: 'space', hero: { x: 0.11, y: 0.96, s: 0.27, helmet: true },
-  text: () => flag('snowGift') === 1 ? NAME + ' showed the fluffies her snowflake. They had never, ever seen snow! “Oooooh!” To say thank you, they gave her a glowing <b>Star Seed.</b>'
+  text: () => flag('snowGift') === 1 ? '{N} showed the fluffies her snowflake. They had never, ever seen snow! “Oooooh!” To say thank you, they gave her a glowing <b>Star Seed.</b>'
     : pal('nebby') ? 'Planet Fluffernova was soft as a pillow. The cosmic fluffies bounced around Nebby, booping noses. “Boop! Boop! Come back soon!”'
-      : 'Planet Fluffernova was as soft as a pillow. Fuzzy <b>cosmic fluffies</b> hopped all around saying “boop!” They LOVE cuddles. Can ' + NAME + ' pet every single one?',
+      : 'Planet Fluffernova was as soft as a pillow. Fuzzy <b>cosmic fluffies</b> hopped all around saying “boop!” They LOVE cuddles. Can {N} pet every single one?',
   choices: () => [{ e: '💫', n: 'Gravity garden', to: 'gravity' }, { e: '☄️', n: 'Comet ride', to: 'comet' }, { e: '🚀', n: 'Moon', to: 'moon' }],
   hints: () => [['🤗 x5', 'Pet every fluffy! Tap them all.'], ['🌸', 'Tap the puffball flowers!']],
   enter(S) {
@@ -88,7 +87,7 @@ Scenes.fluff = {
         tap(th) {
           th.sv = 6; sfx.note(i * 2); Snd.tone(90 + i * 12, 0.5, { type: 'triangle', vol: 0.1 }); FX.hearts(th.x, th.y - th.H * 0.4, 4);
           if (!th.got) { th.got = 1; th.hint = false; d.pet++; }
-          if (d.pet >= (pal('nebby') ? 4 : 5)) { d.pet = -99; badge('pet'); if (!pal('nebby')) { const nb = S.things.find(q => q.H === S.u * 11); if (nb) nb.dead = true; befriend('nebby', th.x, th.y); tell('Every fluffy got a cuddle! The littlest one, with star freckles, hopped into ' + NAME + '’s arms. “Boop! I’m <b>Nebby!</b> Take me with you!”'); } }
+          if (d.pet >= (pal('nebby') ? 4 : 5)) { d.pet = -99; badge('pet'); if (!pal('nebby')) { const nb = S.things.find(q => q.H === S.u * 11); if (nb) nb.dead = true; befriend('nebby', th.x, th.y); tell('Every fluffy got a cuddle! The littlest one, with star freckles, hopped into {N}’s arms. “Boop! I’m <b>Nebby!</b> Take me with you!”'); } }
         },
       });
     });
@@ -110,7 +109,7 @@ Scenes.fluff = {
 /* ---------------- 14. THE GRAVITY GARDEN (orbit simulator) ---------------- */
 Scenes.gravity = {
   world: 'space', title: 'The Gravity Garden', icon: '💫', music: 'space', hero: { x: 0.1, y: 0.96, s: 0.24, helmet: true, float: true },
-  text: () => flag('orbit3') ? 'Round and round and round! Three star flowers bloomed in the Gravity Garden, and the biggest one dropped a shining <b>Star Seed</b> into ' + NAME + '’s hands.'
+  text: () => flag('orbit3') ? 'Round and round and round! Three star flowers bloomed in the Gravity Garden, and the biggest one dropped a shining <b>Star Seed</b> into {N}’s hands.'
     : 'In the Gravity Garden, little planets pull everything round and round. <b>Tap</b> to toss a star. If it circles all the way around a planet, it blooms into stardust!',
   choices: () => [{ e: '🕳️', n: 'Sleepy black hole', to: 'blackhole' }, { e: '🪐', n: 'Fluffy planet', to: 'fluff' }, { e: '🚀', n: 'Moon', to: 'moon' }],
   hints: () => [['👆⭐🔄', 'Tap near a planet to toss a star. Watch it go round and round!'], ['👈⭐💨', 'Pull back and let go to fling a star!']],
@@ -173,7 +172,7 @@ Scenes.gravity = {
 /* ---------------- 15. THE COMET RIDE ---------------- */
 Scenes.comet = {
   world: 'space', title: 'The Comet Ride', icon: '☄️', music: 'space', hero: { x: 0.3, y: 0.66, s: 0.2, helmet: true, float: true },
-  text: () => 'Whoooosh! ' + NAME + ' rode a sparkly comet down the Milky Way, faster than a rocket! Shooting stars zipped past. <b>Catch them!</b>' + (pal('waddles') ? ' “Fastest delivery EVER!” squealed Waddles.' : ''),
+  text: () => 'Whoooosh! {N} rode a sparkly comet down the Milky Way, faster than a rocket! Shooting stars zipped past. <b>Catch them!</b>' + (pal('waddles') ? ' “Fastest delivery EVER!” squealed Waddles.' : ''),
   choices: () => [{ e: '🌈', n: 'Rainbow clouds', to: 'crossroads' }, { e: '🕳️', n: 'Sleepy black hole', to: 'blackhole' }, { e: '🪐', n: 'Fluffy planet', to: 'fluff' }],
   hints: () => [['🌠🌠🌠🌠🌠', 'Tap the shooting stars. Catch five!']],
   enter(S) {
@@ -195,7 +194,7 @@ Scenes.comet = {
         x: w + 40, y: sh * rand(0.08, 0.5), r: u * 4.6, v: w * rand(0.22, 0.4), gold, hint: true, wob: rand(TAU),
         upd(th, dt2, tt) { th.x -= th.v * dt2; th.y += Math.sin(tt * 2 + th.wob) * u * 3 * dt2; if (th.x < -60) th.dead = true; },
         draw(g2, th, tt) { const c = th.gold ? '#ffd24d' : '#bff0ff'; g2.save(); g2.globalCompositeOperation = 'lighter'; g2.fillStyle = lg(g2, th.x, 0, th.x + u * 22, 0, 0, hexA(c, 0.8), 1, hexA(c, 0)); g2.beginPath(); g2.moveTo(th.x, th.y - u * 1.6); g2.lineTo(th.x + u * 22, th.y); g2.lineTo(th.x, th.y + u * 1.6); g2.closePath(); g2.fill(); glow(g2, th.x, th.y, u * 6, c, 0.7); g2.restore(); star(g2, th.x, th.y, u * 2.8, '#fff', 5, 0.46, tt * 5); },
-        tap(th) { th.dead = true; sfx.note(d.n + 3); FX.burst(th.x, th.y, { n: 16, k: 'spark', c: ['#fff', '#fff7a8', '#bff0ff'], v: 300, g: 0, s: 13 }); d.n++; give('stardust', th.x, th.y); if (d.n === 5) { badge('catcher'); tell('Five shooting stars! ' + NAME + ' is a real <b>Star Catcher.</b> The comet did a loop-the-loop to celebrate. Wheee!'); } },
+        tap(th) { th.dead = true; sfx.note(d.n + 3); FX.burst(th.x, th.y, { n: 16, k: 'spark', c: ['#fff', '#fff7a8', '#bff0ff'], v: 300, g: 0, s: 13 }); d.n++; give('stardust', th.x, th.y); if (d.n === 5) { badge('catcher'); tell('Five shooting stars! {N} is a real <b>Star Catcher.</b> The comet did a loop-the-loop to celebrate. Wheee!'); } },
       });
     }
     // the comet she rides
@@ -217,7 +216,7 @@ Scenes.blackhole = {
   hints: () => [['🍪🍪🍪🍪🍪', 'Tap anywhere to throw a snack to Gulp. Feed him five!']],
   enter(S) {
     const d = S.d, { w, sh } = S; d.cx = w * 0.6; d.cy = sh * 0.44; d.R = Math.min(w, sh) * 0.12; d.fed = flag('wormhole') ? 5 : 0; d.sn = []; d.mouth = 0; d.m = 14000 * S.u * S.u * S.u;
-    S.add({ x: d.cx, y: d.cy, r: d.R * 0.9, tap() { sfx.giggle(); d.mouth = 0.6; FX.hearts(d.cx, d.cy - d.R, 5); say(d.cx, d.cy - d.R, d.fed >= 5 ? '😋💖' : '😴🍪', d.fed >= 5 ? 'Yum yum! Thank you!' : 'Zzzz. So hungry. Zzzz.', true); } });
+    S.add({ x: d.cx, y: d.cy, r: d.R * 0.9, tap() { sfx.giggle(); d.mouth = 0.6; FX.hearts(d.cx, d.cy - d.R, 5); say(d.cx, d.cy - d.R, d.fed >= 5 ? '😋💖' : '😴🍪', d.fed >= 5 ? '@gulp Yum yum! Thank you!' : '@gulp Zzzz. So hungry. Zzzz.', true); } });
     if (flag('wormhole')) portal(S, 0.9, 0.2, 9, 'nest');
   },
   tap(S, x, y) {

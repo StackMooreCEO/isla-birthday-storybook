@@ -1,0 +1,16 @@
+Soundtrack
+==========
+
+"Upbeat Forever"  (used for: party)
+"Carefree"  (used for: home)
+"Rainbows"  (used for: woods)
+"Winter Chimes"  (used for: ice)
+"Voxel Revolution"  (used for: space)
+"Wallpaper"  (used for: sky)
+"Island Meet and Greet"  (used for: sea)
+
+All by Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+https://creativecommons.org/licenses/by/4.0/
+
+Each track has been shortened to a loop and re-encoded for this app.
