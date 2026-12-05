@@ -20,7 +20,7 @@ function boot() {
   // hidden helper for grown-ups testing a page:  index.html#page=cavern  (add &all for every friend)
   const m = /page=(\w+)/.exec(location.hash);
   if (m && Scenes[m[1]] && Scenes[m[1]].world) {
-    if (!G.run) newStory(G.cur == null ? 0 : G.cur); if (!G.look) G.look = defaultLook(); R = G.run;
+    if (!G.run) newStory(); if (!G.look) G.look = defaultLook(); R = G.run;
     if (/all/.test(location.hash)) { R.friends = FRIEND_IDS.slice(); for (const k of ['honey', 'snowflake', 'stardust', 'cheese', 'gumdrop']) R.items[k] = 1; }
     App.intro.boomed = true; enterPage(m[1]);
   } else enterPage('_gift');

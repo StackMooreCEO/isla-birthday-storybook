@@ -63,35 +63,62 @@ Scenes._gift = {
 };
 
 /* ---------- 2. the cake! ---------- */
-function beginStory(fresh, dress) {              // dress = always show the character-design page first
-  if (fresh || !G.run || G.cur == null) {
-    if (G.run && G.cur == null && !fresh) G.cur = Math.max(0, G.slots.findIndex(s => !s));
-    else if (!newStory()) { toast('📚', 'All 6 stories are full', 'Delete one first'); openMenu(); return; }
-  }
-  R = G.run;
-  const start = () => { badge('open'); Store.save(); go(Scenes[R.page] ? R.page : 'room'); };
-  G.look && !dress ? start() : openCreator(start, { quiet: !!dress });   // every new story gets its own hero
+/* Starting a new story or deleting one must be done on purpose, never by a stray tap:
+   the button has to be pressed and HELD while it fills up. */
+function holdBtn(b, ms, done, nudge) {
+  let t0 = 0, raf = 0, step = 0;
+  const end = () => { t0 = 0; cancelAnimationFrame(raf); b.classList.remove('holding'); b.style.setProperty('--hold', 0); };
+  const tick = () => {
+    if (!t0 || !b.isConnected) return end(); const k = Math.min(1, (performance.now() - t0) / ms); b.style.setProperty('--hold', k.toFixed(3));
+    if (k * 5 > step) sfx.note(step++);
+    if (k >= 1) { end(); done(); return; } raf = requestAnimationFrame(tick);
+  };
+  b.classList.add('hold');
+  b.addEventListener('pointerdown', e => { e.preventDefault(); Snd.init(); Voice.stop(); step = 0; t0 = performance.now(); b.classList.add('holding'); tick(); });
+  b.addEventListener('pointerup', () => { if (!t0) return; end(); sfx.no(); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); if (nudge) nudge(); });
+  for (const ev of ['pointercancel', 'pointerleave']) b.addEventListener(ev, () => { if (t0) end(); });
+  b.addEventListener('contextmenu', e => e.preventDefault());
+  b.onclick = e => { if (e.detail === 0) done(); };            // a keyboard (a grown-up at a computer) may just press Enter
 }
-/* The screen after the cake: start a new game, or carry on with a saved one */
+const HOLD_NEW = 1400, HOLD_DEL = 2200;
+const storiesFull = () => { toast('📚', 'All 6 stories are full', 'Hold 🗑️ in the 🏠 menu to make room'); sfx.no(); };
+/* Carry on with the story in the current slot */
+function resumeStory() {
+  R = G.run; const start = () => { Store.save(); go(Scenes[R.page] ? R.page : 'room'); };
+  G.look ? start() : openCreator(start, { quiet: true });
+}
+/* A brand new story: design the hero first. Nothing is saved, and no slot is used, until she presses ✅ —
+   and it always goes into an empty slot, so it can never replace someone else's story. */
+function startNew(i, cancel) {
+  if (!G.slots.some(q => !q)) { storiesFull(); if (cancel) cancel(); return; }
+  openCreator(look => { if (!newStory(i)) { storiesFull(); if (cancel) cancel(); return; } G.look = look; badge('open'); Store.save(); go('room'); }, { fresh: true, cancel });
+}
+/* The screen after the cake: carry on with a saved story, or start a new game */
 function openStart() {
   syncSlot(); const saves = G.slots.map((q, i) => q ? i : -1).filter(i => i >= 0), card = el('div', 'card startCard');
-  const play = i => { sfx.good(); closeOverlay(); useSlot(i); Store.save(); G.look ? go(Scenes[R.page] ? R.page : 'room') : beginStory(false); };
+  const play = i => { sfx.good(); closeOverlay(); useSlot(i); Store.save(); resumeStory(); };
   const slotBox = (i, tag) => {
     const q = G.slots[i], def = Scenes[q.run.page], box = el(tag, 'slot');
     box.appendChild(heroThumb(q.look || defaultLook()));
-    box.insertAdjacentHTML('beforeend', '<div class="slotT">' + (q.title ? q.title.replace(/[<>&]/g, '') : 'Story ' + (i + 1)) + '</div><div class="slotI">' + (def ? def.icon : '📖') + ' &nbsp;👯' + q.run.friends.length + ' &nbsp;💎' + Object.keys(q.run.items).length + '</div>');
+    box.insertAdjacentHTML('beforeend', '<div class="slotT">' + (q.title ? q.title.replace(/[<>&]/g, '') : 'Story ' + (i + 1)) + '</div><div class="slotI">' + (def ? def.icon : '📖') + ' &nbsp;👯' + q.run.friends.length + ' &nbsp;💎' + Object.keys(q.album.items).length + '</div>');
     return box;
   };
+  const fresh = () => { Voice.stop(); closeOverlay(); startNew(null, openStart); };      // ✕ in character design comes back here
   const main = () => {
-    card.innerHTML = '<h2>' + NAME + '’s Storybook</h2><div class="row startRow"><button class="startB" id="stNew"><i>✨</i><b>New Game</b></button><button class="startB go' + (saves.length ? '' : ' off') + '" id="stGo"' + (saves.length ? '' : ' disabled') + '><span id="stPic"><i>▶️</i></span><b>Continue</b></button></div>';
+    const cont = '<button class="startB go' + (saves.length ? '' : ' off') + '" id="stGo"' + (saves.length ? '' : ' disabled') + '><span id="stPic"><i>▶️</i></span><b>Continue</b></button>';
+    const nw = '<button class="startB' + (saves.length ? ' small' : '') + '" id="stNew"><i>✨</i><b>New Game</b>' + (saves.length ? '<small>press and hold</small>' : '') + '</button>';
+    card.innerHTML = '<h2>' + NAME + '’s Storybook</h2><div class="row startRow">' + (saves.length ? cont + nw : nw + cont) + '</div>';   // with a saved story, Continue comes first and biggest
     if (saves.length) { const last = G.cur != null && G.slots[G.cur] ? G.cur : saves[0], pic = card.querySelector('#stPic'); pic.innerHTML = ''; pic.appendChild(heroThumb(G.slots[last].look || defaultLook())); }
-    card.querySelector('#stNew').onclick = () => { Snd.init(); sfx.good(); Voice.stop(); closeOverlay(); if (!newStory()) { toast('📚', 'All 6 stories are full', 'Delete one first'); openMenu(); return; } beginStory(false); };   // a new game goes to character design
+    const bn = card.querySelector('#stNew');
+    if (saves.length) holdBtn(bn, HOLD_NEW, () => { sfx.good(); fresh(); }, () => Voice.say('Keep holding the sparkles to start a brand new story!', true));   // other stories are saved: a tap is not enough
+    else bn.onclick = () => { Snd.init(); sfx.good(); fresh(); };
     card.querySelector('#stGo').onclick = () => { if (!saves.length) return; Snd.init(); Voice.stop(); if (saves.length === 1) play(saves[0]); else pickOne(); };
   };
   const pickOne = () => {                                    // more than one saved story: choose by the hero's picture
-    sfx.tap(); card.innerHTML = '<button class="x" id="stBack">←</button><h2>Which story?</h2><div class="row" id="stSlots"></div>';
+    sfx.tap(); card.innerHTML = '<button class="x" id="stBack">←</button><h2>Who is playing?</h2><div class="row" id="stSlots"></div>';
     const row = card.querySelector('#stSlots'); for (const i of saves) { const b = slotBox(i, 'button'); if (i === G.cur) b.classList.add('cur'); b.onclick = () => play(i); row.appendChild(b); }
     card.querySelector('#stBack').onclick = () => { sfx.tap(); main(); };
+    Voice.say('Tap your own hero!', true);
   };
   main(); openOverlay(card, null);                           // she has to choose one, so tapping outside does nothing
 }
@@ -103,10 +130,10 @@ function cakeBoom(S) {
   if (S.b3) for (const b of S.b3) if (b.alive) { const dx = b.wx - d.cx, dy = b.wy - d.cy; b.vx += Math.sign(dx) * 500; b.vy += dy * 0.8 - 200; b.vz += rand(-300, 300); b.vyaw += rand(-8, 8); }
   FX.burst(d.cx, d.cy - d.W * 0.4, { n: 32, v: 900, s: 18, life: 1.4 }); FX.ring(d.cx, d.cy - d.W * 0.4, '#fff', S.u * 60);
   d.gone = 9; d.rain = 3; d.wish = d.wish || { t: 0 }; I.boomed = true;
-  if (I.starting) return; I.starting = true;                 // no button to press: the story begins by itself
+  if (I.starting) return; I.starting = true;
   // straight after the pop: New Game or Continue (nothing waits for the storyteller to finish)
   sfx.good();
-  Voice.say('Hooray! Your birthday wish flew away, into the storybook! Let us go and find it!', true, () => { if ($('#stNew')) Voice.say(G.slots.some(Boolean) ? 'Tap the sparkles to start a new game, or tap your hero to keep playing!' : 'Tap the sparkles to start a new game!', true); });
+  Voice.say('Hooray! Your birthday wish flew away, into the storybook! Let us go and find it!', true, () => { if ($('#stNew')) Voice.say(G.slots.some(Boolean) ? 'Tap your hero to keep playing! For a brand new story, press the sparkles and hold on.' : 'Tap the sparkles to start a new game!', true); });
   setTimeout(() => { if (App.S !== S || I.started) return; I.started = true; goFull(); openStart(); }, 1500);
 }
 Scenes._cake = {
@@ -125,7 +152,7 @@ Scenes._cake = {
       setTimeout(() => Voice.say('Happy birthday {N}! Tap the candles to blow them out, and make a wish!', true), 400);
       Voice.preload('Hooray! Your birthday wish flew away, into the storybook! Let us go and find it!');
     } else Music.play('party');
-    Voice.preload('Tap the sparkles to start a new game, or tap your hero to keep playing!');
+    Voice.preload('Tap your hero to keep playing! For a brand new story, press the sparkles and hold on.');
   },
   bg(g, S) {
     const { w, h } = S, rn = RNG(5);
@@ -174,7 +201,8 @@ function heroThumb(look, zoom) {
   return c;
 }
 function openCreator(done, o = {}) {              // o.edit: opened from the 👗 button · closing without ✅ keeps the old look
-  const had = !!G.look, look = Object.assign({}, G.look || HERO_PRESETS[0]); delete look.n;
+  // o.fresh: designing the hero of a story that does not exist yet · ✅ hands the look to done(), closing calls o.cancel()
+  const had = !!G.look && !o.fresh, look = Object.assign({}, (!o.fresh && G.look) || HERO_PRESETS[0]); delete look.n;
   const card = el('div', 'card');
   card.innerHTML = '<button class="x" id="crX">✕</button><h2>✨ Dress up ' + NAME + '! ✨</h2><div class="creator"><canvas id="crPrev" width="560" height="720" style="width:min(36vmin,270px);height:min(46vmin,346px)"></canvas>' +
     '<div style="flex:1;min-width:min(280px,80vw)"><div class="tabs" id="crTabs"></div><div id="crOpts"></div></div></div>' +
@@ -194,7 +222,11 @@ function openCreator(done, o = {}) {              // o.edit: opened from the �
   card.querySelector('#crRand').onclick = () => { sfx.sparkle(); for (const k of ['style', 'outfit', 'hat', 'extra', 'face']) look[k] = (Math.random() * LOOKS[k]) | 0; for (const k of ['hair', 'skin', 'dress']) look[k] = (Math.random() * LOOKS[k].length) | 0; render(); };
   const pc = card.querySelector('#crPrev'), pg = pc.getContext('2d'); let alive = true;
   (function loop() { if (!alive || !pc.isConnected && pc._seen) return; pc._seen = pc.isConnected; pg.clearRect(0, 0, 560, 720); pg.lineJoin = pg.lineCap = 'round'; drawHero(pg, 280, 690, 520, App.t, look, { wave: Math.sin(App.t * 0.8) > 0.5, happy: Math.sin(App.t * 0.8) > 0.5 }); requestAnimationFrame(loop); })();
-  const finish = keep => { if (!alive) return; alive = false; if (keep || !had) G.look = look; Store.save(); keep ? sfx.good() : sfx.tap(); closeOverlay(); if (done) done(); };
+  const finish = keep => {
+    if (!alive) return; alive = false; keep ? sfx.good() : sfx.tap(); closeOverlay();
+    if (o.fresh) { if (keep) done(look); else if (o.cancel) o.cancel(); return; }
+    if (keep || !had) G.look = look; Store.save(); if (done) done();
+  };
   card.querySelector('#crOk').onclick = () => finish(true);
   card.querySelector('#crX').onclick = () => finish(false);
   if (o.edit) card.querySelector('#crNo').onclick = () => finish(false);
@@ -202,31 +234,32 @@ function openCreator(done, o = {}) {              // o.edit: opened from the �
   if (!o.edit && !o.quiet) Voice.say('Pick your hero! Then dress her up, any way you like.', true);
 }
 
-/* ---------- 4. menu: five stories, each with its own hero ---------- */
+/* ---------- 4. menu: six stories, each with its own hero, sticker book and treasures ---------- */
 function openMenu() {
   Voice.stop(); syncSlot(); const card = el('div', 'card'); card.style.width = 'min(900px,96vw)';
   const tog = (k, e, n) => '<button class="mb' + (G.opts[k] ? ' sel' : '') + '" data-t="' + k + '"><i>' + e + '</i>' + n + '</button>';
   card.innerHTML = '<button class="x">✕</button><h2>🏠 ' + NAME + '’s Storybook</h2>' +
     '<div class="row"><button class="mb" data-a="back"><i>▶️</i>Keep reading</button><button class="mb" data-a="cake"><i>🎂</i>Birthday cake</button></div>' +
-    '<h3>📚 My stories — saved by themselves, each with its own hero</h3><div class="row" id="slots"></div>' +
+    '<h3>📚 Stories — each one saves by itself and has its own hero, friends, stickers and treasures</h3><div class="row" id="slots"></div>' +
+    '<p class="note">To start a new story (➕) or delete one (🗑️), <b>press and hold</b> the button until it fills up.</p>' +
     '<h3>Sound</h3><div class="row">' + tog('read', '🗣️', 'Read to me') + tog('music', '🎵', 'Music') + tog('snd', '🔔', 'Sounds') + '</div>' +
     '<p style="font-size:clamp(10px,1.6vmin,13px);opacity:.75;margin-top:10px">Music by Kevin MacLeod (incompetech.com), Creative Commons Attribution 4.0 · Voices made with Kokoro</p>';
-  const slots = card.querySelector('#slots'); let armed = -1;
+  const slots = card.querySelector('#slots');
   const drawSlots = () => {
     slots.innerHTML = '';
     G.slots.forEach((s, i) => {
       const box = el('div', 'slot' + (i === G.cur ? ' cur' : '') + (s ? '' : ' empty'));
-      if (!s) { box.innerHTML = '<button class="slotNew" data-n="' + i + '"><i>➕</i>New story</button>'; slots.appendChild(box); return; }
-      const def = Scenes[s.run.page], pic = heroThumb(s.look || defaultLook()), nf = s.run.friends.length, ni = Object.keys(s.run.items).length;
+      if (!s) { box.innerHTML = '<button class="slotNew" data-n="' + i + '"><i>➕</i>New story<small>press and hold</small></button>'; slots.appendChild(box); return; }
+      const def = Scenes[s.run.page], pic = heroThumb(s.look || defaultLook()), nf = s.run.friends.length, ni = Object.keys((s.album || {}).items || s.run.items).length;
       box.appendChild(pic);
       box.insertAdjacentHTML('beforeend', '<div class="slotT">' + (s.title ? s.title.replace(/[<>&]/g, '') : 'Story ' + (i + 1)) + '</div><div class="slotI">' + (def ? def.icon : '📖') + ' &nbsp;👯' + nf + ' &nbsp;💎' + ni + '</div>' +
-        '<div class="slotB"><button class="tab on" data-l="' + i + '">▶</button><button class="tab" data-r="' + i + '">✏️</button>' + (i === G.cur ? '' : '<button class="tab" data-d="' + i + '">' + (armed === i ? '❓' : '🗑️') + '</button>') + '</div>');
+        '<div class="slotB"><button class="tab on" data-l="' + i + '">▶</button><button class="tab" data-r="' + i + '">✏️</button>' + (i === G.cur ? '' : '<button class="tab" data-d="' + i + '">🗑️</button>') + '</div>');
       slots.appendChild(box);
     });
-    slots.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { const i = +b.dataset.l; sfx.good(); closeOverlay(); if (i !== G.cur || !App.S.def.world) { useSlot(i); Store.save(); G.look ? go(Scenes[R.page] ? R.page : 'room') : beginStory(false); } });
+    slots.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { const i = +b.dataset.l; sfx.good(); closeOverlay(); if (i !== G.cur || !App.S.def.world) { useSlot(i); Store.save(); resumeStory(); } });
     slots.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { const i = +b.dataset.r, t = window.prompt('A name for this story:', G.slots[i].title || ''); if (t != null) { G.slots[i].title = t.trim().slice(0, 18); Store.save(); drawSlots(); } });
-    slots.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { const i = +b.dataset.d; if (armed !== i) { armed = i; sfx.no(); drawSlots(); return; } armed = -1; G.slots[i] = null; Store.save(); sfx.pop(); drawSlots(); });
-    slots.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { sfx.good(); closeOverlay(); newStory(+b.dataset.n); beginStory(false); });
+    slots.querySelectorAll('[data-d]').forEach(b => holdBtn(b, HOLD_DEL, () => { const i = +b.dataset.d; if (i === G.cur) return; G.slots[i] = null; Store.save(); sfx.pop(); drawSlots(); }));
+    slots.querySelectorAll('[data-n]').forEach(b => holdBtn(b, HOLD_NEW, () => { sfx.good(); closeOverlay(); startNew(+b.dataset.n); }));
   };
   drawSlots();
   card.querySelector('.x').onclick = closeOverlay;
@@ -240,13 +273,15 @@ function openMenu() {
 }
 function syncHud() { $('#bRead').classList.toggle('off', !G.opts.read); $('#bMusic').classList.toggle('off', !G.opts.music); }
 
-/* ---------- 5. the sticker book ---------- */
+/* ---------- 5. the sticker book (one per story — the hero's picture shows whose it is) ---------- */
+function whoseCard(card) { const h = card.querySelector('h2'); if (!h || !G.look) return; const c = heroThumb(G.look); c.className = 'who'; h.prepend(c); }
 function openAlbum(tab = 'friends') {
   Voice.stop(); const A = G.album, card = el('div', 'card');
   const cnt = o => Object.keys(o).length;
   const TABS = [['friends', '👯', cnt(A.friends), FRIEND_IDS.length], ['badges', '🏅', cnt(A.badges), cnt(BADGES)], ['endings', '📚', cnt(A.endings), cnt(ENDINGS)]];
   const render = () => {
-    card.innerHTML = '<button class="x">✕</button><h2>📖 ' + NAME + '’s Sticker Book</h2><div class="tabs"></div><div class="grid"></div><p style="margin-top:12px">🗺️ Pages explored: <b>' + Math.min(20, Object.keys(A.pages).filter(p => Scenes[p] && Scenes[p].world && p !== 'secret').length) + ' / 20</b> &nbsp; ⭐ Stories: <b>' + A.stories + '</b></p>';
+    card.innerHTML = '<button class="x">✕</button><h2>📖 ' + NAME + '’s Sticker Book</h2><div class="tabs"></div><div class="grid"></div><p style="margin-top:12px">🗺️ Pages explored: <b>' + Math.min(20, Object.keys(A.pages).filter(p => Scenes[p] && Scenes[p].world && p !== 'secret').length) + ' / 20</b></p>';
+    whoseCard(card);
     card.querySelector('.x').onclick = closeOverlay;
     const tb = card.querySelector('.tabs'), grid = card.querySelector('.grid');
     for (const [k, e, n, m] of TABS) { const b = el('button', 'tab' + (k === tab ? ' on' : ''), e + '<small>' + n + '/' + m + '</small>'); b.onclick = () => { sfx.tap(); tab = k; render(); }; tb.appendChild(b); }
@@ -275,5 +310,5 @@ function openTreasures() {
     }
     html += '</div></div>';
   });
-  card.innerHTML = html; card.querySelector('.x').onclick = closeOverlay; openOverlay(card, closeOverlay);
+  card.innerHTML = html; whoseCard(card); card.querySelector('.x').onclick = closeOverlay; openOverlay(card, closeOverlay);
 }

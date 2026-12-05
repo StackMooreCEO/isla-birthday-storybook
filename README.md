@@ -24,12 +24,24 @@ Turn the sound on. Every page is **read aloud by a recorded storyteller**, so no
 1. A spinning 3-D present → tap it → the lid flies off towards you → **Happy Birthday Isla!**
 2. A turning 3-D cake. Tap it (or blow out the candles): it explodes into confetti and streamers that
    fly out of the screen, and the birthday wish escapes into the storybook.
-3. A screen offers **New Game** or **Continue** (Continue is greyed out until there is a saved story;
-   with several saves she picks one by its hero's picture).
+3. A screen offers **Continue** or **New Game**. Continue is greyed out until there is a saved story;
+   with several saves it asks "Who is playing?" and she taps her own hero's picture.
+   Once a story is saved, **New Game has to be pressed and held** until it fills up — a tap does nothing —
+   so nobody starts over by accident.
 4. A new game opens **character design**: pick one of 8 heroes, then restyle hair, colours, outfits, hats,
-   wings/capes/wands and face extras. 🎲 makes a surprise outfit.
+   wings/capes/wands and face extras. 🎲 makes a surprise outfit. The story is only created when she
+   presses ✅; closing with ✕ goes back without using a slot.
 5. Chase the wish through **20 pages** in any order. Choices are big picture buttons.
-   Friends she makes travel with her, and what she carries changes the story and the ending.
+   Friends she makes travel with her, and what she carries changes the story and which birthday party she gets.
+6. **The story never ends.** After a birthday party the wish zooms off again and she carries on exploring
+   with the same hero, friends and treasures — there are eight different parties and plenty of secrets to find.
+
+### Two children, one tablet
+
+Each of the six stories belongs to its hero: it has its **own friends, sticker book, badges and treasures**.
+A sister holds **New Game**, designs her own hero, and from then on picks her own picture under Continue.
+A new story always goes into an empty slot, so it can never replace someone else's. Deleting a story means
+holding 🗑️ in the 🏠 menu for two seconds.
 
 Things to do on the pages:
 
@@ -45,9 +57,9 @@ Things to do on the pages:
 
 | Button | What it opens |
 | --- | --- |
-| 🏠 | **Stories.** Six story slots. Each saves by itself and remembers its own hero — the hero's picture is how you tell them apart. ➕ starts a new story, ▶ returns to one, ✏️ gives it a name, 🗑️ deletes. Also the cake and sound switches. |
-| 📖 | **Sticker book:** friends, badges and endings found. |
-| 💎 | **Treasures:** the 20 collectibles, in five rarities. |
+| 🏠 | **Stories.** Six story slots. Each saves by itself and remembers its own hero — the hero's picture is how you tell them apart. ▶ returns to one, ✏️ gives it a name. **Press and hold** ➕ to start a new story or 🗑️ to delete one. Also the cake and sound switches. |
+| 📖 | **Sticker book** of the story being played: friends, badges and birthday parties found. |
+| 💎 | **Treasures** of the story being played: the 20 collectibles, in five rarities. |
 | 👗 | **Dress up:** change the hero's look at any time. ✕, Cancel or tapping outside closes it without changing anything. |
 | 🗣️ 🎵 | Storyteller on/off, music on/off. |
 
@@ -174,11 +186,11 @@ Rainbow Crossroads · Mermaid Lagoon · Nest of Stars · The Birthday Party — 
 </details>
 
 <details>
-<summary>The eight endings</summary>
+<summary>The eight birthday parties</summary>
 
-Chosen at the Nest of Stars:
+Chosen at the Nest of Stars. After the party the story carries on, so she can come back for another:
 
-| Ending | Needs |
+| Party | Needs |
 | --- | --- |
 | The Cozy Birthday | No friends (only reachable through Gulp's wormhole) |
 | Party with Friends | 1–4 friends |

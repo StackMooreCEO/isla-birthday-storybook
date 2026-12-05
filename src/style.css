@@ -205,3 +205,15 @@ button{font-family:inherit;border:0;cursor:pointer;color:inherit}
 button.slot{cursor:pointer;transition:transform .1s}button.slot:active{transform:scale(.95)}
 #stSlots .slot canvas{width:clamp(84px,17vmin,130px)!important;height:auto!important;aspect-ratio:5/6}
 #stSlots .slot{width:clamp(118px,21vmin,170px)}
+
+/* press-and-hold buttons (new story, delete): they fill up while held */
+.hold{position:relative;overflow:hidden;touch-action:none}
+.hold::after{content:"";position:absolute;left:0;top:0;bottom:0;width:calc(var(--hold,0)*100%);background:rgba(255,79,159,.38);pointer-events:none;border-radius:inherit}
+.hold.holding{animation:none!important;transform:scale(.97)}
+.hold small{font-family:ui-rounded,system-ui,sans-serif;font-weight:800;font-size:clamp(9px,1.5vmin,12px);opacity:.75;letter-spacing:0}
+.hold.shake{animation:shake .4s!important}
+.startB.small{width:clamp(96px,23vmin,190px);height:clamp(112px,27vmin,220px);align-self:center;animation:none}
+.startB.small i{font-size:clamp(40px,10vmin,84px)}.startB.small b{font-size:clamp(15px,3.4vmin,28px)}
+.startB.go:not(.off){width:clamp(150px,40vmin,330px);height:clamp(170px,44vmin,360px)}
+.card h2 canvas.who{height:1.7em!important;width:auto!important;aspect-ratio:5/6;vertical-align:middle;margin-right:.25em}
+.card p.note{font-size:clamp(11px,1.8vmin,14px);opacity:.8;margin:6px 0 0}

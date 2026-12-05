@@ -32,12 +32,13 @@ function addToy(S, o) {
   m.draw = (g, me, t) => {
     if (!me.noShadow && me.grav > 0) { const k = clamp(1 - (me.floor - me.y) / (S.sh * 0.6), 0.2, 1); ell(g, me.x, me.floor + me.r * 0.05, me.r * k, me.r * 0.22 * k, 0, 'rgba(40,0,40,' + 0.22 * k + ')'); }
     g.save(); g.translate(me.x, me.y); if (me.held) { g.save(); g.globalCompositeOperation = 'lighter'; glow(g, 0, 0, me.r * 2.2, '#ffffff', 0.35); g.restore(); }
+    if (me.grow != null) { const k = Math.max(0.05, me.grow) * (1 + Math.sin(me.grow * Math.PI) * 0.25); g.scale(k, k); }
     g.rotate(me.rot); g.scale(1 + me.sq, 1 - me.sq); g.lineJoin = g.lineCap = 'round'; (TOY_ART[me.kind] || TOY_ART.ball)(g, me.r, me, t); g.restore();
   };
   (S.toys || (S.toys = [])).push(m); return S.add(m);
 }
 function toyStep(S, m, dt, t) {
-  m.sq *= Math.exp(-dt * 9); if (m.held || m.dead) return;
+  m.sq *= Math.exp(-dt * 9); if (m.grow != null) { m.grow += dt * 2.4; if (m.grow >= 1) m.grow = null; } if (m.held || m.dead) return;
   if (m.water) {                                              // floats: bobs on the liquid surface
     const sy = m.water(m.x, m.y);
     if (sy != null && m.y > sy - m.r * 0.2) { if (!m.wet) { m.wet = 1; if (m.onSplash) m.onSplash(m); } m.vy -= ((m.y - (sy - m.r * 0.2)) * 60 + m.grav) * dt; const k = Math.exp(-dt * 3.5); m.vy *= k; m.vx *= Math.exp(-dt * 1.2); m.vr *= k; } else m.wet = 0;
@@ -47,7 +48,7 @@ function toyStep(S, m, dt, t) {
   const fl = m.floor - m.r, top = m.r + S.u * 2;
   if (m.y > fl) {
     m.y = fl; const sp = m.vy;
-    if (sp > S.u * 14) { m.sq = Math.min(0.32, sp / (S.u * 240)); if (m.onBounce) m.onBounce(m, sp); else Snd.tone(110 + Math.random() * 60, 0.09, { type: 'triangle', vol: Math.min(0.16, sp / (S.u * 900)) }); }
+    if (sp > S.u * 14) { m.sq = Math.min(0.32, sp / (S.u * 240)); if (m.onBounce) { if (m.onBounce(m, sp) === true) return; } else Snd.tone(110 + Math.random() * 60, 0.09, { type: 'triangle', vol: Math.min(0.16, sp / (S.u * 900)) }); }
     m.vy = -sp * m.bounce; if (Math.abs(m.vy) < S.u * 7) m.vy = 0; m.vx *= 0.88; if (m.grav > 0) m.vr = m.vx / Math.max(8, m.r);
   }
   if (m.y < top) { m.y = top; m.vy = Math.abs(m.vy) * m.bounce; }
@@ -57,8 +58,17 @@ function toyStep(S, m, dt, t) {
     if (dd < min && dd > 0.01) { const k = (min - dd) / dd * 0.5; m.x += dx * k; m.y += dy * k; m.vx += dx / dd * S.u * 20 * dt * 10; m.vy += dy / dd * S.u * 12 * dt * 10; }
   }
 }
-/* snowballs splat into powder when they land hard, then roll back from where they started */
-function splatty(S) { return (m, sp) => { if (sp < S.u * 60) { Snd.tone(140, 0.08, { type: 'triangle', vol: 0.1 }); return; } Snd.noise(0.12, { f: 2400, vol: 0.2 }); FX.burst(m.x, m.y, { n: 16, k: 'dot', c: ['#fff', '#e6f4ff'], v: 260, s: 9, g: 500, life: 0.8 }); m.x = m.hx; m.y = -m.r * 2; m.vx = 0; m.vy = 0; }; }
+/* A snowball thrown hard splats into powder ONCE, then a fresh one puffs up on the ground where it started.
+   (It used to drop back in from the sky, which was hard enough to splat it again… for ever.) */
+function splatty(S) {
+  return (m, sp) => {
+    if (sp < S.u * 150) { Snd.tone(140, 0.08, { type: 'triangle', vol: 0.1 }); return; }                 // a gentle drop just goes "thud"
+    Snd.noise(0.12, { f: 2400, vol: 0.2 }); FX.burst(m.x, m.y, { n: 16, k: 'dot', c: ['#fff', '#e6f4ff'], v: 260, s: 9, g: 500, life: 0.8 });
+    m.x = m.hx; m.y = m.floor - m.r; m.vx = m.vy = m.vr = 0; m.rot = 0; m.sq = 0; m.grow = 0;
+    setTimeout(() => { if (App.S === S && !m.dead) FX.burst(m.x, m.y, { n: 8, k: 'dot', c: ['#fff'], v: 90, s: 7, life: 0.5 }); }, 120);
+    return true;                                                                                          // it has landed: no bounce
+  };
+}
 
 /* ---------------------------------------------------------------------
    MONSTERS — tap a suspicious hiding place and BOO! … then they giggle.

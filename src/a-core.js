@@ -92,8 +92,8 @@ const BADGES = {
   boo:     { n: 'Brave Heart', e: '👻', r: 1, h: 'Get a fright… three times' },
   monsters:{ n: 'Monster Finder', e: '👾', r: 3, h: 'Find every hiding monster' },
   collector:{ n: 'Super Collector', e: '💎', r: 4, h: 'Find all 20 treasures' },
-  story:   { n: 'Storyteller', e: '📚', r: 2, h: 'Find 4 endings' },
-  queen:   { n: 'Queen of Stories', e: '👸', r: 4, h: 'Find every ending' },
+  story:   { n: 'Storyteller', e: '📚', r: 2, h: 'Find 4 parties' },
+  queen:   { n: 'Queen of Stories', e: '👸', r: 4, h: 'Find every party' },
 };
 
 const ENDINGS = {
@@ -115,10 +115,13 @@ const Store = {
   load() { try { const s = localStorage.getItem(SAVE_KEY); if (s) return JSON.parse(s); } catch (e) { } return null; },
   save() { try { syncSlot(); localStorage.setItem(SAVE_KEY, JSON.stringify(G)); } catch (e) { } },
 };
+/* Every story keeps its own sticker book and treasures, so two children can each have their own. */
+function newAlbum() { return { items: {}, friends: {}, badges: {}, endings: {}, pages: {}, wish: {}, boo: {} }; }
+function albumFromRun(run) { const a = newAlbum(); a.badges.open = 1; Object.assign(a.items, run.items || {}); (run.friends || []).forEach(f => { a.friends[f] = 1; }); Object.keys(run.seen || {}).forEach(p => { a.pages[p] = 1; }); return a; }
 function freshGame() {
   return {
     v: 1, run: null, look: null, cur: null, slots: [null, null, null, null, null, null],
-    album: { items: {}, friends: {}, badges: {}, endings: {}, pages: {}, wish: {}, boo: {}, stories: 0 },
+    album: newAlbum(),
     opts: { snd: true, music: true, read: true },
   };
 }
@@ -126,21 +129,28 @@ function newRun() { return { page: 'room', friends: [], items: {}, flags: {}, se
 let G = (() => {
   const d = freshGame(), s = Store.load();
   if (!s || s.v !== 1) return d;
-  s.album = Object.assign(d.album, s.album || {}); s.opts = Object.assign(d.opts, s.opts || {});
+  s.opts = Object.assign(d.opts, s.opts || {});
   if (Array.isArray(s.slots) && s.slots.length >= 5 && s.slots.every(q => !q || 'look' in q)) { while (s.slots.length < 6) s.slots.push(null); }   // five slots became six
   else {                                                         // older saves had three bookmarks and one shared hero
     const old = Array.isArray(s.slots) ? s.slots.filter(q => q && q.run) : []; s.slots = [null, null, null, null, null, null]; s.cur = null;
     if (s.run) { s.slots[0] = { run: s.run, look: s.look, title: '' }; s.cur = 0; }
     old.forEach(q => { const i = s.slots.findIndex(z => !z); if (i >= 0) s.slots[i] = { run: q.run, look: s.look, title: '' }; });
   }
-  if (s.cur != null && s.slots[s.cur]) { s.run = s.slots[s.cur].run; s.look = s.slots[s.cur].look; } else if (!s.run) s.cur = null;
+  const live = s.slots.filter(Boolean), bare = live.filter(q => !q.album);
+  if (bare.length) {                                             // the sticker book used to be shared by every story:
+    const most = bare.reduce((a, b) => ((b.run.steps || 0) > (a.run.steps || 0) ? b : a));   // the most-played story keeps everything earned so far,
+    for (const q of bare) q.album = q === most ? Object.assign(albumFromRun(q.run), s.album || {}) : albumFromRun(q.run);   // the others keep what was found in them
+    for (const q of bare) delete q.album.stories;
+  }
+  if (s.cur != null && s.slots[s.cur]) { const q = s.slots[s.cur]; s.run = q.run; s.look = q.look; s.album = q.album; } else { s.cur = null; s.run = null; s.look = null; s.album = newAlbum(); }
   return s;
 })();
 let R = G.run;                       // the current story run (null until a story starts)
 /* Six story slots. The story being played is always kept in its slot, together with its hero. */
-function syncSlot() { if (G.cur != null && G.run) { const s = G.slots[G.cur] || {}; G.slots[G.cur] = { run: G.run, look: G.look, title: s.title || '' }; } }
-function useSlot(i) { syncSlot(); const s = G.slots[i]; G.cur = i; G.run = s.run; G.look = s.look; R = G.run; }
-function newStory(i) { syncSlot(); if (i == null) i = G.slots.findIndex(s => !s); if (i < 0) return false; G.cur = i; G.slots[i] = null; G.run = newRun(); G.look = null; G.album.stories++; return true; }
+function syncSlot() { if (G.cur != null && G.run) { const s = G.slots[G.cur] || {}; G.slots[G.cur] = { run: G.run, look: G.look, title: s.title || '', album: G.album }; } }
+function useSlot(i) { syncSlot(); const s = G.slots[i]; G.cur = i; G.run = s.run; G.look = s.look; G.album = s.album || (s.album = albumFromRun(s.run)); R = G.run; }
+/* A new story only ever goes into an EMPTY slot — it can never replace somebody else's story. */
+function newStory(i) { syncSlot(); if (i == null || G.slots[i]) i = G.slots.findIndex(s => !s); if (i < 0) return false; G.cur = i; G.run = newRun(); G.look = null; G.album = newAlbum(); R = G.run; return true; }
 const has = id => !!(R && R.items[id]);
 const pal = id => !!(R && R.friends.includes(id));
 const flag = k => (R && R.flags[k]) || 0;

@@ -180,12 +180,13 @@ const END_TEXT = {
 };
 Scenes.party = {
   world: 'party', title: 'The Birthday Party', icon: '🎉', music: 'party', hero: { x: 0.14, y: 0.96, s: 0.3 }, noWish: true,
-  text: () => END_TEXT[flag('ending') || 'cozy'] + ' <b>The End. Happy birthday, {N}!</b>',
-  choices: () => [{ e: '📖', n: 'New story!', gold: true, act: () => beginStory(true) }, { e: '🎂', n: 'Cake again', act: () => { go('_cake'); } }],
+  text: () => END_TEXT[flag('ending') || 'cozy'] + ' <b>Happy birthday, {N}!</b> But the storybook never ends! The wish has zoomed off again, and there are more friends, treasures and secrets to find. Where shall we go next?',
+  // the party is never the end of the story: every button carries on with the same hero, friends and treasures
+  choices: () => { const on = () => { setFlag('endDone', 0); R.laps = (R.laps || 0) + 1; }; return [{ e: '🌈', n: 'Keep exploring', gold: true, to: 'crossroads', act: on }, { e: '🌲', n: 'Woods', to: 'woods', act: on }, { e: '❄️', n: 'Ice', to: 'bridge', act: on }, { e: '🚀', n: 'Space', to: 'moon', act: on }]; },
   hints: () => [['🎂💥', 'Tap the cake!'], ['🎈', 'Pop the balloons!']],
   enter(S) {
     const d = S.d, { w, sh } = S, u = S.u, e = flag('ending') || 'cozy'; d.e = e; d.th = PARTY_THEME[e]; d.fw = 0.5; d.W = sh * 0.3; d.cx = w * 0.6; d.cy = sh * 0.9; d.pop = 1;
-    if (!flag('endDone')) { setFlag('endDone'); G.album.endings[e] = (G.album.endings[e] || 0) + 1; const E = ENDINGS[e]; setTimeout(() => toast(E.e, E.n, 'Ending found', E.r), 900); sfx.secret(); Confetti.explode(w / 2, sh * 0.5, 220, 1, u / 7); checkMeta(); Store.save(); }
+    if (!flag('endDone')) { setFlag('endDone'); G.album.endings[e] = (G.album.endings[e] || 0) + 1; const E = ENDINGS[e]; setTimeout(() => toast(E.e, E.n, 'Party found', E.r), 900); sfx.secret(); Confetti.explode(w / 2, sh * 0.5, 220, 1, u / 7); checkMeta(); Store.save(); }
     S.add({ x: d.cx, y: d.cy - d.W * 0.4, r: d.W * 0.45, hint: true, tap() { sfx.boom(); App.shake = 14; App.punch = 0.08; d.pop = 0; Confetti.explode(d.cx, d.cy - d.W * 0.4, 220, 1, u / 7, { toward: 0.8 }); Confetti.streamers(d.cx, d.cy - d.W * 0.4, 8, 1, u / 7); FX.burst(d.cx, d.cy - d.W * 0.4, { n: 40, v: 700, s: 16 }); } });
     const cols = ['#ff5fa8', '#ffc93e', '#7fe0ff', '#b784ff', '#8ef0a7', '#ff8f4f'];
     for (let i = 0; i < 7; i++) B3.add(S, { x: w * (0.3 + i * 0.1), y: sh * (0.16 + (i % 3) * 0.07), z: 60 + (i % 4) * 90, r: u * 5.8, col: cols[i % 6] });

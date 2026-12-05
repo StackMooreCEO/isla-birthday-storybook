@@ -4,7 +4,7 @@
    (each page's `toys` function runs when the page opens)
 ===================================================================== */
 const moreHints = (id, extra) => { const h0 = Scenes[id].hints; Scenes[id].hints = S => (h0 ? h0(S) : []).concat(extra); };
-const flyHome = m => { m.x = m.hx; m.y = -m.r * 3; m.vx = m.vy = 0; };          // a toy drops back in from the top
+const flyHome = m => { m.x = m.hx; m.vx = m.vy = 0; if (m.kind === 'snowball') { m.y = m.floor - m.r; m.vr = 0; m.grow = 0; } else m.y = -m.r * 3; };   // a toy drops back in from the top (a snowball puffs up on the ground instead)
 
 /* ---- 1. the birthday room: letter blocks and a bouncy ball ---- */
 Scenes.room.toys = S => {
