@@ -10,7 +10,8 @@ const Bub = [];
 function resize() {
   const w = Math.max(2, window.innerWidth), h = Math.max(2, window.innerHeight);
   let s = Math.min(window.devicePixelRatio || 1, 2); if (w * h * s * s > 2.4e6) s = Math.sqrt(2.4e6 / (w * h));
-  App.w = w; App.h = h; App.dpr = s; App.cv.width = App.fcv.width = Math.round(w * s); App.cv.height = App.fcv.height = Math.round(h * s);
+  App.w = w; App.h = h; App.dpr = s; App.cv.width = Math.round(w * s); App.cv.height = Math.round(h * s);
+  App.fdpr = Math.min(s, 1.25); App.fcv.width = Math.round(w * App.fdpr); App.fcv.height = Math.round(h * App.fdpr);   // the confetti layer is soft-edged anyway, so it can be coarser (much faster on tablets)
   GLX.resize(w, h);
   if (App.S) { const told = App.S.told; startScene(App.S.id); App.S.told = told; if (told) fitText(); }
 }
@@ -297,6 +298,7 @@ function frame(ts) {
   const now = ts / 1000; let dt = now - App.last; App.last = now; if (!(dt > 0)) dt = 0.016; if (dt > 0.05) dt = 0.05;
   App.t += dt; App.dt = dt;
   const S = App.S, g = App.g; if (!S) return;
+  if (overlayOpen() && (App.skip = ((App.skip || 0) + 1) % 3)) return;   // a pop-up is showing: draw the scene behind it at a third of the rate
   const def = S.def, t = App.t, w = S.w, h = S.h; S.time += dt; App.idle += dt;
   g.setTransform(App.dpr, 0, 0, App.dpr, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.lineJoin = g.lineCap = 'round';
   let usedGL = false;
@@ -315,7 +317,7 @@ function frame(ts) {
   FX.update(dt); FX.draw(g);
   Confetti.update(dt, w, h, S.u / 7);
   const live = Confetti.p.length + Confetti.st.length > 0 || !!S.scare;   // confetti and jump-scare monsters are painted on their own layer, in front of everything
-  if (live || App.fxDirty) { const fg = App.fg; fg.setTransform(App.dpr, 0, 0, App.dpr, 0, 0); fg.clearRect(0, 0, w, h); if (S.scare) drawScare(fg, S, dt); if (live) Confetti.draw(fg, w, h); App.fxDirty = live; }
+  if (live || App.fxDirty) { const fg = App.fg; fg.setTransform(App.fdpr, 0, 0, App.fdpr, 0, 0); fg.clearRect(0, 0, w, h); if (S.scare) drawScare(fg, S, dt); if (live) Confetti.draw(fg, w, h); App.fxDirty = live; }
   drawBubbles(g, S, dt);
   // the helping hand
   if (App.idle > 6 && !overlayOpen()) {

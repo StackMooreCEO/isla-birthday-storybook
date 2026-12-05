@@ -54,7 +54,7 @@ button{font-family:inherit;border:0;cursor:pointer;color:inherit}
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;animation:chIn .5s cubic-bezier(.3,1.7,.5,1) backwards,chBob 2.6s ease-in-out infinite;transition:transform .12s}
 .ch:nth-child(2){animation-delay:.08s,.4s}.ch:nth-child(3){animation-delay:.16s,.8s}.ch:nth-child(4){animation-delay:.24s,1.2s}.ch:nth-child(5){animation-delay:.32s,1.6s}
 .ch:active{transform:translateY(5px) scale(.94);box-shadow:0 1px 0 #ea5fa6}
-.ch .em{font-size:clamp(34px,8.4vh,70px);line-height:1.05;filter:drop-shadow(0 2px 2px rgba(90,0,60,.25))}
+.ch .em{font-size:clamp(34px,8.4vh,70px);line-height:1.05}
 .ch .lb{font-size:clamp(9px,1.5vh,13px);font-weight:700;color:#b04488;white-space:nowrap;max-width:96%;overflow:hidden;text-overflow:ellipsis}
 .ch .go{position:absolute;right:-6px;top:-8px;width:30px;height:30px;border-radius:50%;background:#ff4f9f;color:#fff;font:800 17px/30px inherit;box-shadow:0 2px 0 #b92672}
 .ch.new .go{background:#ffb629;box-shadow:0 2px 0 #c77f00}
@@ -70,12 +70,13 @@ button{font-family:inherit;border:0;cursor:pointer;color:inherit}
 
 /* ---------- Title / birthday ---------- */
 #title{transition:opacity .35s;position:fixed;z-index:3;left:0;right:0;top:0;text-align:center;pointer-events:none;padding-top:calc(3.5vh + env(safe-area-inset-top))}
-#title h1{margin:0;font-size:clamp(30px,8.6vmin,96px);line-height:1.02;font-weight:900;letter-spacing:.01em}
-#title h1 span{display:inline-block;animation:bounceIn .8s cubic-bezier(.3,1.9,.5,1) backwards,wave 2.2s ease-in-out infinite;
-  background:linear-gradient(#fff 10%,#ffd3ea 45%,#ff5fae 90%);-webkit-background-clip:text;background-clip:text;color:transparent;
-  -webkit-text-stroke:.035em #c7186f;filter:drop-shadow(0 .05em 0 #a20d5a) drop-shadow(0 .11em .09em rgba(70,0,50,.45))}
+#title h1{margin:0;line-height:.96}
+#title h1 span{display:inline-block;position:relative;will-change:transform;animation:bounceIn .8s cubic-bezier(.3,1.9,.5,1) backwards,wave 2.2s ease-in-out infinite}
+#title h1 span i{position:absolute;left:0;top:.075em;font-style:normal;color:#a20d5a;-webkit-text-stroke:.1em #a20d5a}
+#title h1 span b{position:relative;font-weight:400;background:linear-gradient(#fff 10%,#ffd3ea 45%,#ff5fae 90%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:.035em #c7186f}
 #title h1 span.sp{width:.3em}
-#title h1 .nm span{font-size:1.34em;background:linear-gradient(#fff8c9 5%,#ffd84a 50%,#ff8f1f 95%);-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:.035em #b3560a;filter:drop-shadow(0 .05em 0 #8a3a00) drop-shadow(0 .11em .09em rgba(70,20,0,.45))}
+#title h1 .nm span i{color:#8a3a00;-webkit-text-stroke:.1em #8a3a00}
+#title h1 .nm span b{background:linear-gradient(#fff8c9 5%,#ffd84a 50%,#ff8f1f 95%);-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:.035em #b3560a}
 #title p{margin:.6vh 0 0;font-size:clamp(26px,6vmin,56px);font-weight:800;color:#fff;text-shadow:0 2px 0 #c2267a,0 4px 10px rgba(60,0,50,.5);animation:pulse 1.4s ease-in-out infinite}
 #tBtns{position:fixed;z-index:6;left:0;right:0;bottom:calc(4vh + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:3vw;flex-wrap:wrap;pointer-events:none}
 .big{pointer-events:auto;padding:.5em 1.1em;border-radius:999px;font-size:clamp(20px,4.6vmin,42px);font-weight:900;color:#fff;
@@ -93,7 +94,7 @@ button{font-family:inherit;border:0;cursor:pointer;color:inherit}
 .toast .ts{font-size:clamp(10px,1.7vh,13px);color:var(--rc,#e0348a);letter-spacing:.08em;text-transform:uppercase}
 
 /* ---------- Overlays ---------- */
-#overlay{position:fixed;z-index:30;inset:0;background:rgba(60,10,60,.55);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);display:grid;place-items:center;padding:14px;animation:fade .25s}
+#overlay{position:fixed;z-index:30;inset:0;background:rgba(60,10,60,.68);display:grid;place-items:center;padding:14px;animation:fade .25s}
 .card{position:relative;width:min(880px,96vw);max-height:92vh;overflow:auto;border-radius:34px;padding:clamp(14px,3vmin,30px);text-align:center;
   background:linear-gradient(#fff9fc,#ffe6f3);box-shadow:0 0 0 6px #fff,0 0 0 11px #ff9fcc,0 24px 60px rgba(40,0,40,.5);animation:cardIn .5s cubic-bezier(.3,1.5,.5,1);touch-action:pan-y}
 .card h2{margin:.1em 0 .3em;font-size:clamp(22px,5vmin,44px);color:#e0348a;font-weight:900}
@@ -173,8 +174,11 @@ button{font-family:inherit;border:0;cursor:pointer;color:inherit}
 
 /* ---------- princess lettering for titles ---------- */
 #title h1,.card h2,.big{font-family:"Princess","Berkshire Swash",ui-rounded,"Baloo 2","Comic Sans MS",cursive,sans-serif;font-weight:400;letter-spacing:.015em}
-#title h1{font-size:clamp(34px,10vmin,112px)}
-#title h1 .nm span{font-size:1.42em}
+#title{padding-top:calc(1.5vh + env(safe-area-inset-top))}
+#title h1{font-size:clamp(44px,min(15.5vmin,11.4vw),200px)}
+#title h1 .nm span{font-size:1.5em}
+#title.solo h1{font-size:clamp(60px,min(24vmin,20vw),300px)}
+#title.solo h1 .nm span{font-size:1em}
 .card h2 small{font-family:ui-rounded,system-ui,sans-serif;font-size:.5em;font-weight:800;color:#b04488;vertical-align:middle;margin-left:.4em}
 /* ---------- the treasure collection ---------- */
 .tier{--rc:#8a9bb0;margin:10px 0 0;border-radius:22px;padding:8px 10px 10px;background:color-mix(in srgb,var(--rc) 12%,#fff);box-shadow:inset 0 0 0 3px var(--rc)}
@@ -213,6 +217,7 @@ button{font-family:inherit;border:0;cursor:pointer;color:inherit}
     <button id="bHome" class="hb" aria-label="Menu">🏠</button>
     <button id="bBook" class="hb" aria-label="Sticker book">📖<i id="bookN"></i></button>
     <button id="bGem" class="hb" aria-label="Treasures">💎<i id="gemN"></i></button>
+    <button id="bDress" class="hb" aria-label="Dress up">👗</button>
   </div>
   <div id="bag"></div>
   <div class="hr">
@@ -234,7 +239,7 @@ button{font-family:inherit;border:0;cursor:pointer;color:inherit}
 <div id="wipe"></div>
 
 <script>window.__errs=[];addEventListener('error',function(e){__errs.push((e.message||'')+' @'+e.lineno+':'+e.colno)});
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});navigator.serviceWorker.ready.then(function(r){setTimeout(function(){r.active&&r.active.postMessage('voices')},6000)}).catch(function(){})});</script>
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});navigator.serviceWorker.ready.then(function(r){setTimeout(function(){r.active&&r.active.postMessage('voices')},45000)}).catch(function(){})});</script>
 <script>
 'use strict';
 /* =====================================================================
@@ -1306,8 +1311,8 @@ const Confetti = {
     for (const s of T) {                                        // streamers: ribbons with perspective width
       const n = s.pts.length / 3, a = Math.min(1, (s.max - s.life) / 0.5), sh = this.sh(s.c);
       for (let k = 1; k < n; k++) {
-        const i = k * 3, s0 = f / Math.max(1, f + s.pts[i - 1]), s1 = f / Math.max(1, f + s.pts[i + 2]); if (s1 > 7) continue;
-        g.globalAlpha = a * (s1 > 2.2 ? Math.max(0, 1 - (s1 - 2.2) / 4.5) : 1); g.strokeStyle = sh[(k >> 1) % 2 ? 2 : 1]; g.lineWidth = s.w * s1 * (0.35 + 0.65 * k / n);
+        const i = k * 3, s0 = f / Math.max(1, f + s.pts[i - 1]), s1 = f / Math.max(1, f + s.pts[i + 2]); if (s1 > 5) continue;
+        g.globalAlpha = a * (s1 > 2.2 ? Math.max(0, 1 - (s1 - 2.2) / 2.8) : 1); g.strokeStyle = sh[(k >> 1) % 2 ? 2 : 1]; g.lineWidth = s.w * s1 * (0.35 + 0.65 * k / n);
         g.beginPath(); g.moveTo(cx + (s.pts[i - 3] - cx) * s0, cy + (s.pts[i - 2] - cy) * s0); g.lineTo(cx + (s.pts[i] - cx) * s1, cy + (s.pts[i + 1] - cy) * s1); g.stroke();
       }
     }
@@ -1316,9 +1321,9 @@ const Confetti = {
       const c = P[i]; let s, px, py, al = c.life > c.max - 0.6 ? Math.max(0, (c.max - c.life) / 0.6) : 1;
       if (c.stuck) { s = c.ss; px = c.sx; py = c.sy; }
       else {
-        s = f / Math.max(1, f + c.z); if (s > 7.5) continue; px = cx + (c.x - cx) * s; py = cy + (c.y - cy) * s;
+        s = f / Math.max(1, f + c.z); if (s > 5) continue; px = cx + (c.x - cx) * s; py = cy + (c.y - cy) * s;
         if (px < -160 || px > w + 160 || py < -160) continue;
-        if (s > 2.2) al *= Math.max(0, 1 - (s - 2.2) / 5); else if (c.z > 0) al *= Math.max(0.55, 1 - c.z / (f * 2.4));
+        if (s > 2.2) al *= Math.max(0, 1 - (s - 2.2) / 2.8); else if (c.z > 0) al *= Math.max(0.55, 1 - c.z / (f * 2.4));
       }
       const hw = c.w * 0.5 * s, hh = c.h * 0.5 * s, cX = Math.cos(c.rx), sX = Math.sin(c.rx), cY = Math.cos(c.ry), sY = Math.sin(c.ry), cZ = Math.cos(c.rz), sZ = Math.sin(c.rz);
       const ax0 = hw * cY, bx0 = hh * sX * sY, by0 = hh * cX;
@@ -1938,7 +1943,8 @@ const Bub = [];
 function resize() {
   const w = Math.max(2, window.innerWidth), h = Math.max(2, window.innerHeight);
   let s = Math.min(window.devicePixelRatio || 1, 2); if (w * h * s * s > 2.4e6) s = Math.sqrt(2.4e6 / (w * h));
-  App.w = w; App.h = h; App.dpr = s; App.cv.width = App.fcv.width = Math.round(w * s); App.cv.height = App.fcv.height = Math.round(h * s);
+  App.w = w; App.h = h; App.dpr = s; App.cv.width = Math.round(w * s); App.cv.height = Math.round(h * s);
+  App.fdpr = Math.min(s, 1.25); App.fcv.width = Math.round(w * App.fdpr); App.fcv.height = Math.round(h * App.fdpr);   // the confetti layer is soft-edged anyway, so it can be coarser (much faster on tablets)
   GLX.resize(w, h);
   if (App.S) { const told = App.S.told; startScene(App.S.id); App.S.told = told; if (told) fitText(); }
 }
@@ -2225,6 +2231,7 @@ function frame(ts) {
   const now = ts / 1000; let dt = now - App.last; App.last = now; if (!(dt > 0)) dt = 0.016; if (dt > 0.05) dt = 0.05;
   App.t += dt; App.dt = dt;
   const S = App.S, g = App.g; if (!S) return;
+  if (overlayOpen() && (App.skip = ((App.skip || 0) + 1) % 3)) return;   // a pop-up is showing: draw the scene behind it at a third of the rate
   const def = S.def, t = App.t, w = S.w, h = S.h; S.time += dt; App.idle += dt;
   g.setTransform(App.dpr, 0, 0, App.dpr, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.lineJoin = g.lineCap = 'round';
   let usedGL = false;
@@ -2243,7 +2250,7 @@ function frame(ts) {
   FX.update(dt); FX.draw(g);
   Confetti.update(dt, w, h, S.u / 7);
   const live = Confetti.p.length + Confetti.st.length > 0 || !!S.scare;   // confetti and jump-scare monsters are painted on their own layer, in front of everything
-  if (live || App.fxDirty) { const fg = App.fg; fg.setTransform(App.dpr, 0, 0, App.dpr, 0, 0); fg.clearRect(0, 0, w, h); if (S.scare) drawScare(fg, S, dt); if (live) Confetti.draw(fg, w, h); App.fxDirty = live; }
+  if (live || App.fxDirty) { const fg = App.fg; fg.setTransform(App.fdpr, 0, 0, App.fdpr, 0, 0); fg.clearRect(0, 0, w, h); if (S.scare) drawScare(fg, S, dt); if (live) Confetti.draw(fg, w, h); App.fxDirty = live; }
   drawBubbles(g, S, dt);
   // the helping hand
   if (App.idle > 6 && !overlayOpen()) {
@@ -2282,10 +2289,11 @@ const once = (k, fn) => { if (!flag(k)) { setFlag(k); fn(); return true; } retur
    BIRTHDAY INTRO · DRESS-UP STUDIO · MENU · STICKER BOOK
 ===================================================================== */
 function setTitle(lines, sub) {
+  $('#title').classList.toggle('solo', lines.length === 1);
   let html = '<h1>';
   lines.forEach((ln, li) => {
     html += '<div class="' + (ln.cls || '') + '">';
-    [...ln.t].forEach((ch, i) => { html += ch === ' ' ? '<span class="sp">&nbsp;</span>' : '<span style="animation-delay:' + (li * 0.4 + i * 0.06).toFixed(2) + 's,' + (i * 0.13).toFixed(2) + 's">' + ch + '</span>'; });
+    [...ln.t].forEach((ch, i) => { html += ch === ' ' ? '<span class="sp">&nbsp;</span>' : '<span style="animation-delay:' + (li * 0.4 + i * 0.06).toFixed(2) + 's,' + (i * 0.13).toFixed(2) + 's"><i aria-hidden="true">' + ch + '</i><b>' + ch + '</b></span>'; });
     html += '</div>';
   });
   const T = $('#title'); T.style.opacity = 1; T.innerHTML = html + '</h1>' + (sub ? '<p>' + sub + '</p>' : '');
@@ -2342,41 +2350,43 @@ Scenes._gift = {
 };
 
 /* ---------- 2. the cake! ---------- */
-function beginStory(fresh) {
+function beginStory(fresh, dress) {              // dress = always show the character-design page first
   if (fresh || !G.run || G.cur == null) {
     if (G.run && G.cur == null && !fresh) G.cur = Math.max(0, G.slots.findIndex(s => !s));
     else if (!newStory()) { toast('📚', 'All 5 stories are full', 'Delete one first'); openMenu(); return; }
   }
   R = G.run;
   const start = () => { badge('open'); Store.save(); go(Scenes[R.page] ? R.page : 'room'); };
-  G.look ? start() : openCreator(start);                     // every new story gets its own hero
+  G.look && !dress ? start() : openCreator(start, { quiet: !!dress });   // every new story gets its own hero
 }
 function cakeBoom(S) {
   if (App.S !== S || S.d.gone > 0) return; const d = S.d, I = App.intro, by = d.cy - d.W * 0.45;
   sfx.boom(); App.shake = 28; App.flash = 0.95; App.punch = 0.11;
-  Confetti.explode(d.cx, by, 380, 1.15, S.u / 7, { z: 140, toward: 0.85 }); Confetti.streamers(d.cx, by, 14, 1.1, S.u / 7, 140);
-  Confetti.explode(d.cx, by, 46, 0.8, S.u / 7, { z: 120, toward: 0.7, ball: 1, big: 2.2, cols: ['#ff7fbf', '#ffa6d6', '#fff6fb', '#ffc9e6'] });   // flying cake crumbs
+  Confetti.explode(d.cx, by, 230, 1.15, S.u / 7, { z: 140, toward: 0.8 }); Confetti.streamers(d.cx, by, 10, 1.1, S.u / 7, 140);
+  Confetti.explode(d.cx, by, 22, 0.8, S.u / 7, { z: 120, toward: 0.6, ball: 1, big: 2, cols: ['#ff7fbf', '#ffa6d6', '#fff6fb', '#ffc9e6'] });   // flying cake crumbs
   if (S.b3) for (const b of S.b3) if (b.alive) { const dx = b.wx - d.cx, dy = b.wy - d.cy; b.vx += Math.sign(dx) * 500; b.vy += dy * 0.8 - 200; b.vz += rand(-300, 300); b.vyaw += rand(-8, 8); }
-  FX.burst(d.cx, d.cy - d.W * 0.4, { n: 60, v: 900, s: 18, life: 1.6 }); FX.ring(d.cx, d.cy - d.W * 0.4, '#fff', S.u * 60);
-  d.gone = 9; d.rain = 6; d.wish = d.wish || { t: 0 }; I.boomed = true;
+  FX.burst(d.cx, d.cy - d.W * 0.4, { n: 32, v: 900, s: 18, life: 1.4 }); FX.ring(d.cx, d.cy - d.W * 0.4, '#fff', S.u * 60);
+  d.gone = 9; d.rain = 3; d.wish = d.wish || { t: 0 }; I.boomed = true;
   if (I.starting) return; I.starting = true;                 // no button to press: the story begins by itself
-  const start = () => { if (App.S !== S || I.started) return; I.started = true; goFull(); const fresh = !!I.fresh; I.fresh = false; beginStory(fresh); };
-  setTimeout(() => { if (App.S !== S) return; sfx.good(); Voice.say('Hooray! Your birthday wish flew away, into the storybook! Let us go and find it!', true, () => setTimeout(start, 500)); setTimeout(start, 8000); }, 1200);
+  // the character-design page opens straight after the pop — nothing waits for the storyteller to finish
+  sfx.good(); Voice.say('Hooray! Your birthday wish flew away, into the storybook! Let us go and find it!', true);
+  setTimeout(() => { if (App.S !== S || I.started) return; I.started = true; goFull(); const fresh = !!I.fresh; I.fresh = false; beginStory(fresh, true); }, 1500);
 }
 Scenes._cake = {
   enter(S) {
     const I = App.intro; setTitle([{ t: 'Happy Birthday' }, { t: NAME + '!', cls: 'nm' }]); I.starting = I.started = false;
-    const W = Math.min(S.w * 0.5, S.h * 0.44), cx = S.w / 2, cy = S.h * 0.83;
+    const W = Math.min(S.w * 0.46, S.h * 0.4), cx = S.w / 2, cy = S.h * 0.87;
     S.d = { W, cx, cy, lit: Array(AGE).fill(true), gone: 0, pop: 1, rain: 0, wish: I.boomed ? { t: 0 } : null, cands: [], yaw: 0.4 };
     const d = S.d;
-    const blow = i => { if (App.S !== S || !d.lit[i] || d.gone > 0) return; d.lit[i] = false; sfx.puff(); const c = d.cands[i]; if (c) FX.smoke(c.x, c.y - c.h * 0.5, 5); if (d.lit.every(v => !v)) setTimeout(() => cakeBoom(S), 380); };
-    S.add({ x: cx, y: cy - W * 0.36, r: W * 0.45, dz: -2, tap() { if (d.gone > 0) return; d.lit.forEach((v, i) => v && setTimeout(() => blow(i), i * 90)); } });
+    const blow = (i, all) => { if (App.S !== S || !d.lit[i] || d.gone > 0) return; d.lit[i] = false; if (!all) sfx.puff(); const c = d.cands[i]; if (c) FX.smoke(c.x, c.y - c.h * 0.5, all ? 2 : 5); if (!all && d.lit.every(v => !v)) setTimeout(() => cakeBoom(S), 180); };
+    S.add({ x: cx, y: cy - W * 0.36, r: W * 0.45, dz: -2, tap() { if (d.gone > 0) return; d.lit.forEach((v, i) => v && blow(i, 1)); cakeBoom(S); } });   // tapping the cake pops it straight away
     for (let i = 0; i < AGE; i++) S.add({ x: cx, y: cy - W * 0.9, r: W * 0.055, hint: true, dz: -3, upd(th) { const c = d.cands[i]; if (c) { th.x = c.x; th.y = c.y; } th.hint = d.lit[i] && d.gone <= 0; }, tap() { if (!d.lit[i] || d.gone > 0) return false; blow(i); } });
     const cols = ['#ff5fa8', '#ffc93e', '#7fe0ff', '#b784ff', '#8ef0a7', '#ff8f4f'];
     for (let i = 0; i < 10; i++) { const left = i % 2 === 0; B3.add(S, { x: S.w * (left ? rand(0.04, 0.22) : rand(0.78, 0.96)), y: S.h * rand(0.28, 0.72), r: S.u * rand(6.5, 9.5), col: cols[i % cols.length], pat: i === 3 ? 'num' : undefined }); }
     if (!I.tune) {
       I.tune = true; Music.stop(); const dur = playBirthdayTune(); setTimeout(() => Music.play('party'), dur * 1000 + 500);
       setTimeout(() => Voice.say('Happy birthday {N}! Tap the candles to blow them out, and make a wish!', true), 400);
+      Voice.preload('Hooray! Your birthday wish flew away, into the storybook! Let us go and find it!');
     } else Music.play('party');
   },
   bg(g, S) {
@@ -2425,12 +2435,12 @@ function heroThumb(look, zoom) {
   if (zoom) drawHero(g, 75, 243, 200, 1.3, look, { noShadow: true }); else drawHero(g, 75, 172, 116, 1.3, look, { noShadow: true });
   return c;
 }
-function openCreator(done) {
-  const look = Object.assign({}, G.look || HERO_PRESETS[0]); delete look.n;
+function openCreator(done, o = {}) {              // o.edit: opened from the 👗 button · closing without ✅ keeps the old look
+  const had = !!G.look, look = Object.assign({}, G.look || HERO_PRESETS[0]); delete look.n;
   const card = el('div', 'card');
-  card.innerHTML = '<h2>✨ Dress up ' + NAME + '! ✨</h2><div class="creator"><canvas id="crPrev" width="560" height="720" style="width:min(36vmin,270px);height:min(46vmin,346px)"></canvas>' +
+  card.innerHTML = '<button class="x" id="crX">✕</button><h2>✨ Dress up ' + NAME + '! ✨</h2><div class="creator"><canvas id="crPrev" width="560" height="720" style="width:min(36vmin,270px);height:min(46vmin,346px)"></canvas>' +
     '<div style="flex:1;min-width:min(280px,80vw)"><div class="tabs" id="crTabs"></div><div id="crOpts"></div></div></div>' +
-    '<div class="row" style="align-items:center"><button class="mb" id="crRand"><i>🎲</i>Surprise!</button><button class="big" id="crOk" style="animation:none">✅ Ready!</button></div>';
+    '<div class="row" style="align-items:center"><button class="mb" id="crRand"><i>🎲</i>Surprise!</button>' + (o.edit ? '<button class="mb" id="crNo"><i>↩️</i>Cancel</button>' : '') + '<button class="big" id="crOk" style="animation:none">✅ Ready!</button></div>';
   const TABS = [['⭐', 'preset'], ['💇', 'style'], ['🎨', 'hair'], ['🖐️', 'skin'], ['👗', 'outfit'], ['🌈', 'dress'], ['👑', 'hat'], ['🦋', 'extra'], ['👓', 'face']];
   let tab = 'preset';
   const tabsEl = card.querySelector('#crTabs'), opts = card.querySelector('#crOpts');
@@ -2446,9 +2456,12 @@ function openCreator(done) {
   card.querySelector('#crRand').onclick = () => { sfx.sparkle(); for (const k of ['style', 'outfit', 'hat', 'extra', 'face']) look[k] = (Math.random() * LOOKS[k]) | 0; for (const k of ['hair', 'skin', 'dress']) look[k] = (Math.random() * LOOKS[k].length) | 0; render(); };
   const pc = card.querySelector('#crPrev'), pg = pc.getContext('2d'); let alive = true;
   (function loop() { if (!alive || !pc.isConnected && pc._seen) return; pc._seen = pc.isConnected; pg.clearRect(0, 0, 560, 720); pg.lineJoin = pg.lineCap = 'round'; drawHero(pg, 280, 690, 520, App.t, look, { wave: Math.sin(App.t * 0.8) > 0.5, happy: Math.sin(App.t * 0.8) > 0.5 }); requestAnimationFrame(loop); })();
-  card.querySelector('#crOk').onclick = () => { alive = false; G.look = look; Store.save(); sfx.good(); closeOverlay(); if (done) done(); };
-  openOverlay(card, null);
-  Voice.say('Pick your hero! Then dress her up, any way you like.', true);
+  const finish = keep => { if (!alive) return; alive = false; if (keep || !had) G.look = look; Store.save(); keep ? sfx.good() : sfx.tap(); closeOverlay(); if (done) done(); };
+  card.querySelector('#crOk').onclick = () => finish(true);
+  card.querySelector('#crX').onclick = () => finish(false);
+  if (o.edit) card.querySelector('#crNo').onclick = () => finish(false);
+  openOverlay(card, () => finish(false));                    // tapping outside the card closes it too
+  if (!o.edit && !o.quiet) Voice.say('Pick your hero! Then dress her up, any way you like.', true);
 }
 
 /* ---------- 4. menu: five stories, each with its own hero ---------- */
@@ -2456,7 +2469,7 @@ function openMenu() {
   Voice.stop(); syncSlot(); const card = el('div', 'card'); card.style.width = 'min(900px,96vw)';
   const tog = (k, e, n) => '<button class="mb' + (G.opts[k] ? ' sel' : '') + '" data-t="' + k + '"><i>' + e + '</i>' + n + '</button>';
   card.innerHTML = '<button class="x">✕</button><h2>🏠 ' + NAME + '’s Storybook</h2>' +
-    '<div class="row"><button class="mb" data-a="back"><i>▶️</i>Keep reading</button><button class="mb" data-a="dress"><i>👗</i>Dress up</button><button class="mb" data-a="cake"><i>🎂</i>Birthday cake</button></div>' +
+    '<div class="row"><button class="mb" data-a="back"><i>▶️</i>Keep reading</button><button class="mb" data-a="cake"><i>🎂</i>Birthday cake</button></div>' +
     '<h3>📚 My stories — saved by themselves, each with its own hero</h3><div class="row" id="slots"></div>' +
     '<h3>Sound</h3><div class="row">' + tog('read', '🗣️', 'Read to me') + tog('music', '🎵', 'Music') + tog('snd', '🔔', 'Sounds') + '</div>' +
     '<p style="font-size:clamp(10px,1.6vmin,13px);opacity:.75;margin-top:10px">Music by Kevin MacLeod (incompetech.com), Creative Commons Attribution 4.0 · Voices made with Kokoro</p>';
@@ -2483,7 +2496,6 @@ function openMenu() {
   card.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
     const a = b.dataset.a; sfx.tap();
     if (a === 'back') closeOverlay();
-    else if (a === 'dress') openCreator(() => { Store.save(); });
     else if (a === 'cake') { closeOverlay(); go('_cake'); }
   });
   openOverlay(card, closeOverlay);
@@ -3965,6 +3977,7 @@ function boot() {
   $('#bHome').onclick = () => { Snd.init(); sfx.tap(); openMenu(); };
   $('#bBook').onclick = () => { Snd.init(); sfx.tap(); openAlbum(); };
   $('#bGem').onclick = () => { Snd.init(); sfx.tap(); openTreasures(); };
+  $('#bDress').onclick = () => { Snd.init(); sfx.tap(); Voice.stop(); openCreator(null, { edit: true }); };
   $('#bRead').onclick = () => { Snd.init(); G.opts.read = !G.opts.read; syncHud(); Store.save(); if (G.opts.read && App.S && App.S.told) Voice.say(App.S.told); else Voice.stop(); };
   $('#bMusic').onclick = () => { Snd.init(); G.opts.music = !G.opts.music; Snd.apply(); syncHud(); Store.save(); };
   $('#bFull').onclick = () => { Snd.init(); toggleFull(); };

@@ -115,8 +115,8 @@ const Confetti = {
     for (const s of T) {                                        // streamers: ribbons with perspective width
       const n = s.pts.length / 3, a = Math.min(1, (s.max - s.life) / 0.5), sh = this.sh(s.c);
       for (let k = 1; k < n; k++) {
-        const i = k * 3, s0 = f / Math.max(1, f + s.pts[i - 1]), s1 = f / Math.max(1, f + s.pts[i + 2]); if (s1 > 7) continue;
-        g.globalAlpha = a * (s1 > 2.2 ? Math.max(0, 1 - (s1 - 2.2) / 4.5) : 1); g.strokeStyle = sh[(k >> 1) % 2 ? 2 : 1]; g.lineWidth = s.w * s1 * (0.35 + 0.65 * k / n);
+        const i = k * 3, s0 = f / Math.max(1, f + s.pts[i - 1]), s1 = f / Math.max(1, f + s.pts[i + 2]); if (s1 > 5) continue;
+        g.globalAlpha = a * (s1 > 2.2 ? Math.max(0, 1 - (s1 - 2.2) / 2.8) : 1); g.strokeStyle = sh[(k >> 1) % 2 ? 2 : 1]; g.lineWidth = s.w * s1 * (0.35 + 0.65 * k / n);
         g.beginPath(); g.moveTo(cx + (s.pts[i - 3] - cx) * s0, cy + (s.pts[i - 2] - cy) * s0); g.lineTo(cx + (s.pts[i] - cx) * s1, cy + (s.pts[i + 1] - cy) * s1); g.stroke();
       }
     }
@@ -125,9 +125,9 @@ const Confetti = {
       const c = P[i]; let s, px, py, al = c.life > c.max - 0.6 ? Math.max(0, (c.max - c.life) / 0.6) : 1;
       if (c.stuck) { s = c.ss; px = c.sx; py = c.sy; }
       else {
-        s = f / Math.max(1, f + c.z); if (s > 7.5) continue; px = cx + (c.x - cx) * s; py = cy + (c.y - cy) * s;
+        s = f / Math.max(1, f + c.z); if (s > 5) continue; px = cx + (c.x - cx) * s; py = cy + (c.y - cy) * s;
         if (px < -160 || px > w + 160 || py < -160) continue;
-        if (s > 2.2) al *= Math.max(0, 1 - (s - 2.2) / 5); else if (c.z > 0) al *= Math.max(0.55, 1 - c.z / (f * 2.4));
+        if (s > 2.2) al *= Math.max(0, 1 - (s - 2.2) / 2.8); else if (c.z > 0) al *= Math.max(0.55, 1 - c.z / (f * 2.4));
       }
       const hw = c.w * 0.5 * s, hh = c.h * 0.5 * s, cX = Math.cos(c.rx), sX = Math.sin(c.rx), cY = Math.cos(c.ry), sY = Math.sin(c.ry), cZ = Math.cos(c.rz), sZ = Math.sin(c.rz);
       const ax0 = hw * cY, bx0 = hh * sX * sY, by0 = hh * cX;

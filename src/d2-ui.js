@@ -2,10 +2,11 @@
    BIRTHDAY INTRO · DRESS-UP STUDIO · MENU · STICKER BOOK
 ===================================================================== */
 function setTitle(lines, sub) {
+  $('#title').classList.toggle('solo', lines.length === 1);
   let html = '<h1>';
   lines.forEach((ln, li) => {
     html += '<div class="' + (ln.cls || '') + '">';
-    [...ln.t].forEach((ch, i) => { html += ch === ' ' ? '<span class="sp">&nbsp;</span>' : '<span style="animation-delay:' + (li * 0.4 + i * 0.06).toFixed(2) + 's,' + (i * 0.13).toFixed(2) + 's">' + ch + '</span>'; });
+    [...ln.t].forEach((ch, i) => { html += ch === ' ' ? '<span class="sp">&nbsp;</span>' : '<span style="animation-delay:' + (li * 0.4 + i * 0.06).toFixed(2) + 's,' + (i * 0.13).toFixed(2) + 's"><i aria-hidden="true">' + ch + '</i><b>' + ch + '</b></span>'; });
     html += '</div>';
   });
   const T = $('#title'); T.style.opacity = 1; T.innerHTML = html + '</h1>' + (sub ? '<p>' + sub + '</p>' : '');
@@ -62,41 +63,43 @@ Scenes._gift = {
 };
 
 /* ---------- 2. the cake! ---------- */
-function beginStory(fresh) {
+function beginStory(fresh, dress) {              // dress = always show the character-design page first
   if (fresh || !G.run || G.cur == null) {
     if (G.run && G.cur == null && !fresh) G.cur = Math.max(0, G.slots.findIndex(s => !s));
     else if (!newStory()) { toast('📚', 'All 5 stories are full', 'Delete one first'); openMenu(); return; }
   }
   R = G.run;
   const start = () => { badge('open'); Store.save(); go(Scenes[R.page] ? R.page : 'room'); };
-  G.look ? start() : openCreator(start);                     // every new story gets its own hero
+  G.look && !dress ? start() : openCreator(start, { quiet: !!dress });   // every new story gets its own hero
 }
 function cakeBoom(S) {
   if (App.S !== S || S.d.gone > 0) return; const d = S.d, I = App.intro, by = d.cy - d.W * 0.45;
   sfx.boom(); App.shake = 28; App.flash = 0.95; App.punch = 0.11;
-  Confetti.explode(d.cx, by, 380, 1.15, S.u / 7, { z: 140, toward: 0.85 }); Confetti.streamers(d.cx, by, 14, 1.1, S.u / 7, 140);
-  Confetti.explode(d.cx, by, 46, 0.8, S.u / 7, { z: 120, toward: 0.7, ball: 1, big: 2.2, cols: ['#ff7fbf', '#ffa6d6', '#fff6fb', '#ffc9e6'] });   // flying cake crumbs
+  Confetti.explode(d.cx, by, 230, 1.15, S.u / 7, { z: 140, toward: 0.8 }); Confetti.streamers(d.cx, by, 10, 1.1, S.u / 7, 140);
+  Confetti.explode(d.cx, by, 22, 0.8, S.u / 7, { z: 120, toward: 0.6, ball: 1, big: 2, cols: ['#ff7fbf', '#ffa6d6', '#fff6fb', '#ffc9e6'] });   // flying cake crumbs
   if (S.b3) for (const b of S.b3) if (b.alive) { const dx = b.wx - d.cx, dy = b.wy - d.cy; b.vx += Math.sign(dx) * 500; b.vy += dy * 0.8 - 200; b.vz += rand(-300, 300); b.vyaw += rand(-8, 8); }
-  FX.burst(d.cx, d.cy - d.W * 0.4, { n: 60, v: 900, s: 18, life: 1.6 }); FX.ring(d.cx, d.cy - d.W * 0.4, '#fff', S.u * 60);
-  d.gone = 9; d.rain = 6; d.wish = d.wish || { t: 0 }; I.boomed = true;
+  FX.burst(d.cx, d.cy - d.W * 0.4, { n: 32, v: 900, s: 18, life: 1.4 }); FX.ring(d.cx, d.cy - d.W * 0.4, '#fff', S.u * 60);
+  d.gone = 9; d.rain = 3; d.wish = d.wish || { t: 0 }; I.boomed = true;
   if (I.starting) return; I.starting = true;                 // no button to press: the story begins by itself
-  const start = () => { if (App.S !== S || I.started) return; I.started = true; goFull(); const fresh = !!I.fresh; I.fresh = false; beginStory(fresh); };
-  setTimeout(() => { if (App.S !== S) return; sfx.good(); Voice.say('Hooray! Your birthday wish flew away, into the storybook! Let us go and find it!', true, () => setTimeout(start, 500)); setTimeout(start, 8000); }, 1200);
+  // the character-design page opens straight after the pop — nothing waits for the storyteller to finish
+  sfx.good(); Voice.say('Hooray! Your birthday wish flew away, into the storybook! Let us go and find it!', true);
+  setTimeout(() => { if (App.S !== S || I.started) return; I.started = true; goFull(); const fresh = !!I.fresh; I.fresh = false; beginStory(fresh, true); }, 1500);
 }
 Scenes._cake = {
   enter(S) {
     const I = App.intro; setTitle([{ t: 'Happy Birthday' }, { t: NAME + '!', cls: 'nm' }]); I.starting = I.started = false;
-    const W = Math.min(S.w * 0.5, S.h * 0.44), cx = S.w / 2, cy = S.h * 0.83;
+    const W = Math.min(S.w * 0.46, S.h * 0.4), cx = S.w / 2, cy = S.h * 0.87;
     S.d = { W, cx, cy, lit: Array(AGE).fill(true), gone: 0, pop: 1, rain: 0, wish: I.boomed ? { t: 0 } : null, cands: [], yaw: 0.4 };
     const d = S.d;
-    const blow = i => { if (App.S !== S || !d.lit[i] || d.gone > 0) return; d.lit[i] = false; sfx.puff(); const c = d.cands[i]; if (c) FX.smoke(c.x, c.y - c.h * 0.5, 5); if (d.lit.every(v => !v)) setTimeout(() => cakeBoom(S), 380); };
-    S.add({ x: cx, y: cy - W * 0.36, r: W * 0.45, dz: -2, tap() { if (d.gone > 0) return; d.lit.forEach((v, i) => v && setTimeout(() => blow(i), i * 90)); } });
+    const blow = (i, all) => { if (App.S !== S || !d.lit[i] || d.gone > 0) return; d.lit[i] = false; if (!all) sfx.puff(); const c = d.cands[i]; if (c) FX.smoke(c.x, c.y - c.h * 0.5, all ? 2 : 5); if (!all && d.lit.every(v => !v)) setTimeout(() => cakeBoom(S), 180); };
+    S.add({ x: cx, y: cy - W * 0.36, r: W * 0.45, dz: -2, tap() { if (d.gone > 0) return; d.lit.forEach((v, i) => v && blow(i, 1)); cakeBoom(S); } });   // tapping the cake pops it straight away
     for (let i = 0; i < AGE; i++) S.add({ x: cx, y: cy - W * 0.9, r: W * 0.055, hint: true, dz: -3, upd(th) { const c = d.cands[i]; if (c) { th.x = c.x; th.y = c.y; } th.hint = d.lit[i] && d.gone <= 0; }, tap() { if (!d.lit[i] || d.gone > 0) return false; blow(i); } });
     const cols = ['#ff5fa8', '#ffc93e', '#7fe0ff', '#b784ff', '#8ef0a7', '#ff8f4f'];
     for (let i = 0; i < 10; i++) { const left = i % 2 === 0; B3.add(S, { x: S.w * (left ? rand(0.04, 0.22) : rand(0.78, 0.96)), y: S.h * rand(0.28, 0.72), r: S.u * rand(6.5, 9.5), col: cols[i % cols.length], pat: i === 3 ? 'num' : undefined }); }
     if (!I.tune) {
       I.tune = true; Music.stop(); const dur = playBirthdayTune(); setTimeout(() => Music.play('party'), dur * 1000 + 500);
       setTimeout(() => Voice.say('Happy birthday {N}! Tap the candles to blow them out, and make a wish!', true), 400);
+      Voice.preload('Hooray! Your birthday wish flew away, into the storybook! Let us go and find it!');
     } else Music.play('party');
   },
   bg(g, S) {
@@ -145,12 +148,12 @@ function heroThumb(look, zoom) {
   if (zoom) drawHero(g, 75, 243, 200, 1.3, look, { noShadow: true }); else drawHero(g, 75, 172, 116, 1.3, look, { noShadow: true });
   return c;
 }
-function openCreator(done) {
-  const look = Object.assign({}, G.look || HERO_PRESETS[0]); delete look.n;
+function openCreator(done, o = {}) {              // o.edit: opened from the 👗 button · closing without ✅ keeps the old look
+  const had = !!G.look, look = Object.assign({}, G.look || HERO_PRESETS[0]); delete look.n;
   const card = el('div', 'card');
-  card.innerHTML = '<h2>✨ Dress up ' + NAME + '! ✨</h2><div class="creator"><canvas id="crPrev" width="560" height="720" style="width:min(36vmin,270px);height:min(46vmin,346px)"></canvas>' +
+  card.innerHTML = '<button class="x" id="crX">✕</button><h2>✨ Dress up ' + NAME + '! ✨</h2><div class="creator"><canvas id="crPrev" width="560" height="720" style="width:min(36vmin,270px);height:min(46vmin,346px)"></canvas>' +
     '<div style="flex:1;min-width:min(280px,80vw)"><div class="tabs" id="crTabs"></div><div id="crOpts"></div></div></div>' +
-    '<div class="row" style="align-items:center"><button class="mb" id="crRand"><i>🎲</i>Surprise!</button><button class="big" id="crOk" style="animation:none">✅ Ready!</button></div>';
+    '<div class="row" style="align-items:center"><button class="mb" id="crRand"><i>🎲</i>Surprise!</button>' + (o.edit ? '<button class="mb" id="crNo"><i>↩️</i>Cancel</button>' : '') + '<button class="big" id="crOk" style="animation:none">✅ Ready!</button></div>';
   const TABS = [['⭐', 'preset'], ['💇', 'style'], ['🎨', 'hair'], ['🖐️', 'skin'], ['👗', 'outfit'], ['🌈', 'dress'], ['👑', 'hat'], ['🦋', 'extra'], ['👓', 'face']];
   let tab = 'preset';
   const tabsEl = card.querySelector('#crTabs'), opts = card.querySelector('#crOpts');
@@ -166,9 +169,12 @@ function openCreator(done) {
   card.querySelector('#crRand').onclick = () => { sfx.sparkle(); for (const k of ['style', 'outfit', 'hat', 'extra', 'face']) look[k] = (Math.random() * LOOKS[k]) | 0; for (const k of ['hair', 'skin', 'dress']) look[k] = (Math.random() * LOOKS[k].length) | 0; render(); };
   const pc = card.querySelector('#crPrev'), pg = pc.getContext('2d'); let alive = true;
   (function loop() { if (!alive || !pc.isConnected && pc._seen) return; pc._seen = pc.isConnected; pg.clearRect(0, 0, 560, 720); pg.lineJoin = pg.lineCap = 'round'; drawHero(pg, 280, 690, 520, App.t, look, { wave: Math.sin(App.t * 0.8) > 0.5, happy: Math.sin(App.t * 0.8) > 0.5 }); requestAnimationFrame(loop); })();
-  card.querySelector('#crOk').onclick = () => { alive = false; G.look = look; Store.save(); sfx.good(); closeOverlay(); if (done) done(); };
-  openOverlay(card, null);
-  Voice.say('Pick your hero! Then dress her up, any way you like.', true);
+  const finish = keep => { if (!alive) return; alive = false; if (keep || !had) G.look = look; Store.save(); keep ? sfx.good() : sfx.tap(); closeOverlay(); if (done) done(); };
+  card.querySelector('#crOk').onclick = () => finish(true);
+  card.querySelector('#crX').onclick = () => finish(false);
+  if (o.edit) card.querySelector('#crNo').onclick = () => finish(false);
+  openOverlay(card, () => finish(false));                    // tapping outside the card closes it too
+  if (!o.edit && !o.quiet) Voice.say('Pick your hero! Then dress her up, any way you like.', true);
 }
 
 /* ---------- 4. menu: five stories, each with its own hero ---------- */
@@ -176,7 +182,7 @@ function openMenu() {
   Voice.stop(); syncSlot(); const card = el('div', 'card'); card.style.width = 'min(900px,96vw)';
   const tog = (k, e, n) => '<button class="mb' + (G.opts[k] ? ' sel' : '') + '" data-t="' + k + '"><i>' + e + '</i>' + n + '</button>';
   card.innerHTML = '<button class="x">✕</button><h2>🏠 ' + NAME + '’s Storybook</h2>' +
-    '<div class="row"><button class="mb" data-a="back"><i>▶️</i>Keep reading</button><button class="mb" data-a="dress"><i>👗</i>Dress up</button><button class="mb" data-a="cake"><i>🎂</i>Birthday cake</button></div>' +
+    '<div class="row"><button class="mb" data-a="back"><i>▶️</i>Keep reading</button><button class="mb" data-a="cake"><i>🎂</i>Birthday cake</button></div>' +
     '<h3>📚 My stories — saved by themselves, each with its own hero</h3><div class="row" id="slots"></div>' +
     '<h3>Sound</h3><div class="row">' + tog('read', '🗣️', 'Read to me') + tog('music', '🎵', 'Music') + tog('snd', '🔔', 'Sounds') + '</div>' +
     '<p style="font-size:clamp(10px,1.6vmin,13px);opacity:.75;margin-top:10px">Music by Kevin MacLeod (incompetech.com), Creative Commons Attribution 4.0 · Voices made with Kokoro</p>';
@@ -203,7 +209,6 @@ function openMenu() {
   card.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
     const a = b.dataset.a; sfx.tap();
     if (a === 'back') closeOverlay();
-    else if (a === 'dress') openCreator(() => { Store.save(); });
     else if (a === 'cake') { closeOverlay(); go('_cake'); }
   });
   openOverlay(card, closeOverlay);
