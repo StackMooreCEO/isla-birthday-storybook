@@ -73,12 +73,16 @@ function holdBtn(b, ms, done, nudge) {
     if (k * 5 > step) sfx.note(step++);
     if (k >= 1) { end(); done(); return; } raf = requestAnimationFrame(tick);
   };
+  const start = () => { Snd.init(); Voice.stop(); step = 0; t0 = performance.now(); b.classList.add('holding'); tick(); };
+  const tooShort = () => { if (!t0) return; end(); sfx.no(); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); if (nudge) nudge(); };
   b.classList.add('hold');
-  b.addEventListener('pointerdown', e => { e.preventDefault(); Snd.init(); Voice.stop(); step = 0; t0 = performance.now(); b.classList.add('holding'); tick(); });
-  b.addEventListener('pointerup', () => { if (!t0) return; end(); sfx.no(); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); if (nudge) nudge(); });
+  b.addEventListener('pointerdown', e => { e.preventDefault(); start(); });
+  b.addEventListener('pointerup', tooShort);
   for (const ev of ['pointercancel', 'pointerleave']) b.addEventListener(ev, () => { if (t0) end(); });
   b.addEventListener('contextmenu', e => e.preventDefault());
-  b.onclick = e => { if (e.detail === 0) done(); };            // a keyboard (a grown-up at a computer) may just press Enter
+  b.onclick = e => e.preventDefault();                           // a click on its own never does anything: only a full hold counts
+  b.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat && !t0) { e.preventDefault(); start(); } });   // at a keyboard: hold the key down
+  b.addEventListener('keyup', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tooShort(); } });
 }
 const HOLD_NEW = 1400, HOLD_DEL = 2200;
 const storiesFull = () => { toast('📚', 'All 6 stories are full', 'Hold 🗑️ in the 🏠 menu to make room'); sfx.no(); };
