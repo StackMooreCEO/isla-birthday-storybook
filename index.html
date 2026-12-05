@@ -2334,8 +2334,8 @@ Scenes._gift = {
     I.yaw = (I.yaw || 0.5) + dt * (I.opened ? 0.35 : 0.75);
     const ph = t % 2.4, hop = !I.opened && ph < 0.55 ? Math.sin(ph / 0.55 * Math.PI) : 0, roll = hop * Math.sin(t * 22) * 0.07;
     const L = I.lid; if (L) { L.t += dt; L.vy += 1500 * sc * dt; L.x += L.vx * dt; L.y += L.vy * dt; L.z += L.vz * dt; L.rx += L.ax * dt; L.ry += L.ay * dt; L.rz += L.az * dt; }
-    const pitch = -0.04, bx = S.w / 2, by = S.h * 0.7 - hop * sz * 0.16, gy = S.h * 0.7;       // eye-level: we look at the gift from the side, not from above
-    const gq = R3.rot([0, H / 2, 0], 0, pitch, 0), gp = R3.proj(S, bx, gy + gq[1], gq[2]), sq = 0.2;
+    const pitch = 0.15, bx = S.w / 2, by = S.h * 0.7 - hop * sz * 0.16, gy = S.h * 0.7;        // nearly eye-level: tilted just enough to glimpse the top of the box
+    const gq = R3.rot([0, H / 2, 0], 0, pitch, 0), gp = R3.proj(S, bx, gy + gq[1], gq[2]), sq = 0.3;
     ell(g, gp[0] + sz * 0.05, gp[1] + sz * 0.06, sz * 0.8 * (1 - hop * 0.2), sz * 0.8 * sq * (1 - hop * 0.2), 0, 'rgba(90,0,70,.2)');
     ell(g, gp[0] + sz * 0.03, gp[1] + sz * 0.03, sz * 0.62, sz * 0.62 * sq, 0, 'rgba(90,0,70,.16)');
     g.save(); g.globalCompositeOperation = 'lighter';       // light bouncing off the shiny sides onto the floor
