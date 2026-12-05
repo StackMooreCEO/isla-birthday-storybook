@@ -175,20 +175,33 @@ Scenes.cottage = {
 /* ---------------- 4. LANTERN HOLLOW (real shadow casting) ---------------- */
 Scenes.hollow = {
   world: 'woods', title: 'Lantern Hollow', icon: '✨', music: 'woods', hero: { x: 0.12, y: 0.95, s: 0.28 }, noWish: false,
-  text: () => pal('glimmer') ? 'Lantern Hollow was dark, but Glimmer glowed like a tiny lamp. The shadows danced behind the trees. Who else is hiding here?'
+  text: () => flag('forestLit') ? 'Lantern Hollow glowed with golden lantern light. Every tree twinkled, and the fireflies danced. It will never be dark again!'
+    : pal('glimmer') ? 'Lantern Hollow was dark, but Glimmer glowed like a tiny lamp. The shadows danced behind the trees. Who else is hiding here?'
     : 'Lantern Hollow was dark and sleepy. {N} held up her <b>magic light.</b> Shadows danced behind the trees! Somebody small was snoring…',
   choices: () => [{ e: '🍄', n: 'Fairy ring', to: 'fairy' }, { e: '🍪', n: 'Cottage', to: 'cottage' }, pal('glimmer') ? { e: '💎', n: 'Crystal tunnel', to: 'cavern' } : { e: '💎', n: 'Crystal tunnel', lock: 'The tunnel is too dark! A glowing friend could light the way.', lockE: '✨❓' }],
-  hints: () => [['🔦 💤', 'Slide your finger to shine the light on the sleepy firefly. Then tap him!'], ['👀', 'Two eyes are watching from the dark tree!'], ['🍄🍄🍄', 'Find three glowing mushrooms!']],
+  hints: () => [pal('glimmer') ? null : ['🔦 💤', 'Slide your finger to shine the light on the sleepy firefly. Then tap him!'], flag('owl') ? null : ['👀', 'Two eyes are watching from the dark tree!'],
+    flag('forestLit') ? ['🏮👆🎵', 'Tap the glowing lanterns. They ring like bells!'] : flag('shrooms') === 7 ? ['🔦🏮', 'Hold your magic light on each old lantern, until it lights up!'] : ['🍄🍄🍄', 'Find three glowing mushrooms!'],
+    flag('forestLit') || flag('shrooms') === 7 ? null : ['🏮🍄❓', 'The old lanterns are empty. They need the glow of three mushrooms!']].filter(Boolean),
   enter(S) {
-    const d = S.d, { w, sh } = S; d.lx = w * 0.3; d.ly = sh * 0.5; d.tx = d.lx; d.ty = d.ly; d.awake = pal('glimmer') ? 1 : 0; d.shrooms = 0; d.owl = 0;
+    const d = S.d, { w, sh } = S; d.lx = w * 0.3; d.ly = sh * 0.5; d.tx = d.lx; d.ty = d.ly; const sm = flag('shrooms'), lm = flag('lamps');             // what has been found and lit stays that way in this story
+    d.awake = pal('glimmer') || flag('forestLit') ? 1 : 0; d.shrooms = [0, 1, 2].filter(i => sm >> i & 1).length; d.owl = flag('owl') ? 1 : 0; d.litK = flag('forestLit') ? 1 : 0;
     d.tr = [[0.24, 0.05, 0.84], [0.42, 0.035, 0.7], [0.56, 0.06, 0.88], [0.74, 0.04, 0.72], [0.9, 0.07, 0.9]].map(([x, tw, by]) => ({ x: w * x, hw: w * tw * 0.5 + sh * 0.02, by: sh * by }));
     const sc = 0.25; d.dc = document.createElement('canvas'); d.dc.width = Math.ceil(S.w * sc); d.dc.height = Math.ceil(S.h * sc); d.tc = document.createElement('canvas'); d.tc.width = d.dc.width; d.tc.height = d.dc.height; d.sc = sc;
     if (!pal('glimmer')) d.glim = S.add({
       x: w * 0.655, y: sh * 0.47, r: S.u * 5, hint: true,
       tap(th) { if (d.awake < 0.6) { sfx.no(); say(th.x, th.y - th.r, '💤 🔦', 'Shhh. Somebody is sleeping. Shine your light on him!', true); d.tx = th.x; d.ty = th.y; return; } th.dead = true; d.glim = null; befriend('glimmer', th.x, th.y); tell('The light woke up a tiny firefly. “I’m <b>Glimmer!</b>” he blinked. “I’ll light the way for you!”'); },
     });
-    d.owlT = S.add({ x: w * 0.9, y: sh * 0.25, r: S.u * 5, tap(th) { if (d.owl) { sfx.note(1); return; } d.owl = 1; sfx.chime(); badge('owl'); give('feather', th.x, th.y); tell('“Hoo-hoo! You found me!” said Professor Hoot the owl. He gave {N} a soft <b>owl feather.</b>'); } });
-    [[0.35, 0.9], [0.5, 0.8], [0.81, 0.86]].forEach(([fx, fy], i) => S.add({ x: w * fx, y: sh * fy - S.u * 2, fy: sh * fy, r: S.u * 4, got: 0, i, shroom: 1, hint: true, tap(th) { if (th.got) return false; th.got = 1; th.hint = false; sfx.note(i * 2 + 3); FX.sparkle(th.x, th.y, 12, ['#8ef0ff', '#fff']); if (++d.shrooms >= 3) { give('shroom', th.x, th.y); badge('shrooms'); } } }));
+    d.owlT = S.add({ x: w * 0.9, y: sh * 0.25, r: S.u * 5, tap(th) { if (d.owl) { sfx.note(1); return; } d.owl = 1; setFlag('owl'); sfx.chime(); badge('owl'); give('feather', th.x, th.y); tell('“Hoo-hoo! You found me!” said Professor Hoot the owl. He gave {N} a soft <b>owl feather.</b>'); } });
+    [[0.35, 0.9], [0.5, 0.8], [0.81, 0.86]].forEach(([fx, fy], i) => S.add({ x: w * fx, y: sh * fy - S.u * 2, fy: sh * fy, r: S.u * 4, got: sm >> i & 1, i, shroom: 1, hint: !(sm >> i & 1), tap(th) { if (th.got) return false; th.got = 1; th.hint = false; setFlag('shrooms', flag('shrooms') | 1 << i); sfx.note(i * 2 + 3); FX.sparkle(th.x, th.y, 12, ['#8ef0ff', '#fff']); if (++d.shrooms >= 3) { give('shroom', th.x, th.y); badge('shrooms'); for (const L of d.lamps) L.hint = !L.on; } Store.save(); } }));
+    // five old lanterns: once the three mushrooms are found, holding the magic light on a lantern lights it — for good
+    d.lamps = [[0.31, 0.36], [0.475, 0.2], [0.62, 0.3], [0.8, 0.3], [0.835, 0.52]].map(([fx, fy], i) => S.add({
+      x: w * fx, y: sh * fy, r: S.u * 4.6, i, on: lm >> i & 1, ch: 0, hint: d.shrooms >= 3 && !(lm >> i & 1),
+      tap(th) {
+        if (th.on) { Snd.tone(midi([72, 76, 79, 84, 88][i]), 0.9, { vol: 0.16 }); FX.sparkle(th.x, th.y, 8, ['#ffd24d', '#fff']); return; }
+        if (d.shrooms < 3) { sfx.no(); say(th.x, th.y - S.u * 6, '🏮 🍄🍄🍄❓', 'The old lanterns are empty! Find the three glowing mushrooms first. Their glow will fill the lanterns up.', true); return; }
+        d.tx = th.x; d.ty = th.y; sfx.tap(); if (!d.toldL) { d.toldL = 1; say(th.x, th.y - S.u * 6, '🔦➡️🏮', 'Hold your magic light on the lantern, until it lights up!', true); }
+      },
+    }));
   },
   move(S, x, y) { S.d.tx = x; S.d.ty = Math.min(y, S.sh); },
   tap(S, x, y) { S.d.tx = x; S.d.ty = Math.min(y, S.sh); sfx.tap(); },
@@ -228,12 +241,34 @@ Scenes.hollow = {
       }
       X.drawImage(d.tc, 0, 0);
     }
-    g.save(); g.globalAlpha = 0.88; g.imageSmoothingEnabled = true; g.drawImage(d.dc, 0, 0, w, h); g.restore();
+    let nOn = 0;
+    for (const L of d.lamps) {                                   // the magic light, held on a lantern, lights it
+      if (L.on) { nOn++; continue; }
+      L.ch = clamp(L.ch + (d.shrooms >= 3 && dist(d.lx, d.ly, L.x, L.y) < S.u * 7 ? dt * 1.2 : -dt * 0.8), 0, 1);
+      if (L.ch >= 1) {
+        L.on = 1; L.hint = false; nOn++; setFlag('lamps', flag('lamps') | 1 << L.i); sfx.chime(); Snd.tone(midi([72, 76, 79, 84, 88][L.i]), 1.2, { vol: 0.18 }); FX.burst(L.x, L.y, { n: 22, k: 'spark', c: ['#ffd24d', '#fff7a8', '#ff9fcc'], v: 260, g: 0, s: 13, life: 1 });
+        if (d.lamps.every(q => q.on)) { setFlag('forestLit'); d.awake = 1; badge('lamps'); checkMeta(); sfx.secret(); Confetti.explode(w / 2, sh * 0.4, 130, 0.8, S.u / 7, { toward: 0.6 }); tell('The last lantern caught the light. One by one they glowed, and the whole forest lit up, gold and pink! Lantern Hollow will never be dark again.'); }
+        Store.save();
+      }
+    }
+    d.litK += ((flag('forestLit') ? 1 : 0) - d.litK) * Math.min(1, dt * 1.2);
+    g.save(); g.globalAlpha = Math.max(0.12, 0.88 - nOn * 0.09 - d.litK * 0.3); g.imageSmoothingEnabled = true; g.drawImage(d.dc, 0, 0, w, h); g.restore();
+    for (const L of d.lamps) {                                   // the lanterns hang from little hooks and sway
+      const q = S.u * 2.6, cap = L.on ? '#c9762b' : '#6a5788';
+      g.save(); g.translate(L.x, L.y - q * 2.3); g.rotate(Math.sin(t * 1.3 + L.i * 1.7) * 0.07); g.translate(0, q * 2.3);
+      line(g, 0, -q * 2.3, 0, -q * 1.2, S.u * 0.4, cap);
+      if (L.on) { g.save(); g.globalCompositeOperation = 'lighter'; glow(g, 0, 0, q * 7, '#ffc24d', 0.5 + Math.sin(t * 3 + L.i) * 0.08); g.restore(); }
+      else if (L.ch > 0) { g.beginPath(); g.arc(0, 0, q * 2, -Math.PI / 2, -Math.PI / 2 + TAU * L.ch); g.lineWidth = S.u * 0.8; g.strokeStyle = '#fff3b0'; g.stroke(); }
+      rr(g, -q * 0.7, -q * 0.95, q * 1.4, q * 1.9, q * 0.3, L.on ? rg(g, 0, 0, 1, q * 1.2, 0, '#fffbe0', 0.6, '#ffd24d', 1, '#ff9b2f') : 'rgba(170,155,210,.8)');
+      g.lineWidth = S.u * 0.35; g.strokeStyle = cap; for (const k of [-0.24, 0.24]) line(g, q * k, -q * 0.95, q * k, q * 0.95);
+      rr(g, -q * 0.85, -q * 1.25, q * 1.7, q * 0.36, q * 0.12, cap); rr(g, -q * 0.85, q * 0.9, q * 1.7, q * 0.3, q * 0.12, cap);
+      g.restore();
+    }
     // things that glow in the dark
     g.save(); g.globalCompositeOperation = 'lighter'; glow(g, d.lx, d.ly, S.u * 9, '#fff3b0', 0.9); g.restore(); star(g, d.lx, d.ly, S.u * 2.2, '#fff', 4, 0.3, t);
     for (const th of S.things) if (th.shroom) { mushroom(g, th.x, th.fy, S.u * 4.4, th.got ? '#ff8ecb' : '#59d8ff', th.got ? 0.25 : 0.4 + Math.sin(t * 3 + th.i) * 0.15); if (th.got) sparkle4(g, th.x, th.fy - S.u * 6, S.u * 1.5, '#fff', t * 2); }
     if (d.glim) {
-      const near = dist(d.lx, d.ly, d.glim.x, d.glim.y) < R0 * 0.45; d.awake = clamp(d.awake + (near ? dt * 1.2 : -dt * 0.15), 0, 1);
+      const near = d.litK > 0.5 || dist(d.lx, d.ly, d.glim.x, d.glim.y) < R0 * 0.45; d.awake = clamp(d.awake + (near ? dt * 1.2 : -dt * 0.15), 0, 1);
       FRIENDS.glimmer.draw(g, d.glim.x, d.glim.y + S.u * 5, S.u * 10, t, { dim: d.awake < 0.6, sleep: d.awake < 0.6 });
       if (d.awake < 0.6) emoji(g, '💤', d.glim.x + S.u * 5, d.glim.y - S.u * 5 + Math.sin(t * 2) * 3, S.u * 4, 0.9);
     }

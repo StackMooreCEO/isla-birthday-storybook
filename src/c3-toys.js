@@ -119,21 +119,35 @@ function drawScare(g, S, dt) {                              // painted on the to
   if (!Z.said && t > 1.2) { Z.said = 1; sfx.giggle(); Voice.say('@monster ' + Z.K.say, true); FX.hearts(cx, cy - big, 10); }
   if (t > 3.35) { S.scare = null; Confetti.explode(w / 2, h / 2, 70, 0.7, S.u / 7, { toward: 0.6 }); sfx.pop(); }
 }
-/* a suspicious hiding place with blinking eyes: tap it for a fright */
-function lurker(S, fx, fy, r, kind, look) {
-  return S.add({
-    x: S.w * fx, y: S.sh * fy, r: S.u * r, cool: 0, jig: 0,
-    upd(th, dt, t) { th.cool = Math.max(0, th.cool - dt); th.jig = (t % 5.2) < 0.5 ? Math.sin(t * 40) * S.u * 0.4 : 0; },
+/* A suspicious hiding place with blinking eyes: tap it for a fright.
+   A SHY monster (shy = {…}) only peeps out and ducks back down, until she brings it what it wants (shy.takes, a toy
+   dropped on it) or the page has changed (shy.ready). Once it has jumped out it stays brave for the rest of that story. */
+function lurker(S, fx, fy, r, kind, look, shy) {
+  const brave = () => !shy || !!G.album.boo[kind] || !!(shy.ready && shy.ready(S));
+  const me = S.add({
+    x: S.w * fx, y: S.sh * fy, r: S.u * r, cool: 0, jig: 0, peek: 0, brave,
+    upd(th, dt, t) { th.cool = Math.max(0, th.cool - dt); th.peek = Math.max(0, th.peek - dt / 1.5); th.jig = (t % 5.2) < 0.5 || th.peek > 0 ? Math.sin(t * 40) * S.u * 0.4 : 0; },
     draw(g, th, t) {
       const R = th.r, x = th.x + th.jig, y = th.y, K = MONSTERS[kind];
+      const pk = th.peek > 0 ? Math.min(1, (1 - th.peek) * 5) * Math.min(1, th.peek * 4) : 0;          // up quickly… a look around… and back down
+      if (pk > 0.02) { const side = look === 'curtain'; drawMonster(g, x + (side ? -R * 1.05 * pk : 0), y - (side ? R * 0.3 : R * ({ snow: 1.25, rock: 0.95, stump: 0.8 }[look] || 0.75) * pk), R * 0.78, t, K, 0); }
       if (look === 'stump') { rr(g, x - R * 0.9, y - R * 0.5, R * 1.8, R * 1.7, R * 0.3, lg(g, x - R, 0, x + R, 0, 0, '#7a4e2c', 0.5, '#a9744a', 1, '#6a4226')); ell(g, x, y - R * 0.5, R * 0.9, R * 0.3, 0, '#c9976a'); ell(g, x, y - R * 0.5, R * 0.55, R * 0.16, 0, '#a9744a'); }
       else if (look === 'snow') { g.beginPath(); g.moveTo(x - R * 1.5, y + R * 0.9); g.quadraticCurveTo(x - R * 0.8, y - R * 1.3, x, y - R * 0.9); g.quadraticCurveTo(x + R * 0.9, y - R * 1.3, x + R * 1.5, y + R * 0.9); g.closePath(); g.fillStyle = lg(g, 0, y - R, 0, y + R, 0, '#fff', 1, '#cfe2fa'); g.fill(); }
       else if (look === 'rock') { g.beginPath(); for (let i = 0; i < 10; i++) { const a = Math.PI + i / 9 * Math.PI, q = R * (1.25 + 0.14 * Math.sin(i * 2.1)); g.lineTo(x + Math.cos(a) * q, y + R * 0.9 + Math.sin(a) * q * 1.3); } g.closePath(); g.fillStyle = lg(g, 0, y - R, 0, y + R, 0, '#8f9fc4', 1, '#4f5f8c'); g.fill(); }
       else if (look === 'curtain') { rr(g, x - R, y - R * 2.2, R * 2, R * 3.3, R * 0.2, lg(g, x - R, 0, x + R, 0, 0, '#b784ff', 0.25, '#d9c9ff', 0.5, '#b784ff', 0.75, '#d9c9ff', 1, '#a56bf0')); rr(g, x - R * 1.15, y - R * 2.4, R * 2.3, R * 0.3, R * 0.15, '#ffd84a'); }
       ell(g, x, y + R * 0.1, R * 0.78, R * (look === 'bat' ? 0.9 : 0.6), 0, look === 'crater' ? '#2a2450' : '#2a1238');
       if (look === 'bat') { g.fillStyle = '#3a2058'; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(x, y - R * 0.7); g.quadraticCurveTo(x + s * R * 1.1, y - R * 0.2, x + s * R * 0.5, y + R * 0.95); g.quadraticCurveTo(x + s * R * 0.2, y + R * 0.4, x, y + R * 0.9); g.closePath(); g.fill(); } }
-      if (!blinking(t, r)) for (const s of [-1, 1]) { g.save(); g.globalCompositeOperation = 'lighter'; glow(g, x + s * R * 0.28, y, R * 0.5, K.c1 === '#ffffff' ? '#bfe9ff' : K.c1, 0.8); g.restore(); circ(g, x + s * R * 0.28, y, R * 0.16, '#fff7c2'); circ(g, x + s * R * 0.28 + Math.sin(t * 1.3) * R * 0.05, y, R * 0.07, '#2a1140'); }
+      if (pk < 0.05 && !blinking(t, r)) for (const s of [-1, 1]) { g.save(); g.globalCompositeOperation = 'lighter'; glow(g, x + s * R * 0.28, y, R * 0.5, K.c1 === '#ffffff' ? '#bfe9ff' : K.c1, 0.8); g.restore(); circ(g, x + s * R * 0.28, y, R * 0.16, '#fff7c2'); circ(g, x + s * R * 0.28 + Math.sin(t * 1.3) * R * 0.05, y, R * 0.07, '#2a1140'); }
     },
-    tap(th) { if (th.cool > 0 || S.scare) return; th.cool = 6; jumpScare(S, kind, th.x, th.y); },
+    tap(th) {
+      if (th.cool > 0 || S.scare) return;
+      if (!brave()) {                                            // too shy: a peep, a squeak, and a picture of what would help
+        th.cool = 1.7; th.peek = 1; Snd.tone(620, 0.16, { type: 'triangle', vol: 0.16, to: 1250 }); Snd.tone(1250, 0.22, { type: 'triangle', vol: 0.12, to: 520, at: 0.75 });
+        say(th.x, th.y - th.r * 2.6, shy.want, shy.line, true); return;
+      }
+      th.cool = 6; jumpScare(S, kind, th.x, th.y);
+    },
   });
+  if (shy && shy.takes) S.add({ x: me.x, y: me.y, r: me.r * 2.2, accept(toy) { if (toy.kind !== shy.takes || S.scare) return false; flyHome(toy); FX.sparkle(me.x, me.y, 12); sfx.chime(); me.cool = 6; jumpScare(S, kind, me.x, me.y); } });   // a generous target: little fingers only have to get close
+  return me;
 }

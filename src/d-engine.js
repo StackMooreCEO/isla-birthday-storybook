@@ -52,6 +52,7 @@ function drawParty(g, S, t, dt) {
   let wi = 0, fi = 0;
   const pals = R.friends, list = [];
   for (const id of pals) {
+    if (S.away && S.away[id]) continue;                      // busy helping somewhere else on the page
     const F = FRIENDS[id]; let px, py, ph;
     if (F.fly) { ph = H * 0.4; px = x + dir * H * (0.36 + 0.4 * fi); py = y - H * (1.0 + 0.2 * (fi % 2)) + Math.sin(t * 2 + fi * 1.7) * S.u * 1.3; fi++; }
     else { ph = H * 0.6; px = x + dir * H * (0.52 + 0.47 * wi); py = y + (fl ? Math.sin(t * 1.5 + wi + 1) * S.u * 1.4 : 0) + H * 0.02 * (wi % 2); wi++; }
@@ -157,6 +158,7 @@ function checkMeta() {
   if (TREASURES.every(has)) badge('hunter');
   if (Object.keys(ITEMS).every(k => G.album.items[k])) badge('collector');
   if (Object.keys(G.album.pages).filter(p => p !== 'secret').length >= 20) badge('explorer');
+  if (flag('snowmanSkate') && flag('forestLit') && flag('moonplant') >= 3) badge('team');
   const ne = Object.keys(G.album.endings).length; if (ne >= 4) badge('story'); if (ne >= Object.keys(ENDINGS).length) badge('queen');
 }
 function befriend(id, x, y) {

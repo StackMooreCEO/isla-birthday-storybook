@@ -361,6 +361,10 @@ const BADGES = {
   secret:  { n: 'The Secret Page', e: '🦄', r: 4, h: '???' },
   smash:   { n: 'Asteroid Smasher', e: '☄️', r: 1, h: 'Smash the space rocks' },
   launch:  { n: 'Blast Off!', e: '🚀', r: 0, h: 'Launch the rocket' },
+  skater:  { n: 'Skating Snowman', e: '⛸️', r: 2, h: 'Help the snowman onto the pond' },
+  lamps:   { n: 'Lamplighter', e: '🏮', r: 2, h: 'Light up the dark forest' },
+  garden:  { n: 'Moon Gardener', e: '🌻', r: 2, h: 'Grow something on the moon' },
+  team:    { n: 'Dream Team', e: '🤝', r: 3, h: 'Solve the big puzzle in every world' },
   boo:     { n: 'Brave Heart', e: '👻', r: 1, h: 'Get a fright… three times' },
   monsters:{ n: 'Monster Finder', e: '👾', r: 3, h: 'Find every hiding monster' },
   collector:{ n: 'Super Collector', e: '💎', r: 4, h: 'Find all 20 treasures' },
@@ -560,7 +564,7 @@ function playBirthdayTune() {
    (made by tools/make-voice.py).  If a clip is missing, or the app is
    opened straight from a file, the device's own voice is used instead.
 --------------------------------------------------------------------- */
-const VOX = new Set('0059d556 0062c6d4 006f6961 00937107 01260f2b 015f6a7c 01722540 01734997 01ec409f 01fb9416 02c17a2d 0306d4a7 03435f82 03801850 03a7a090 03c6123e 03e68019 03f8491b 043a1d5c 043ea4b8 0476712c 04dc0096 05724af0 05e93cc6 05ef00c3 064d8305 06c92cf7 06d89759 06d964bd 070c8a77 075024be 07e0782f 088f3b6d 08c78336 08cacc97 0910b3ff 09209e7d 0925cef8 0926c348 09320aac 0970e9e1 099a7fd2 09ecaab8 0a337cc3 0a44b0f8 0a6aa9f2 0a700c6c 0a73afb3 0aa17f0c 0ab73e0a 0b2efe46 0b365615 0b677ba6 0ba75b9b 0bbe0fe5 0bd3cba7 0bea9cf0 0bf8f4e2 0c0ce384 0cab9b50 0d7b0781 0e5ba249 0e6c934d 0e797329 0f542f63 0f6bc998 0fa0a6d8 0fbce038 0fe47c61 0fee77b4 1023f2be 104a3875 10ab5829 10cdb708 10ded0be 10e335f1 11366e62 11404725 114bcbbd 115d11ba 116844cf 11afbbe9 12146409 12e937ae 137b14ba 138e2d64 13a21ad5 13bf2cf6 13cdf703 140c1580 1440f729 145cdbde 1462dae1 14a2f2f2 14ac9b8f 1585ffe6 15b51d88 15bd08dc 15df2638 16141a80 1632bd7e 1648737a 1652dc74 17a27151 17b16a32 17cd9124 17e175cf 180eeb6a 181a9da7 182d33a5 185b26e1 18b07454 18df633a 18e92d2a 191b103b 19c4c3ba 1a12be0e 1a715eb7 1a7df92e 1aa4e6bc 1aabf621 1acb0fe7 1b0e4fa2 1b11711d 1b2c633f 1b803671 1b8702df 1b8f37cf 1be754ee 1bf7d31a 1c16b86f 1c17a306 1c26bb6d 1c69a3ce 1ccc2678 1ccdc9d1 1ccea345 1d33d524 1db4dda0 1db90b1c 1df5ccf9 1e17a165 1e5b49eb 1eba2b0c 1ed2e19e 1efdd6aa 1f09478c 1f92e176 1fe2b5ac 200ffcf4 201844e5 20201707 203e2c6c 207c3e28 20c8c0b3 20e48cc1 210da8c6 214d9ad2 21757125 21a078c5 222260a1 23303738 242b9f24 243ab6cc 24ad6f0a 24d0f5e7 24eaee10 24eece85 2521f2b7 2577d900 261a069b 2662943c 26ffb87c 272311f8 275feebf 27bcc603 27c7f62e 27fbdf47 281b1ffe 28260e39 284ab779 2855fe5d 287e4ace 28a7a8b9 28d3407a 291e4308 293c9f87 294c7f6b 2999a1da 29d65f2b 29eb1bae 2a2a51a7 2ab0b3e4 2adbb774 2adf53de 2b8b2370 2ba849f6 2bbc2e94 2bbf9f83 2bc84cfc 2be077a2 2bfa14c9 2c0d1796 2c67a95e 2c7676ec 2cc069eb 2cc274f1 2cd214ac 2cf80d3e 2cf8a225 2d331176 2d578873 2d85eb05 2d95ef46 2ddf2322 2e37a68b 2eea6a87 2f284755 2f2b1f5c 2f59bcb6 2fbb0615 2fd73e5d 3076ea06 30ce60be 314a8da0 318eb112 31988a2f 31a60c6e 31d15da5 31ea02d3 31f1df31 3256aa50 328a55ae 33391e1f 335626b4 3399f601 33e62b9a 340ded05 346432aa 34a38b4d 34c1197d 352d5335 35414464 35f71765 37aeff64 37f53ad9 38531dbe 38604ba0 38d6ef6e 39ae5836 3a348713 3a5bfef0 3a93d29a 3ab940c9 3c1a0617 3c201d9f 3c8f5029 3cb613b3 3cbd529f 3d0085f3 3d414c8b 3db4ff13 3dce9c01 3ddf3fb4 3df40e2f 3e6685e4 3f3e0979 3fa2bc9c 3fa85a3c 3fba3c8b 3fbafadb 3ff32503 4021df17 402f8af1 403434d6 403a722f 40798585 40c336d9 40fa73ec 4100d7e1 4141d38f 41458e20 41623f02 41b8fa71 41eabb1e 42113c79 4212935e 42377a7d 42cfc810 42fd2565 439a99ba 43f11de3 44103cb2 44141664 4560200f 45cbf117 45e55054 45f2af1f 470ab620 4724af91 4740f315 47c679e1 47ed9ad5 47ff29d6 481536f0 48445867 485f2f46 4880a34f 49839741 4a0085e2 4a3fb8e6 4a477d6c 4a4f8f6b 4ad8de30 4af4f76a 4be14427 4c5399f2 4c70936a 4cbd27b7 4ce46f5a 4ceddc65 4cf72041 4d336e4d 4e2dce3a 4e45c011 4e885b54 4ed258c6 4eef4bad 4f030850 4fa86dd7 500a2724 5038be3b 506a8cdb 50c6cf39 50c8389b 50f54e3b 51b0ab27 51b262aa 51e48dbd 51f73848 52079c78 5216cb16 524a127a 524b555f 524f31f4 5271effc 528b4331 52a33d2b 52a7d1e5 52e3bb12 5312bc02 5351cd1c 5378d123 539c8696 53b1c9df 5433d68d 546c9ca9 547bcc81 54994d80 54b165db 54b6571d 54cee0d1 5554506f 55ee7fca 55f04ee6 56053c48 5684499d 56e05740 5802cecb 5811d93c 5847b921 585402a7 58a2fafc 58dc3696 58e911bd 5942a66b 5945689a 59df7167 59f7b005 5abdc849 5ae4c0f6 5b5d65ae 5baf3a38 5bb8aeed 5c3636ab 5c51b29a 5c807cff 5ca448ab 5cb4c6ea 5ccec807 5cd4dad5 5ce425f5 5ce42cb1 5ce70f49 5cf9e16e 5cfbe967 5d23fc2e 5d35d498 5d74cc2c 5da16433 5dbdfad4 5dc54766 5dd9c5f2 5ddd512d 5ddd61e6 5e0c6cf1 5e1d2f82 5e65fa16 5f2aaaef 5fa19fa2 5ff99cea 60710791 607c4736 613753ce 613f91ec 613ff71a 615e7a91 617675b8 61f46e12 6201104e 62086535 6264031b 6286228f 6293109a 63048b61 63d10234 6400d333 64406e8b 644de28b 6455c898 64704400 64c81660 651a5b0e 65a80c0a 65ae8c5c 65f2172a 660e8975 66693512 666c8add 66894d7b 6693148d 66cea3d6 66e514ff 6736c63e 67843d00 6790d655 67aee212 67e80937 680227b8 6862f0cd 68690e18 694bb150 6a0686b4 6a5e83b2 6a92e331 6b7d42a4 6b865fab 6bd037e8 6c6886fc 6cddfab7 6cec14ea 6cef71ce 6dc60209 6e2f5eab 6e3573cb 6e820e4d 6e89832e 6e8d0a5b 6f004835 6f34a190 6f39d38e 6f558a52 6f7a54cd 6fda3941 6ffa0bb9 70842440 70a0e35e 7127fdb4 716bdb68 71c2a56e 72316980 725fa7fc 72963afc 72ceb521 72d757c1 73577193 738cc910 73a1d4e8 73ac1e9d 73dfed79 7406a759 740f526c 7411eb09 743ff869 749613c5 74d21ef7 755e01ef 7585a078 75aced8a 763fbe71 7660701a 76728d75 76acdab1 76ba569f 76cb3e36 7736f3b5 7759a4c7 777bbd33 777c48ab 77d84f4e 7823cbc8 784e1df4 78912cb7 78a1a751 78c09239 79358998 79918d58 79b63309 79e5d113 7a1295d5 7a1379bc 7a827fee 7a96480e 7a9ce48a 7b09a235 7b26abeb 7b2e1de9 7b63a940 7ba222f9 7bf7efac 7c163ab7 7c558d63 7cc4fb55 7cef97ce 7d3151a6 7d69d5c0 7d8a60b8 7dbaddf5 7e2667b2 7e892ad2 7e936528 7e9e108b 7eb918d4 7ef2d2a6 7f00567f 7f7a3bff 7f91a528 7fa8d525 80207c0f 8063ee16 80aee81e 80b0a2bf 80f48e0e 811d52ac 813a2bbd 8143aebe 816c632e 821164c9 823316c0 82415ba2 82d9d39f 82eaeb7a 835f3749 8383dff1 839c589b 83bb05ef 83c295d5 83f84d5d 843c007c 852a8eae 8548f9e6 854943c0 85f96b4c 86004d07 86269aa7 868a98ee 868acaf0 86b482fb 86b7b373 86e7c252 87467bd0 87470ca2 879e5829 87a586ad 87cd2364 87eb8c18 88f254f8 89130812 8967558f 896c3e77 89f06930 89f8d3b7 8a0dba8a 8a27ea58 8aca432a 8b0605ae 8b1b8d2a 8b213aa7 8b7f35e7 8c4cefb2 8cb45b6e 8d0519a0 8d2c45d7 8d3ec0ab 8d7922bb 8d84df85 8d8c5f31 8dd7ba6e 8e4e4639 8e60ad7e 8eaa09af 8ee29b38 8eef6707 8f8b8202 8fab2658 8fbdc0fc 8feaad42 8ff14428 9001d5a8 9047d22a 90849017 92631a6e 926a7a53 92cb1aa7 930333c7 9328aee1 93345aa8 937de1ff 9380101a 941c2358 942d7dd0 9430da91 94585c4d 949365af 94cb9267 94e82c5c 94f0bc09 9521cfec 961f4909 96e01eb9 974c34fb 977da7b4 978397af 97e0a550 97fe7bb5 98285cd1 98295729 98e0e17c 9908aadb 99cd055f 9a01fa3a 9a23980e 9a842f50 9a8f3188 9aa0e080 9b0e8fff 9b2f3552 9b44c459 9b4d49a8 9b5a19ec 9b8d5fee 9b942607 9ba8b659 9bc7aacc 9bf66e94 9c992471 9cb7a253 9cbab43b 9cbf82fd 9cd1bb21 9cf12bea 9d2e769f 9d65986a 9d7d8676 9d8e8422 9d933275 9dbfffff 9deb01cc 9e0c3c96 9e3085ec 9e5dab5f 9ed93370 9ee4dffa 9ee704f6 9f1c43ac 9f1d9b40 9f3f8ca2 9f5f9a99 9f663657 9f829935 9f873a58 a04591d0 a077697d a080db4b a0afc3ce a0c918cc a0d29787 a0fde3cd a12c5afc a17bd36f a1b0ad25 a23b9e97 a24ba0ca a255373f a298d81f a29f0b75 a2bd5826 a34e27c1 a3cd7320 a3e76c74 a3f2f539 a42524ba a4281ff4 a454c93c a480e15d a4898538 a48d1bf9 a5087ddf a54c38ca a58e4e6d a59736d1 a59f073e a60bccfc a76f178b a7a1514a a7b78010 a8462bb3 a8631116 a8704893 a8a70128 a8f0f518 a8f993ba a9022f6a a93a31e2 a99887a4 a9a3a14a aa0acd5b aa704017 aa8ac753 ab1cd0fc ab23fd0d ab547ce4 abb4f57c abb69ba0 abce0143 abd4c0ab abe24e8a ac3903ff ac44e229 ac47ce2f ac9713ff aca972ce acd7fb73 ad39cacf ad4d545b ad8b63d7 ad9f2c06 ae1934c9 ae27bd1f ae2fc0b2 aef85010 afbb83e4 afd5cb2b b01e9b18 b01fef06 b05c52a1 b083050c b08f8d9a b09e1ab0 b12e9491 b1a5eae0 b2047e4a b23a4fd5 b2de68a4 b302f057 b3676915 b383f086 b3b6a909 b417769d b45cc593 b46281b8 b51566a0 b58df7e8 b5ac3cd1 b5bd70a5 b620dab9 b67b645b b69c0aeb b6a8e059 b6f5da46 b70915d5 b729b490 b77b3750 b7bb5405 b8517789 b88657b8 b8c6a3a0 b8d369ce b991dd1a b9b68f9e b9d33d36 ba4a7146 bb481662 bc191f10 bc54ccf6 bc8d2743 bcd85c24 bd4b0b94 be08f545 be884395 be8f0acf be990a1d beeca4ca bf19d68f bf1d068e bf685be8 c017e00b c03fc491 c04f71c4 c069e92b c08649e0 c0c0e65d c0cadf15 c0e3c21f c1521245 c154cc36 c19507ba c213fb86 c25ab1fe c2cb36fd c2f76c08 c307aa27 c308c8e6 c3348748 c3429d83 c3b91d41 c3bb9d99 c3f7253c c3fdc742 c40cd63b c414acf6 c49b6968 c5a91742 c5ac730c c5ca221a c5deac7c c5f0b175 c6146588 c62b6b77 c68c091f c6b22949 c6b952c2 c6d46daa c6d70a5b c6e651e9 c70b5a14 c830ec52 c84d0b02 c85d6588 c8aaca71 c8e01310 c91133ae c95b7e9f c9abafca c9c4ea33 ca18926c ca4a287a cac97a15 cad73b50 cb34618a cb4672ec cb6e06d8 cbab39c5 cbe70163 cc1598c4 cc301e2a cc4589c8 cc542ff5 cc5a7d35 cd2473aa cd24a0f9 cd34c23a cd43c9db cd976b32 ce62f6ac ce73191a ceacfc60 cecfef02 cef96f52 cf509169 cf59139e d02d260e d02dff13 d0575885 d08a98de d0ddfa52 d12da529 d18f9dae d1e71ed8 d1fc3010 d20fd410 d2775051 d29f04ba d2fca1ef d35ca6d9 d3bd55f1 d3c6499a d3ffd9c0 d422b666 d458fdc4 d4da8e83 d4ee7f70 d4f6018f d5325425 d63203fc d63c16eb d6729e08 d769bad6 d773fcac d78c11e9 d7aa77fe d8294021 d84ef86e d857f3df d8ca6233 d90db097 d96fb7b5 d9bab4ea d9c09888 da2c4081 da339097 da8e3ce7 daee45ba db132d4d db4c71e5 db673d4e dbd7bf89 dc0cdc72 dc30f337 dcaa24a5 dd7f4994 ddb986d8 ddeb9336 de25f1e6 de2c9d76 de3ffdfb de9804c7 dec6bf2b dede81d2 dee34483 df1c6b6d df42ec4d df823418 dfe8c523 e00bf496 e046925a e05c79aa e070beb3 e0994fe4 e0b1577b e0de24cd e1ca62bd e202ab1f e26682a4 e295854e e3a0682b e3e301f5 e4030417 e4914bb1 e4ca0fa3 e4d38003 e4d94071 e5298945 e5e16a63 e6166bcc e67b346f e69238f6 e7147ea3 e76a055d e76c8bda e7703e7c e7a15e21 e7ad6412 e7cd2937 e8c91577 e9b60c27 e9d69d56 e9f73304 ea7c2136 eafce5c2 ec004381 ec008575 ec744dd0 ec758f87 ec88921f ecc4fa3f ed84283b ed89062b eec7fb39 eeebcc1e ef1e343d ef68c49f ef75a074 ef97b2d8 efcfd21b eff87989 f05d2b3a f0fd63dc f121eeb9 f1228d0a f133186e f191174f f1971b84 f1b8a517 f253e7a3 f25fc235 f2b4fb00 f2e46698 f38fcbe9 f3c9ab0b f3cc7fbc f4738e07 f4950545 f4ff2895 f615bb29 f6ae9816 f6fc3874 f74a0f5f f775612e f7887d1b f7d1a66d f7d740d7 f7f6094e f80d5873 f81bc236 f83c1aa4 f93f25bb f987fb6c f98abc7b fa58e590 faf7b4f0 fb8dff3e fbbac7de fc01c7e2 fc920055 fcf580d4 fd9c1030 fda8c0e1 fdb691ee fdff8a8c fe36d5da fe6c81de fe7af3e4 feb648c3 fed36264 ffa2a2a4 ffacecbb'.split(' '));
+const VOX = new Set('0059d556 0062c6d4 006f6961 00937107 00954c0b 011a0c70 01260f2b 015f6a7c 01722540 01734997 01ec409f 01fb9416 02b29bda 02c17a2d 0306d4a7 03435f82 03801850 03a7a090 03c6123e 03e68019 03f8491b 043a1d5c 043ea4b8 0476712c 04c1d854 04dc0096 05724af0 05cd2cc3 05e93cc6 05ef00c3 0614a592 064d8305 06c92cf7 06d89759 06d964bd 070c8a77 075024be 07cbcb11 07e0782f 088f3b6d 08c78336 08cacc97 0910b3ff 09209e7d 0925cef8 0926c348 09320aac 0970e9e1 099a7fd2 09ecaab8 0a2da6ce 0a337cc3 0a44b0f8 0a6aa9f2 0a700c6c 0a73afb3 0aa17f0c 0ab03b61 0ab73e0a 0ae9c1ea 0b2efe46 0b365615 0b677ba6 0ba75b9b 0bbe0fe5 0bd3cba7 0bea9cf0 0bf8f4e2 0c0ce384 0ca06ca0 0cab9b50 0d7b0781 0e125567 0e4f1677 0e5ba249 0e6c934d 0e797329 0e8bc1a1 0e92b7a8 0f28fc87 0f542f63 0f6bc998 0f721664 0f992337 0fa0a6d8 0fbce038 0fe47c61 0fee77b4 1023f2be 104a3875 105f968c 10826e90 1086a984 10ab5829 10cdb708 10ded0be 10e335f1 11366e62 11404725 114bcbbd 115d11ba 116844cf 11afbbe9 12146409 12cb9bb9 12e937ae 13738281 137b14ba 138e2d64 139a8f48 13a21ad5 13bf2cf6 13cdf703 14081ce2 140c1580 1440f729 145cdbde 1462dae1 14746e59 14a2f2f2 14ac9b8f 14cd2c46 1585ffe6 15b51d88 15bd08dc 15df2638 16141a80 162f49f7 1632bd7e 1648737a 1652dc74 17a27151 17b16a32 17cd9124 17e175cf 180eeb6a 181a9da7 182d33a5 185b26e1 18b07454 18df633a 18e92d2a 18fbe874 191b103b 19a00375 19c4c3ba 19e96b46 1a095465 1a12be0e 1a715eb7 1a7df92e 1aa4e6bc 1aabf621 1acb0fe7 1b0e4fa2 1b11711d 1b2c633f 1b4fb4d4 1b803671 1b8702df 1b8f37cf 1be754ee 1bf7d31a 1c0db558 1c16b86f 1c17a306 1c26bb6d 1c41263e 1c69a3ce 1ccc2678 1ccdc9d1 1ccea345 1d33d524 1d8acc51 1db4dda0 1db90b1c 1df5ccf9 1e17a165 1e5b49eb 1eba2b0c 1ed2e19e 1efdd6aa 1f09478c 1f90059c 1f92e176 1fe2b5ac 200ffcf4 201844e5 20201707 203e2c6c 207c3e28 20c8c0b3 20e48cc1 210da8c6 214d9ad2 21757125 219fbf57 21a078c5 222260a1 23303738 242b9f24 243ab6cc 24ad6f0a 24d0f5e7 24eaee10 24eece85 2521f2b7 2577d900 258a467f 261a069b 2662943c 26ffb87c 272311f8 275feebf 27bcc603 27c7f62e 27dd24af 27fbdf47 281b1ffe 28260e39 284ab779 2855fe5d 2858572f 287e4ace 28a7a8b9 28c56376 28d3407a 291e4308 292f2f07 293c9f87 294c7f6b 2999a1da 29d65f2b 29eb1bae 2a2a51a7 2ab0b3e4 2ac3ddb4 2adbb774 2adf53de 2b82611b 2b8b2370 2ba849f6 2bbc2e94 2bbf9f83 2bc84cfc 2be077a2 2bfa14c9 2c0d1796 2c67a95e 2c7676ec 2cc069eb 2cc274f1 2cd214ac 2cf80d3e 2cf8a225 2d2b2294 2d331176 2d578873 2d85eb05 2d95ef46 2ddf2322 2e24c459 2e37a68b 2eea6a87 2f284755 2f2b1f5c 2f59bcb6 2fbb0615 2fd73e5d 3076ea06 30ce60be 314a8da0 318eb112 3196c177 31988a2f 31a60c6e 31cd9fd8 31d15da5 31ea02d3 31f1df31 32182ec7 3256aa50 328a55ae 3338dbd8 33391e1f 335626b4 3399f601 33e62b9a 340ded05 346432aa 34a38b4d 34c1197d 352d5335 35414464 35f71765 37aeff64 37f53ad9 38531dbe 38604ba0 38d6ef6e 39ae5836 3a348713 3a5bfef0 3a93d29a 3ab940c9 3aee6c2a 3b22a1b9 3bd08e53 3c1a0617 3c201d9f 3c8f5029 3cb613b3 3cbd529f 3d0085f3 3d414c8b 3db4ff13 3dce9c01 3ddf3fb4 3df40e2f 3e3e05a3 3e6685e4 3ea2adf8 3f1fffe6 3f3e0979 3fa2bc9c 3fa85a3c 3fba3c8b 3fbafadb 3ff32503 4021df17 402f8af1 403434d6 403a722f 4048e0fa 40798585 40c336d9 40fa73ec 4100d7e1 4141d38f 41458e20 41623f02 41b8fa71 41eabb1e 42113c79 4212935e 42377a7d 42cfc810 42fd2565 439a99ba 43f11de3 44103cb2 44141664 446bf159 45385871 454d26e3 4560200f 45cbf117 45e55054 45f2af1f 46b17400 470ab620 4724af91 4740f315 47c679e1 47ed9ad5 47ff29d6 481536f0 48445867 485f2f46 4880a34f 49839741 4a0085e2 4a3fb8e6 4a477d6c 4a4f8f6b 4ad035be 4ad8de30 4af4f76a 4be14427 4c2c08f5 4c5399f2 4c70936a 4c7bfdc6 4cbd27b7 4ce46f5a 4ceddc65 4cf72041 4d0d28ea 4d336e4d 4e2dce3a 4e45c011 4e7e86b3 4e885b54 4ed258c6 4eef4bad 4f030850 4fa7a64a 4fa86dd7 500a2724 5038be3b 506a8cdb 50c6cf39 50c8389b 50f54e3b 51b0ab27 51b262aa 51e48dbd 51f73848 52079c78 5216cb16 5229ec2a 524a127a 524b555f 524f31f4 5271effc 528b4331 52a33d2b 52a7d1e5 52e3bb12 5312bc02 5351cd1c 5378d123 539c8696 53b1c9df 5433d68d 546c9ca9 547bcc81 54994d80 54b165db 54b6571d 54cee0d1 5554506f 55ee7fca 55f04ee6 56053c48 5684499d 56e05740 5802cecb 5811d93c 5847b921 585402a7 58a2fafc 58dc3696 58e911bd 5942a66b 5945689a 599fee8e 59df7167 59f7b005 5abdc849 5ae06e92 5ae4c0f6 5b5d65ae 5baf3a38 5bb8aeed 5c3636ab 5c4c60f2 5c51b29a 5c53105d 5c807cff 5ca448ab 5cb4c6ea 5ccec807 5cd4dad5 5ce425f5 5ce42cb1 5ce70f49 5cf9e16e 5cfbe967 5d23fc2e 5d35d498 5d4488df 5d74cc2c 5da16433 5dbdfad4 5dc54766 5dcaa798 5dd9c5f2 5ddd512d 5ddd61e6 5e0c6cf1 5e1d2f82 5e25f32d 5e4bc5f6 5e65fa16 5e78affc 5ecc46e2 5f2aaaef 5fa19fa2 5ff99cea 60710791 607c4736 613753ce 613f91ec 613ff71a 615e7a91 617675b8 61f46e12 6201104e 62086535 624f75bf 6264031b 6286228f 6293109a 63048b61 63784487 63d10234 6400d333 640ee27f 64406e8b 644de28b 644fb70c 6455c898 64704400 64c81660 651a5b0e 65a80c0a 65ae8c5c 65f2172a 660e8975 66693512 666c8add 66894d7b 6693148d 66cea3d6 66e514ff 6736c63e 6766b8ca 67843d00 6790d655 67aee212 67b864e8 67e80937 680227b8 6862f0cd 68690e18 694bb150 6a0686b4 6a558475 6a5e83b2 6a92e331 6b54011e 6b7d42a4 6b858f3f 6b865fab 6bd037e8 6c6886fc 6cddfab7 6cec14ea 6cef71ce 6cfb497e 6d593716 6dc60209 6e2f5eab 6e3573cb 6e74a24f 6e820e4d 6e89832e 6e8d0a5b 6f004835 6f04a260 6f34a190 6f39d38e 6f558a52 6f7a54cd 6fda3941 6ffa0bb9 7059a1f9 70842440 70a0e35e 7127fdb4 716bdb68 719dae43 71aa8132 71c2a56e 72316980 725fa7fc 72948178 72963afc 72ceb521 72d757c1 73577193 738cc910 73a1d4e8 73ac1e9d 73dfed79 7406a759 740f526c 7411eb09 743ff869 7492b544 749613c5 74d21ef7 74e248d1 755e01ef 7585a078 75aced8a 75e167ec 763fbe71 7660701a 76728d75 76acdab1 76ba569f 76cb3e36 7736f3b5 774b7a5e 7759a4c7 777bbd33 777c48ab 77d84f4e 7823cbc8 784e1df4 786a9435 78912cb7 78a1a751 78c09239 79358998 79918d58 79b63309 79e5d113 7a1295d5 7a1379bc 7a827fee 7a96480e 7a9ce48a 7b09a235 7b26abeb 7b2e1de9 7b63a940 7ba222f9 7bf7efac 7c163ab7 7c2e1fe6 7c558d63 7c6822b1 7cc4fb55 7cebdffb 7cef97ce 7d3151a6 7d69d5c0 7d8a60b8 7dbaddf5 7e2667b2 7e892ad2 7e936528 7e9e108b 7eb918d4 7ef2d2a6 7f00567f 7f473337 7f51db41 7f7a3bff 7f91a528 7fa8d525 7fc6478e 7fed330e 80207c0f 8063ee16 80aee81e 80b0a2bf 80d5aeb8 80d6ebfe 80e0d9ca 80f48e0e 811d52ac 813a2bbd 8143aebe 816c632e 821164c9 823316c0 82415ba2 82bc8857 82cc5a07 82d9d39f 82eaeb7a 835f3749 8383dff1 839c589b 83bb05ef 83c295d5 83cefba6 83f84d5d 8412f233 8428d85c 843c007c 852a8eae 852abe42 8548f9e6 854943c0 857fc808 85f96b4c 86004d07 861be203 86269aa7 868a98ee 868acaf0 86b482fb 86b7b373 86c5ba06 86e7c252 87467bd0 87470ca2 879e5829 87a586ad 87cd2364 87eb8c18 8807ca0f 88f254f8 89130812 8967558f 896c3e77 897d8dc7 89f06930 89f8d3b7 8a0dba8a 8a27ea58 8aca432a 8b0605ae 8b1b8d2a 8b213aa7 8b7f35e7 8bb0c55a 8c36c0a4 8c4cefb2 8cb45b6e 8d0519a0 8d2c45d7 8d3ec0ab 8d7922bb 8d84df85 8d87420a 8d8c5f31 8dd7ba6e 8e4e4639 8e5897a8 8e60ad7e 8e9a1b88 8eaa09af 8ee29b38 8eef6707 8f2175aa 8f8b8202 8fab2658 8fbdc0fc 8feaad42 8ff14428 9001d5a8 9047d22a 90849017 90ce04b5 91014c6d 92631a6e 926a7a53 92c75f65 92cb1aa7 930333c7 9328aee1 93345aa8 937de1ff 9380101a 941c2358 942d7dd0 9430da91 94585c4d 949365af 94cb9267 94e82c5c 94f0bc09 9500a8e0 9521cfec 961f4909 962263a7 968a8b36 969799bd 96e01eb9 974c34fb 977da7b4 978397af 97e0a550 97f7c20e 97fe7bb5 98285cd1 98295729 9854a2e6 988399a9 98b7559a 98e0e17c 9908aadb 991fe432 993a8f8f 99cd055f 9a01fa3a 9a0a4ef8 9a23980e 9a253781 9a454c09 9a5f1897 9a842f50 9a8f3188 9aa0e080 9b0e8fff 9b2f3552 9b44c459 9b4d49a8 9b5a19ec 9b8d5fee 9b942607 9ba8b659 9bc7aacc 9bf66e94 9c992471 9cb7a253 9cbab43b 9cbf82fd 9cd1bb21 9cf12bea 9d2e769f 9d65986a 9d710417 9d7d8676 9d8e8422 9d933275 9d98682f 9dbfffff 9deb01cc 9e0c3c96 9e3085ec 9e5dab5f 9ed93370 9ee4dffa 9ee704f6 9f1c43ac 9f1d9b40 9f1f000b 9f3f8ca2 9f5f9a99 9f663657 9f829935 9f873a58 a04591d0 a077697d a080db4b a0afc3ce a0c918cc a0d29787 a0fde3cd a12c5afc a17bd36f a1b0ad25 a23b9e97 a24ba0ca a255373f a298d81f a29f0b75 a2bd5826 a338cc75 a34e27c1 a3958869 a3cd7320 a3e76c74 a3f2f539 a42524ba a4281ff4 a454c93c a480e15d a4898538 a48bfae2 a48d1bf9 a4b742cf a5087ddf a54c38ca a58e4e6d a59736d1 a59f073e a60bccfc a76f178b a7a1514a a7b78010 a8462bb3 a8631116 a8704893 a8a70128 a8f0f518 a8f993ba a9022f6a a93a31e2 a99887a4 a9a3a14a aa0acd5b aa704017 aa8ac753 aad92151 ab1cd0fc ab23fd0d ab547ce4 abb4f57c abb69ba0 abce0143 abd4c0ab abe24e8a ac3903ff ac44e229 ac47ce2f ac9713ff aca972ce acd7fb73 ad39cacf ad4d545b ad8b63d7 ad9f2c06 adaef865 ae1934c9 ae27bd1f ae2fc0b2 ae42e7d7 ae781a5f aef85010 afbb83e4 afd5cb2b b01e9b18 b01fef06 b05c52a1 b083050c b08f8d9a b09e1ab0 b12e9491 b1a5eae0 b2047e4a b23a4fd5 b27c319e b2b4683c b2de68a4 b302f057 b3676915 b383f086 b3b6a909 b417769d b42b6f04 b45cc593 b46281b8 b4ca0526 b50b98ea b51566a0 b58df7e8 b5ac3cd1 b5bd70a5 b620dab9 b67b645b b69c0aeb b6a77dad b6a8e059 b6f40492 b6f5da46 b70915d5 b729b490 b74f209e b77b3750 b7b715b2 b7bb5405 b7ebb92f b8517789 b88657b8 b8c6a3a0 b8d369ce b991dd1a b9b68f9e b9d33d36 ba4a7146 badc3f79 bb481662 bb9bd89c bc191f10 bc54ccf6 bc8d2743 bcd85c24 bcec79cd bd4b0b94 be08f545 be884395 be8f0acf be990a1d beeca4ca bf19d68f bf1d068e bf685be8 bfd23022 c017e00b c03fc491 c04f71c4 c069e92b c08649e0 c0c0e65d c0cadf15 c0e3c21f c0f09f6b c14854bf c1521245 c154cc36 c19507ba c213fb86 c222b006 c25ab1fe c2cb36fd c2f76c08 c307aa27 c308c8e6 c3348748 c3429d83 c35fce6c c3b91d41 c3bb9d99 c3e0f6c6 c3f7253c c3fdc742 c40cd63b c414acf6 c49b6968 c4bac2af c5a91742 c5ac730c c5ca221a c5deac7c c5f0b175 c6146588 c62b6b77 c68c091f c6b22949 c6b952c2 c6d46daa c6d70a5b c6e651e9 c70b5a14 c75a3789 c830ec52 c84d0b02 c85d6588 c8aaca71 c8e01310 c9034739 c91133ae c95b7e9f c9abafca c9c2cfee c9c4ea33 ca18926c ca4a287a cac3e593 cac97a15 cad5ae14 cad73b50 cb34618a cb4672ec cb6e06d8 cbab39c5 cbe70163 cc1598c4 cc301e2a cc4589c8 cc4fb6d8 cc542ff5 cc5a7d35 cd2473aa cd24a0f9 cd34c23a cd43c9db cd976b32 ce62f6ac ce73191a ceacfc60 cecfef02 cef80f67 cef96f52 cf509169 cf59139e d01f04f6 d02d260e d02dff13 d0528b08 d0575885 d0746b3c d08a98de d0b8cc23 d0ddfa52 d12da529 d18f9dae d1e71ed8 d1f238ee d1fc3010 d20fd410 d2775051 d29f04ba d2fca1ef d35ca6d9 d3bd55f1 d3c6499a d3ffd9c0 d422b666 d458fdc4 d4da8e83 d4ee7f70 d4f6018f d5325425 d63203fc d63c16eb d6729e08 d6b679e0 d769bad6 d773fcac d78c11e9 d7aa77fe d8294021 d83d345e d84ef86e d857f3df d8a2bf9f d8ca6233 d90db097 d96fb7b5 d97f77a9 d9bab4ea d9c09888 d9e7a113 da2c4081 da339097 da8e3ce7 daebc4dc daee45ba db132d4d db4c71e5 db592d45 db673d4e dbd7bf89 dc0cdc72 dc30f337 dcaa24a5 dd18d150 dd7f4994 ddb986d8 ddeb9336 de25f1e6 de2c9d76 de2fb060 de3ffdfb de9804c7 dec6bf2b dede81d2 dee34483 df1c6b6d df42ec4d df7b4069 df823418 dfe8c523 e00bf496 e046925a e05c79aa e070beb3 e0994fe4 e0b1577b e0de24cd e1ca62bd e202ab1f e26682a4 e295854e e3a0682b e3bce90e e3d61af6 e3e301f5 e4030417 e4914bb1 e491d02c e4ca0fa3 e4d38003 e4d94071 e5298945 e5ce20d0 e5e16a63 e5e92d21 e6166bcc e67b346f e69238f6 e6ee1a16 e7147ea3 e76241fd e76a055d e76c8bda e7703e7c e79b7f53 e7a15e21 e7ad6412 e7cd2937 e8c91577 e9b60c27 e9d69d56 e9f73304 ea0bf3a5 ea65d066 ea7c2136 eafce5c2 eb2ab041 eb56026b eb5a8cc9 ec004381 ec008575 ec744dd0 ec758f87 ec88921f ecc4fa3f ed84283b ed89062b ee124c0c eec7fb39 eeebcc1e eef3fe86 ef1e343d ef68c49f ef75a074 ef97b2d8 efcfd21b eff87989 f05d2b3a f06e9cf3 f0fd63dc f11a4e2a f121eeb9 f1228d0a f133186e f191174f f1971b84 f1b8a517 f253e7a3 f25fc235 f2b4fb00 f2e46698 f38fcbe9 f3c9ab0b f3cc7fbc f41ba921 f4738e07 f4950545 f4b4fcf6 f4ff2895 f547e5eb f5ee48d1 f615bb29 f6ae9816 f6fc3874 f74a0f5f f775612e f7887d1b f7d1a66d f7d740d7 f7f6094e f80d5873 f81bc236 f83c1aa4 f8cb89d7 f919b89a f92189e3 f93f25bb f987fb6c f98abc7b fa58e590 faf7b4f0 fb8dff3e fbbac7de fc01c7e2 fc721d67 fc920055 fcf580d4 fd9c1030 fda8c0e1 fdb691ee fdff8a8c fe36d5da fe6c81de fe7af3e4 feb648c3 fed36264 ffa2a2a4 ffacecbb'.split(' '));
 const Voice = {
   v: null, ready: false, talking: false, seq: 0, src: null, bufs: new Map(),
   choose() {
@@ -1962,23 +1966,37 @@ function drawScare(g, S, dt) {                              // painted on the to
   if (!Z.said && t > 1.2) { Z.said = 1; sfx.giggle(); Voice.say('@monster ' + Z.K.say, true); FX.hearts(cx, cy - big, 10); }
   if (t > 3.35) { S.scare = null; Confetti.explode(w / 2, h / 2, 70, 0.7, S.u / 7, { toward: 0.6 }); sfx.pop(); }
 }
-/* a suspicious hiding place with blinking eyes: tap it for a fright */
-function lurker(S, fx, fy, r, kind, look) {
-  return S.add({
-    x: S.w * fx, y: S.sh * fy, r: S.u * r, cool: 0, jig: 0,
-    upd(th, dt, t) { th.cool = Math.max(0, th.cool - dt); th.jig = (t % 5.2) < 0.5 ? Math.sin(t * 40) * S.u * 0.4 : 0; },
+/* A suspicious hiding place with blinking eyes: tap it for a fright.
+   A SHY monster (shy = {…}) only peeps out and ducks back down, until she brings it what it wants (shy.takes, a toy
+   dropped on it) or the page has changed (shy.ready). Once it has jumped out it stays brave for the rest of that story. */
+function lurker(S, fx, fy, r, kind, look, shy) {
+  const brave = () => !shy || !!G.album.boo[kind] || !!(shy.ready && shy.ready(S));
+  const me = S.add({
+    x: S.w * fx, y: S.sh * fy, r: S.u * r, cool: 0, jig: 0, peek: 0, brave,
+    upd(th, dt, t) { th.cool = Math.max(0, th.cool - dt); th.peek = Math.max(0, th.peek - dt / 1.5); th.jig = (t % 5.2) < 0.5 || th.peek > 0 ? Math.sin(t * 40) * S.u * 0.4 : 0; },
     draw(g, th, t) {
       const R = th.r, x = th.x + th.jig, y = th.y, K = MONSTERS[kind];
+      const pk = th.peek > 0 ? Math.min(1, (1 - th.peek) * 5) * Math.min(1, th.peek * 4) : 0;          // up quickly… a look around… and back down
+      if (pk > 0.02) { const side = look === 'curtain'; drawMonster(g, x + (side ? -R * 1.05 * pk : 0), y - (side ? R * 0.3 : R * ({ snow: 1.25, rock: 0.95, stump: 0.8 }[look] || 0.75) * pk), R * 0.78, t, K, 0); }
       if (look === 'stump') { rr(g, x - R * 0.9, y - R * 0.5, R * 1.8, R * 1.7, R * 0.3, lg(g, x - R, 0, x + R, 0, 0, '#7a4e2c', 0.5, '#a9744a', 1, '#6a4226')); ell(g, x, y - R * 0.5, R * 0.9, R * 0.3, 0, '#c9976a'); ell(g, x, y - R * 0.5, R * 0.55, R * 0.16, 0, '#a9744a'); }
       else if (look === 'snow') { g.beginPath(); g.moveTo(x - R * 1.5, y + R * 0.9); g.quadraticCurveTo(x - R * 0.8, y - R * 1.3, x, y - R * 0.9); g.quadraticCurveTo(x + R * 0.9, y - R * 1.3, x + R * 1.5, y + R * 0.9); g.closePath(); g.fillStyle = lg(g, 0, y - R, 0, y + R, 0, '#fff', 1, '#cfe2fa'); g.fill(); }
       else if (look === 'rock') { g.beginPath(); for (let i = 0; i < 10; i++) { const a = Math.PI + i / 9 * Math.PI, q = R * (1.25 + 0.14 * Math.sin(i * 2.1)); g.lineTo(x + Math.cos(a) * q, y + R * 0.9 + Math.sin(a) * q * 1.3); } g.closePath(); g.fillStyle = lg(g, 0, y - R, 0, y + R, 0, '#8f9fc4', 1, '#4f5f8c'); g.fill(); }
       else if (look === 'curtain') { rr(g, x - R, y - R * 2.2, R * 2, R * 3.3, R * 0.2, lg(g, x - R, 0, x + R, 0, 0, '#b784ff', 0.25, '#d9c9ff', 0.5, '#b784ff', 0.75, '#d9c9ff', 1, '#a56bf0')); rr(g, x - R * 1.15, y - R * 2.4, R * 2.3, R * 0.3, R * 0.15, '#ffd84a'); }
       ell(g, x, y + R * 0.1, R * 0.78, R * (look === 'bat' ? 0.9 : 0.6), 0, look === 'crater' ? '#2a2450' : '#2a1238');
       if (look === 'bat') { g.fillStyle = '#3a2058'; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(x, y - R * 0.7); g.quadraticCurveTo(x + s * R * 1.1, y - R * 0.2, x + s * R * 0.5, y + R * 0.95); g.quadraticCurveTo(x + s * R * 0.2, y + R * 0.4, x, y + R * 0.9); g.closePath(); g.fill(); } }
-      if (!blinking(t, r)) for (const s of [-1, 1]) { g.save(); g.globalCompositeOperation = 'lighter'; glow(g, x + s * R * 0.28, y, R * 0.5, K.c1 === '#ffffff' ? '#bfe9ff' : K.c1, 0.8); g.restore(); circ(g, x + s * R * 0.28, y, R * 0.16, '#fff7c2'); circ(g, x + s * R * 0.28 + Math.sin(t * 1.3) * R * 0.05, y, R * 0.07, '#2a1140'); }
+      if (pk < 0.05 && !blinking(t, r)) for (const s of [-1, 1]) { g.save(); g.globalCompositeOperation = 'lighter'; glow(g, x + s * R * 0.28, y, R * 0.5, K.c1 === '#ffffff' ? '#bfe9ff' : K.c1, 0.8); g.restore(); circ(g, x + s * R * 0.28, y, R * 0.16, '#fff7c2'); circ(g, x + s * R * 0.28 + Math.sin(t * 1.3) * R * 0.05, y, R * 0.07, '#2a1140'); }
     },
-    tap(th) { if (th.cool > 0 || S.scare) return; th.cool = 6; jumpScare(S, kind, th.x, th.y); },
+    tap(th) {
+      if (th.cool > 0 || S.scare) return;
+      if (!brave()) {                                            // too shy: a peep, a squeak, and a picture of what would help
+        th.cool = 1.7; th.peek = 1; Snd.tone(620, 0.16, { type: 'triangle', vol: 0.16, to: 1250 }); Snd.tone(1250, 0.22, { type: 'triangle', vol: 0.12, to: 520, at: 0.75 });
+        say(th.x, th.y - th.r * 2.6, shy.want, shy.line, true); return;
+      }
+      th.cool = 6; jumpScare(S, kind, th.x, th.y);
+    },
   });
+  if (shy && shy.takes) S.add({ x: me.x, y: me.y, r: me.r * 2.2, accept(toy) { if (toy.kind !== shy.takes || S.scare) return false; flyHome(toy); FX.sparkle(me.x, me.y, 12); sfx.chime(); me.cool = 6; jumpScare(S, kind, me.x, me.y); } });   // a generous target: little fingers only have to get close
+  return me;
 }
 
 /* =====================================================================
@@ -2035,6 +2053,7 @@ function drawParty(g, S, t, dt) {
   let wi = 0, fi = 0;
   const pals = R.friends, list = [];
   for (const id of pals) {
+    if (S.away && S.away[id]) continue;                      // busy helping somewhere else on the page
     const F = FRIENDS[id]; let px, py, ph;
     if (F.fly) { ph = H * 0.4; px = x + dir * H * (0.36 + 0.4 * fi); py = y - H * (1.0 + 0.2 * (fi % 2)) + Math.sin(t * 2 + fi * 1.7) * S.u * 1.3; fi++; }
     else { ph = H * 0.6; px = x + dir * H * (0.52 + 0.47 * wi); py = y + (fl ? Math.sin(t * 1.5 + wi + 1) * S.u * 1.4 : 0) + H * 0.02 * (wi % 2); wi++; }
@@ -2140,6 +2159,7 @@ function checkMeta() {
   if (TREASURES.every(has)) badge('hunter');
   if (Object.keys(ITEMS).every(k => G.album.items[k])) badge('collector');
   if (Object.keys(G.album.pages).filter(p => p !== 'secret').length >= 20) badge('explorer');
+  if (flag('snowmanSkate') && flag('forestLit') && flag('moonplant') >= 3) badge('team');
   const ne = Object.keys(G.album.endings).length; if (ne >= 4) badge('story'); if (ne >= Object.keys(ENDINGS).length) badge('queen');
 }
 function befriend(id, x, y) {
@@ -2827,20 +2847,33 @@ Scenes.cottage = {
 /* ---------------- 4. LANTERN HOLLOW (real shadow casting) ---------------- */
 Scenes.hollow = {
   world: 'woods', title: 'Lantern Hollow', icon: '✨', music: 'woods', hero: { x: 0.12, y: 0.95, s: 0.28 }, noWish: false,
-  text: () => pal('glimmer') ? 'Lantern Hollow was dark, but Glimmer glowed like a tiny lamp. The shadows danced behind the trees. Who else is hiding here?'
+  text: () => flag('forestLit') ? 'Lantern Hollow glowed with golden lantern light. Every tree twinkled, and the fireflies danced. It will never be dark again!'
+    : pal('glimmer') ? 'Lantern Hollow was dark, but Glimmer glowed like a tiny lamp. The shadows danced behind the trees. Who else is hiding here?'
     : 'Lantern Hollow was dark and sleepy. {N} held up her <b>magic light.</b> Shadows danced behind the trees! Somebody small was snoring…',
   choices: () => [{ e: '🍄', n: 'Fairy ring', to: 'fairy' }, { e: '🍪', n: 'Cottage', to: 'cottage' }, pal('glimmer') ? { e: '💎', n: 'Crystal tunnel', to: 'cavern' } : { e: '💎', n: 'Crystal tunnel', lock: 'The tunnel is too dark! A glowing friend could light the way.', lockE: '✨❓' }],
-  hints: () => [['🔦 💤', 'Slide your finger to shine the light on the sleepy firefly. Then tap him!'], ['👀', 'Two eyes are watching from the dark tree!'], ['🍄🍄🍄', 'Find three glowing mushrooms!']],
+  hints: () => [pal('glimmer') ? null : ['🔦 💤', 'Slide your finger to shine the light on the sleepy firefly. Then tap him!'], flag('owl') ? null : ['👀', 'Two eyes are watching from the dark tree!'],
+    flag('forestLit') ? ['🏮👆🎵', 'Tap the glowing lanterns. They ring like bells!'] : flag('shrooms') === 7 ? ['🔦🏮', 'Hold your magic light on each old lantern, until it lights up!'] : ['🍄🍄🍄', 'Find three glowing mushrooms!'],
+    flag('forestLit') || flag('shrooms') === 7 ? null : ['🏮🍄❓', 'The old lanterns are empty. They need the glow of three mushrooms!']].filter(Boolean),
   enter(S) {
-    const d = S.d, { w, sh } = S; d.lx = w * 0.3; d.ly = sh * 0.5; d.tx = d.lx; d.ty = d.ly; d.awake = pal('glimmer') ? 1 : 0; d.shrooms = 0; d.owl = 0;
+    const d = S.d, { w, sh } = S; d.lx = w * 0.3; d.ly = sh * 0.5; d.tx = d.lx; d.ty = d.ly; const sm = flag('shrooms'), lm = flag('lamps');             // what has been found and lit stays that way in this story
+    d.awake = pal('glimmer') || flag('forestLit') ? 1 : 0; d.shrooms = [0, 1, 2].filter(i => sm >> i & 1).length; d.owl = flag('owl') ? 1 : 0; d.litK = flag('forestLit') ? 1 : 0;
     d.tr = [[0.24, 0.05, 0.84], [0.42, 0.035, 0.7], [0.56, 0.06, 0.88], [0.74, 0.04, 0.72], [0.9, 0.07, 0.9]].map(([x, tw, by]) => ({ x: w * x, hw: w * tw * 0.5 + sh * 0.02, by: sh * by }));
     const sc = 0.25; d.dc = document.createElement('canvas'); d.dc.width = Math.ceil(S.w * sc); d.dc.height = Math.ceil(S.h * sc); d.tc = document.createElement('canvas'); d.tc.width = d.dc.width; d.tc.height = d.dc.height; d.sc = sc;
     if (!pal('glimmer')) d.glim = S.add({
       x: w * 0.655, y: sh * 0.47, r: S.u * 5, hint: true,
       tap(th) { if (d.awake < 0.6) { sfx.no(); say(th.x, th.y - th.r, '💤 🔦', 'Shhh. Somebody is sleeping. Shine your light on him!', true); d.tx = th.x; d.ty = th.y; return; } th.dead = true; d.glim = null; befriend('glimmer', th.x, th.y); tell('The light woke up a tiny firefly. “I’m <b>Glimmer!</b>” he blinked. “I’ll light the way for you!”'); },
     });
-    d.owlT = S.add({ x: w * 0.9, y: sh * 0.25, r: S.u * 5, tap(th) { if (d.owl) { sfx.note(1); return; } d.owl = 1; sfx.chime(); badge('owl'); give('feather', th.x, th.y); tell('“Hoo-hoo! You found me!” said Professor Hoot the owl. He gave {N} a soft <b>owl feather.</b>'); } });
-    [[0.35, 0.9], [0.5, 0.8], [0.81, 0.86]].forEach(([fx, fy], i) => S.add({ x: w * fx, y: sh * fy - S.u * 2, fy: sh * fy, r: S.u * 4, got: 0, i, shroom: 1, hint: true, tap(th) { if (th.got) return false; th.got = 1; th.hint = false; sfx.note(i * 2 + 3); FX.sparkle(th.x, th.y, 12, ['#8ef0ff', '#fff']); if (++d.shrooms >= 3) { give('shroom', th.x, th.y); badge('shrooms'); } } }));
+    d.owlT = S.add({ x: w * 0.9, y: sh * 0.25, r: S.u * 5, tap(th) { if (d.owl) { sfx.note(1); return; } d.owl = 1; setFlag('owl'); sfx.chime(); badge('owl'); give('feather', th.x, th.y); tell('“Hoo-hoo! You found me!” said Professor Hoot the owl. He gave {N} a soft <b>owl feather.</b>'); } });
+    [[0.35, 0.9], [0.5, 0.8], [0.81, 0.86]].forEach(([fx, fy], i) => S.add({ x: w * fx, y: sh * fy - S.u * 2, fy: sh * fy, r: S.u * 4, got: sm >> i & 1, i, shroom: 1, hint: !(sm >> i & 1), tap(th) { if (th.got) return false; th.got = 1; th.hint = false; setFlag('shrooms', flag('shrooms') | 1 << i); sfx.note(i * 2 + 3); FX.sparkle(th.x, th.y, 12, ['#8ef0ff', '#fff']); if (++d.shrooms >= 3) { give('shroom', th.x, th.y); badge('shrooms'); for (const L of d.lamps) L.hint = !L.on; } Store.save(); } }));
+    // five old lanterns: once the three mushrooms are found, holding the magic light on a lantern lights it — for good
+    d.lamps = [[0.31, 0.36], [0.475, 0.2], [0.62, 0.3], [0.8, 0.3], [0.835, 0.52]].map(([fx, fy], i) => S.add({
+      x: w * fx, y: sh * fy, r: S.u * 4.6, i, on: lm >> i & 1, ch: 0, hint: d.shrooms >= 3 && !(lm >> i & 1),
+      tap(th) {
+        if (th.on) { Snd.tone(midi([72, 76, 79, 84, 88][i]), 0.9, { vol: 0.16 }); FX.sparkle(th.x, th.y, 8, ['#ffd24d', '#fff']); return; }
+        if (d.shrooms < 3) { sfx.no(); say(th.x, th.y - S.u * 6, '🏮 🍄🍄🍄❓', 'The old lanterns are empty! Find the three glowing mushrooms first. Their glow will fill the lanterns up.', true); return; }
+        d.tx = th.x; d.ty = th.y; sfx.tap(); if (!d.toldL) { d.toldL = 1; say(th.x, th.y - S.u * 6, '🔦➡️🏮', 'Hold your magic light on the lantern, until it lights up!', true); }
+      },
+    }));
   },
   move(S, x, y) { S.d.tx = x; S.d.ty = Math.min(y, S.sh); },
   tap(S, x, y) { S.d.tx = x; S.d.ty = Math.min(y, S.sh); sfx.tap(); },
@@ -2880,12 +2913,34 @@ Scenes.hollow = {
       }
       X.drawImage(d.tc, 0, 0);
     }
-    g.save(); g.globalAlpha = 0.88; g.imageSmoothingEnabled = true; g.drawImage(d.dc, 0, 0, w, h); g.restore();
+    let nOn = 0;
+    for (const L of d.lamps) {                                   // the magic light, held on a lantern, lights it
+      if (L.on) { nOn++; continue; }
+      L.ch = clamp(L.ch + (d.shrooms >= 3 && dist(d.lx, d.ly, L.x, L.y) < S.u * 7 ? dt * 1.2 : -dt * 0.8), 0, 1);
+      if (L.ch >= 1) {
+        L.on = 1; L.hint = false; nOn++; setFlag('lamps', flag('lamps') | 1 << L.i); sfx.chime(); Snd.tone(midi([72, 76, 79, 84, 88][L.i]), 1.2, { vol: 0.18 }); FX.burst(L.x, L.y, { n: 22, k: 'spark', c: ['#ffd24d', '#fff7a8', '#ff9fcc'], v: 260, g: 0, s: 13, life: 1 });
+        if (d.lamps.every(q => q.on)) { setFlag('forestLit'); d.awake = 1; badge('lamps'); checkMeta(); sfx.secret(); Confetti.explode(w / 2, sh * 0.4, 130, 0.8, S.u / 7, { toward: 0.6 }); tell('The last lantern caught the light. One by one they glowed, and the whole forest lit up, gold and pink! Lantern Hollow will never be dark again.'); }
+        Store.save();
+      }
+    }
+    d.litK += ((flag('forestLit') ? 1 : 0) - d.litK) * Math.min(1, dt * 1.2);
+    g.save(); g.globalAlpha = Math.max(0.12, 0.88 - nOn * 0.09 - d.litK * 0.3); g.imageSmoothingEnabled = true; g.drawImage(d.dc, 0, 0, w, h); g.restore();
+    for (const L of d.lamps) {                                   // the lanterns hang from little hooks and sway
+      const q = S.u * 2.6, cap = L.on ? '#c9762b' : '#6a5788';
+      g.save(); g.translate(L.x, L.y - q * 2.3); g.rotate(Math.sin(t * 1.3 + L.i * 1.7) * 0.07); g.translate(0, q * 2.3);
+      line(g, 0, -q * 2.3, 0, -q * 1.2, S.u * 0.4, cap);
+      if (L.on) { g.save(); g.globalCompositeOperation = 'lighter'; glow(g, 0, 0, q * 7, '#ffc24d', 0.5 + Math.sin(t * 3 + L.i) * 0.08); g.restore(); }
+      else if (L.ch > 0) { g.beginPath(); g.arc(0, 0, q * 2, -Math.PI / 2, -Math.PI / 2 + TAU * L.ch); g.lineWidth = S.u * 0.8; g.strokeStyle = '#fff3b0'; g.stroke(); }
+      rr(g, -q * 0.7, -q * 0.95, q * 1.4, q * 1.9, q * 0.3, L.on ? rg(g, 0, 0, 1, q * 1.2, 0, '#fffbe0', 0.6, '#ffd24d', 1, '#ff9b2f') : 'rgba(170,155,210,.8)');
+      g.lineWidth = S.u * 0.35; g.strokeStyle = cap; for (const k of [-0.24, 0.24]) line(g, q * k, -q * 0.95, q * k, q * 0.95);
+      rr(g, -q * 0.85, -q * 1.25, q * 1.7, q * 0.36, q * 0.12, cap); rr(g, -q * 0.85, q * 0.9, q * 1.7, q * 0.3, q * 0.12, cap);
+      g.restore();
+    }
     // things that glow in the dark
     g.save(); g.globalCompositeOperation = 'lighter'; glow(g, d.lx, d.ly, S.u * 9, '#fff3b0', 0.9); g.restore(); star(g, d.lx, d.ly, S.u * 2.2, '#fff', 4, 0.3, t);
     for (const th of S.things) if (th.shroom) { mushroom(g, th.x, th.fy, S.u * 4.4, th.got ? '#ff8ecb' : '#59d8ff', th.got ? 0.25 : 0.4 + Math.sin(t * 3 + th.i) * 0.15); if (th.got) sparkle4(g, th.x, th.fy - S.u * 6, S.u * 1.5, '#fff', t * 2); }
     if (d.glim) {
-      const near = dist(d.lx, d.ly, d.glim.x, d.glim.y) < R0 * 0.45; d.awake = clamp(d.awake + (near ? dt * 1.2 : -dt * 0.15), 0, 1);
+      const near = d.litK > 0.5 || dist(d.lx, d.ly, d.glim.x, d.glim.y) < R0 * 0.45; d.awake = clamp(d.awake + (near ? dt * 1.2 : -dt * 0.15), 0, 1);
       FRIENDS.glimmer.draw(g, d.glim.x, d.glim.y + S.u * 5, S.u * 10, t, { dim: d.awake < 0.6, sleep: d.awake < 0.6 });
       if (d.awake < 0.6) emoji(g, '💤', d.glim.x + S.u * 5, d.glim.y - S.u * 5 + Math.sin(t * 2) * 3, S.u * 4, 0.9);
     }
@@ -3681,9 +3736,9 @@ Scenes.lagoon = {
   choices: () => [{ e: '🍯', n: 'Swim up river', to: 'river' }, { e: '🧊', n: 'Ice pond', to: 'lake' }, { e: '🌈', n: 'Bubble ride', to: 'crossroads' }],
   hints: () => [['🐚✨👆', 'Tap a shell quickly when it is open, to get the pearl!'], ['🐴 🔼', 'Tap the seahorses. Little one, middle one, then the big one!'], ['🟣👆', 'Poke the wobbly jellyfish!']],
   enter(S) {
-    const d = S.d, { w, sh } = S, u = S.u; d.p = 0; d.seq = [];
+    const d = S.d, { w, sh } = S, u = S.u, pm = flag('pearls'); d.p = [0, 1, 2].filter(i => pm >> i & 1).length; d.seq = [];
     [[0.42, 0.9], [0.6, 0.94], [0.78, 0.9]].forEach(([fx, fy], i) => S.add({
-      x: w * fx, y: sh * fy - u * 3, by: sh * fy, r: u * 6, o: 0, ph: i * 1.3, got: 0, hint: false,
+      x: w * fx, y: sh * fy - u * 3, by: sh * fy, r: u * 6, o: 0, ph: i * 1.3, got: pm >> i & 1, hint: false,
       upd(th, dt, t) { const k = (t * 0.55 + th.ph) % 2; th.o += ((k < 0.9 ? 1 : 0) - th.o) * Math.min(1, dt * 6); th.hint = !th.got && th.o > 0.6; },
       draw(g, th, t) {
         const s = u * 6, C = ['#ff9fd0', '#c9b6ff', '#8fe0d0'][i]; g.save(); g.translate(th.x, th.by);
@@ -3692,7 +3747,7 @@ Scenes.lagoon = {
         g.rotate(-th.o * 1.0); g.beginPath(); g.arc(0, 0, s, Math.PI, TAU); g.closePath(); g.fillStyle = lg(g, 0, -s, 0, 0, 0, shade(C, 0.3), 1, C); g.fill(); g.strokeStyle = 'rgba(255,255,255,.6)'; g.lineWidth = 1.5; for (let k = 1; k < 6; k++) line(g, 0, 0, Math.cos(Math.PI + k * Math.PI / 6) * s, Math.sin(Math.PI + k * Math.PI / 6) * s);
         g.restore();
       },
-      tap(th) { if (th.got) { sfx.tap(); return; } if (th.o < 0.5) { Snd.noise(0.06, { f: 2500, vol: 0.2 }); sfx.no(); return; } th.got = 1; sfx.note(i * 3 + 2); FX.sparkle(th.x, th.y, 14); FX.bubbles(th.x, th.y, 6); if (++d.p >= 3) { give('pearl', th.x, th.y); badge('pearls'); } },
+      tap(th) { if (th.got) { sfx.tap(); return; } if (th.o < 0.5) { Snd.noise(0.06, { f: 2500, vol: 0.2 }); sfx.no(); return; } th.got = 1; setFlag('pearls', flag('pearls') | 1 << i); sfx.note(i * 3 + 2); FX.sparkle(th.x, th.y, 14); FX.bubbles(th.x, th.y, 6); if (++d.p >= 3) { give('pearl', th.x, th.y); badge('pearls'); } },
     }));
     [[8, '#ffb347'], [12, '#ff8ecb'], [17, '#b784ff']].forEach(([H, c], i) => mover(S, {
       r: u * H * 0.42, sp: u * (6 - i), y0: 0.14, y1: 0.6, x0: 0.3, x1: 0.92, hint: true, spin: 0,
@@ -3946,43 +4001,77 @@ Scenes.palace.toys = S => {
   const d = S.d, pr = S.things.find(q => q.x === S.w * 0.66 && q.y === S.sh * 0.6);
   if (pr) pr.accept = toy => { if (toy.kind !== 'gem') return false; d.spin = 1; sfx.chime(); FX.hearts(pr.x, pr.y - S.u * 12, 8); say(pr.x, pr.y - S.u * 18, '💎💖', '@princess Oh, how sparkly! Thank you!', true); flyHome(toy); };
   ['#7fe0ff', '#ff8ecb', '#ffe066'].forEach((col, i) => addToy(S, { kind: 'gem', col, fx: 0.42 + i * 0.07, fy: 0.6, r: S.u * 3, bounce: 0.35, onBounce: (m, sp) => Snd.tone(midi(88 + i * 4), 0.4, { vol: Math.min(0.15, sp / (S.u * 900)) }) }));
-  lurker(S, 0.955, 0.4, 4.6, 'ghost', 'curtain');
+  lurker(S, 0.955, 0.4, 4.6, 'ghost', 'curtain', { takes: 'gem', want: '👻 💎❓', line: 'Somebody shy peeped out, then hid again! Maybe he would come out for something sparkly.' });
 };
-moreHints('palace', [['💎✋👸', 'Give a sparkly gem to the princess!'], ['👀', 'Who is hiding behind the purple curtain?']]);
+moreHints('palace', [['💎✋👸', 'Give a sparkly gem to the princess!']]);
 
-/* ---- 9. mirror pond: build a snowman ---- */
-function addSnowman(S, x, y) {
-  const s = S.u * 6, by = y + s * 1.9; let n = flag('snowmanBuilt') ? 3 : 0;
+/* ---- 9. mirror pond: build a snowman … then, with a strong friend's help, carry him onto the ice to skate ---- */
+function addSnowman(S, x0, y0) {
+  const d = S.d, u = S.u, s = u * 6; let n = flag('snowmanBuilt') ? 3 : 0, skate = !!flag('snowmanSkate'), ang = 2.4, spin = 0, drip = 0;
+  const R3s = [1.1, 0.8, 0.6], Y3 = [-s * 0.9, -s * 2.3, -s * 3.3];                 // three snowballs, measured up from his foot
   S.add({
-    x, y, r: S.u * 9, j: 0,
-    upd(me, dt) { me.j = Math.max(0, me.j - dt * 2); },
-    accept(toy, me) {
-      if (toy.kind !== 'snowball' || n >= 3) return false; n++; toy.dead = true; me.j = 1; sfx.note(n * 2); FX.burst(x, y, { n: 12, k: 'dot', c: ['#fff'], v: 220, s: 9 });
-      if (n === 3) { setFlag('snowmanBuilt'); sfx.giggle(); give('snowman', x, y - s * 2); tell('One, two, three snowballs! The snowman blinked, wiggled his carrot nose and tipped his hat. {N} made a <b>Snowman Buddy!</b>'); }
+    x: x0, y: y0, r: u * 9, j: 0, grab: n >= 3 && !skate, dir: 1,
+    upd(me, dt) {
+      me.j = Math.max(0, me.j - dt * 2); spin = Math.max(0, spin - dt * 1.3); S.away = me.held ? { crumb: 1 } : null;   // while he is being carried, Crumb is over here helping
+      if (skate) {
+        ang += dt * 0.55; const px = d.cx + Math.cos(ang) * d.rx * 0.66, py = d.cy + Math.sin(ang) * d.ry * 0.5; me.x = px; me.y = py - s * 1.9; me.dir = Math.sin(ang) > 0 ? -1 : 1;
+        drip -= dt; if (drip <= 0) { drip = 0.26; const [rx, ry] = d.toRp(px, py); d.rp.drop(rx, ry, 2, 90); }
+      } else if (!me.held && n >= 3) { const k = Math.min(1, dt * 6); me.x += (x0 - me.x) * k; me.y += (y0 - me.y) * k; }
     },
-    tap(me) { me.j = 1; if (n < 3) { sfx.tap(); say(x, y - s * 2, '⚪⚪⚪➡️⛄', 'Bring three snowballs over here to build a snowman!', true); return; } sfx.giggle(); FX.burst(x, y, { n: 10, k: 'dot', c: ['#fff'], v: 220, s: 9 }); },
+    accept(toy, me) {
+      if (toy.kind !== 'snowball' || n >= 3) return false; n++; toy.dead = true; me.j = 1; sfx.note(n * 2); FX.burst(x0, y0, { n: 12, k: 'dot', c: ['#fff'], v: 220, s: 9 });
+      if (n === 3) { setFlag('snowmanBuilt'); me.grab = true; sfx.giggle(); give('snowman', x0, y0 - s * 2); tell('One, two, three snowballs! The snowman blinked, wiggled his carrot nose and tipped his hat. {N} made a <b>Snowman Buddy!</b> He looked at the shiny pond. He wants to skate!'); }
+    },
+    onGrab(me) {                                                 // he is far too heavy for one…
+      if (pal('crumb')) { sfx.boing(); return; }
+      App.drag = null; me.held = false; me.j = 1; sfx.no();
+      say(me.x, me.y - s * 2.4, '⛄🧊 🧸❓', 'The snowman wants to skate on the pond, but he is too heavy to lift! A big strong bear cub could help.', true);
+    },
+    onDrop(me) {
+      if (![0, s, s * 1.9].some(k => d.inPond(me.x, me.y + k))) { sfx.tap(); return; }                  // not on the pond: he slides back to his spot
+      skate = true; me.grab = false; setFlag('snowmanSkate'); ang = Math.atan2((me.y + s * 1.9 - d.cy) / (d.ry * 0.5), (me.x - d.cx) / (d.rx * 0.66));
+      spin = 1; sfx.secret(); sfx.splash(); Confetti.explode(me.x, me.y, 110, 0.7, u / 7, { toward: 0.6 }); FX.hearts(me.x, me.y - s * 2, 10); badge('skater'); checkMeta();
+      tell('Heave ho! Crumb gave a great big bear hug, and together they lifted the snowman onto the ice. Wheee! Round and round he skated. Now he can skate on the Mirror Pond for ever and ever!'); Store.save();
+    },
+    tap(me) {
+      me.j = 1;
+      if (n < 3) { sfx.tap(); say(x0, y0 - s * 2, '⚪⚪⚪➡️⛄', 'Bring three snowballs over here to build a snowman!', true); return; }
+      sfx.giggle(); FX.burst(me.x, me.y, { n: 10, k: 'dot', c: ['#fff'], v: 220, s: 9 });
+      if (skate) { spin = 1; FX.hearts(me.x, me.y - s * 2, 6); const [rx, ry] = d.toRp(me.x, me.y + s * 1.9); d.rp.drop(rx, ry, 5, 260); }
+      else say(me.x, me.y - s * 2.4, '⛄✋➡️🧊', 'Heave ho! Carry the snowman onto the pond!', true);
+    },
     draw(g, me, t) {
-      const jx = x + Math.sin(t * 30) * me.j * 4, R3s = [1.1, 0.8, 0.6], Y3 = [by - s * 0.9, by - s * 2.3, by - s * 3.3];
-      for (let i = n; i < 3; i++) { g.setLineDash([S.u, S.u * 1.2]); g.beginPath(); g.arc(x, Y3[i], s * R3s[i], 0, TAU); g.lineWidth = 2.5; g.strokeStyle = 'rgba(90,120,190,.55)'; g.stroke(); g.setLineDash([]); }
-      for (let i = 0; i < n; i++) circ(g, jx, Y3[i], s * R3s[i], rg(g, jx - s * 0.3, Y3[i] - s * 0.3, 1, s * 1.3, 0, '#fff', 0.7, '#f1f8ff', 1, '#c5dcf5'));
-      if (n < 3) return;
-      g.save(); g.translate(jx, by - s * 3.35); eyes(g, s * 0.22, 0, s * 0.1, t, 6, me.j > 0); smile(g, 0, s * 0.22, s * 0.16, 1.6);
-      g.beginPath(); g.moveTo(0, s * 0.02); g.lineTo(s * 0.5, s * 0.12); g.lineTo(0, s * 0.2); g.closePath(); g.fillStyle = '#ff9b2f'; g.fill(); rr(g, -s * 0.45, -s * 1.05, s * 0.9, s * 0.6, 3, '#5b4fa8'); rr(g, -s * 0.7, -s * 0.52, s * 1.4, s * 0.14, 3, '#5b4fa8'); g.restore();
-      rr(g, jx - s * 0.8, by - s * 2.95, s * 1.6, s * 0.3, s * 0.15, '#ff4f6e'); circ(g, jx, by - s * 2.1, s * 0.09, INK); circ(g, jx, by - s * 1.6, s * 0.09, INK);
+      const bx = me.x + Math.sin(t * 30) * me.j * 4, by = me.y + s * 1.9 - (me.held ? u * 2 : 0);
+      if (n < 3) for (let i = n; i < 3; i++) { g.setLineDash([u, u * 1.2]); g.beginPath(); g.arc(bx, by + Y3[i], s * R3s[i], 0, TAU); g.lineWidth = 2.5; g.strokeStyle = 'rgba(90,120,190,.55)'; g.stroke(); g.setLineDash([]); }
+      if (n >= 3) ell(g, bx, me.y + s * 1.9 + u * 0.4, s * 1.2, s * 0.26, 0, 'rgba(60,90,150,.22)');
+      if (me.held) FRIENDS.crumb.draw(g, bx - s * 1.75, me.y + s * 2.1, u * 17, t, { happy: true });   // Crumb, lifting
+      g.save(); g.translate(bx, by); if (n >= 3) { g.rotate(skate ? Math.sin(t * 2.2) * 0.07 : me.held ? Math.sin(t * 9) * 0.04 : 0); g.scale((spin > 0 ? Math.cos(spin * TAU * 2) : 1) * me.dir, 1); }
+      if (skate) for (const k of [-1, 1]) { line(g, k * s * 0.55 - s * 0.32, -s * 0.02, k * s * 0.55 + s * 0.4, -s * 0.02, u * 0.5, '#dfe9f5'); line(g, k * s * 0.55, -s * 0.02, k * s * 0.55, -s * 0.2, u * 0.4, '#b9c8dc'); }
+      for (let i = 0; i < n; i++) circ(g, 0, Y3[i], s * R3s[i], rg(g, -s * 0.3, Y3[i] - s * 0.3, 1, s * 1.3, 0, '#fff', 0.7, '#f1f8ff', 1, '#c5dcf5'));
+      if (n >= 3) {
+        g.save(); g.translate(0, -s * 3.35); eyes(g, s * 0.22, 0, s * 0.1, t, 6, me.j > 0 || skate); smile(g, 0, s * 0.22, s * 0.16, 1.6);
+        g.beginPath(); g.moveTo(0, s * 0.02); g.lineTo(s * 0.5, s * 0.12); g.lineTo(0, s * 0.2); g.closePath(); g.fillStyle = '#ff9b2f'; g.fill(); rr(g, -s * 0.45, -s * 1.05, s * 0.9, s * 0.6, 3, '#5b4fa8'); rr(g, -s * 0.7, -s * 0.52, s * 1.4, s * 0.14, 3, '#5b4fa8'); g.restore();
+        rr(g, -s * 0.8, -s * 2.95, s * 1.6, s * 0.3, s * 0.15, '#ff4f6e'); if (skate) { g.beginPath(); g.moveTo(-s * 0.7, -s * 2.8); g.quadraticCurveTo(-s * 1.4, -s * (2.7 + Math.sin(t * 6) * 0.15), -s * 1.9, -s * (2.5 + Math.sin(t * 6 + 1) * 0.2)); g.lineWidth = s * 0.26; g.strokeStyle = '#ff4f6e'; g.stroke(); }
+        circ(g, 0, -s * 2.1, s * 0.09, INK); circ(g, 0, -s * 1.6, s * 0.09, INK);
+      }
+      g.restore();
     },
   });
 }
 Scenes.lake.toys = S => { if (flag('snowmanBuilt')) return; [5.2, 4, 3].forEach((r, i) => addToy(S, { kind: 'snowball', fx: 0.36 + i * 0.07, fy: 0.9, r: S.u * r, bounce: 0.15 })); };
-moreHints('lake', [['⚪⚪⚪➡️⛄', 'Carry the three snowballs to the dotted circles to build a snowman!']]);
+Scenes.lake.hints = () => [pal('twinkle') ? ['💧👆', 'Draw on the water with your finger!'] : ['🐳🐳🐳', 'Tap the narwhal three times when he pops up!'],
+  flag('snowmanSkate') ? ['⛄👆🌀', 'Tap the skating snowman to make him spin!'] : !flag('snowmanBuilt') ? ['⚪⚪⚪➡️⛄', 'Carry the three snowballs to the dotted circles to build a snowman!']
+    : pal('crumb') ? ['⛄✋🧊', 'We are strong enough now! Carry the snowman onto the pond.'] : ['⛄🧸❓', 'The snowman is too heavy to lift. A gingerbread bear cub from the woods could help!']];
+{ const t0 = Scenes.lake.text; Scenes.lake.text = S => t0(S) + (flag('snowmanSkate') ? ' The snowman skated round and round on the ice, as happy as can be.' : ''); }
 
 /* ---- 10. aurora peak: snowballs, and something big in the snow ---- */
 Scenes.peak.toys = S => {
   const d = S.d;
   S.add({ x: d.mx, y: d.my - S.u * 2, r: S.u * 10, accept(toy) { if (toy.kind !== 'snowball') return false; if (d.fl) { d.fl.st = 1; d.fl.tm = 2.6; } sfx.giggle(); FX.burst(d.mx, d.my - S.u * 4, { n: 14, k: 'dot', c: ['#fff'], v: 240, s: 9 }); flyHome(toy); } });
   for (let i = 0; i < 2; i++) addToy(S, { kind: 'snowball', fx: 0.46 + i * 0.07, fy: 0.9, r: S.u * 3.4, bounce: 0.15, onBounce: splatty(S) });
-  lurker(S, 0.4, 0.71, 5.2, 'yeti', 'snow');
+  lurker(S, 0.4, 0.71, 5.2, 'yeti', 'snow', { takes: 'snowball', want: '👀 ⚪❓', line: 'Somebody shy peeped out of the snow, then hid again! Maybe he wants to play snowballs.' });
 };
-moreHints('peak', [['⚪✋🐲', 'Toss a snowball at the dragon’s hiding place!'], ['👀❄️', 'That pile of snow is watching you!']]);
+moreHints('peak', [['⚪✋🐲', 'Toss a snowball at the dragon’s hiding place!']]);
 
 /* ---- 11. crystal cavern: chiming shards, and a sleepy bat ---- */
 Scenes.cavern.toys = S => {
@@ -4016,9 +4105,9 @@ Scenes.moon.toys = S => {
     draw(g, me) { if (me.st && me.tm > 0.9) { g.save(); g.globalCompositeOperation = 'lighter'; glow(g, me.px + Math.sin(me.ang) * -sh * 0.03, me.py + Math.cos(me.ang) * sh * 0.03, sh * 0.12, '#ffb347', 0.8); g.restore(); } rocketArt(g, me.px, me.py, sh * 0.3, me.ang); },
     tap(me) { if (me.st) return; me.st = 1; me.tm = 0; me.hint = false; badge('launch'); sfx.whoosh(); Snd.noise(1.6, { f: 300, fto: 1400, vol: 0.4, att: 0.4 }); Snd.tone(60, 1.6, { type: 'sawtooth', vol: 0.2, to: 160 }); App.punch = 0.05; Voice.say('Three! Two! One! Blast off!', true); },
   });
-  lurker(S, 0.52, 0.76, 4.6, 'alien', 'crater');
+  lurker(S, 0.52, 0.76, 4.6, 'alien', 'crater', { ready: () => has('cheese'), want: '👽 🧀❓', line: 'A shy little alien peeped out, then hid again! Maybe he is hungry for moon cheese.' });
 };
-moreHints('moon', [['🚀👆', 'Tap the rocket for a blast off!'], ['🌑✋', 'Throw a moon rock. It floats sooo slowly!'], ['👀🕳️', 'There are eyes in that little crater!']]);
+moreHints('moon', [['🚀👆', 'Tap the rocket for a blast off!'], ['🌑✋', 'Throw a moon rock. It floats sooo slowly!']]);
 
 /* ---- 13. fluffernova: puffballs that bounce forever ---- */
 Scenes.fluff.toys = S => { ['#7fe0ff', '#ffe066', '#8ef0a7'].forEach((col, i) => addToy(S, { kind: 'puff', col, fx: 0.5 + i * 0.12, fy: 0.5, r: S.u * 3.6, grav: S.u * 80, bounce: 0.86, drag: 0.05, onBounce: (m, sp) => Snd.tone(300 + i * 90, 0.12, { vol: Math.min(0.14, sp / (S.u * 500)), to: 500 + i * 90 }) })); };
@@ -4059,9 +4148,9 @@ Scenes.crossroads.toys = S => { addToy(S, { kind: 'ball', col: '#b784ff', fx: 0.
 Scenes.lagoon.toys = S => {
   const u = S.u, sea = { grav: u * 42, drag: 1.7, bounce: 0.25, noShadow: 1 };
   addToy(S, Object.assign({ kind: 'starfish', fx: 0.34, fy: 0.5, r: u * 3.6 }, sea)); addToy(S, Object.assign({ kind: 'starfish', col: '#ff7fbf', fx: 0.7, fy: 0.4, r: u * 3 }, sea)); addToy(S, Object.assign({ kind: 'shell', fx: 0.52, fy: 0.3, r: u * 3.2 }, sea));
-  lurker(S, 0.51, 0.8, 4.8, 'angler', 'rock');
+  lurker(S, 0.51, 0.8, 4.8, 'angler', 'rock', { ready: Z => Z.d.lightT > 0, want: '🐟 🌑 🟣✨❓', line: 'A shy fish peeped out of the rock, then hid again! It is too dark for him. Make a jellyfish glow!' });
 };
-moreHints('lagoon', [['⭐✋🌊', 'Pick up a starfish and let it go. It sinks sooo slowly!'], ['👀🌑', 'Two eyes are peeping out of that rock…']]);
+moreHints('lagoon', [['⭐✋🌊', 'Pick up a starfish and let it go. It sinks sooo slowly!']]);
 
 /* ---- 19. nest of stars: little stars that drift and chime ---- */
 Scenes.nest.toys = S => { for (let i = 0; i < 3; i++) addToy(S, { kind: 'star', col: ['#ffe066', '#ff8ecb', '#7fe0ff'][i], fx: 0.4 + i * 0.14, fy: 0.75, r: S.u * 2.8, grav: 0, bounce: 0.9, drag: 0.25, noShadow: 1, vx: rand(-30, 30), vy: rand(-30, 30), onBounce: (m, sp) => Snd.tone(midi(TWINKLE[i * 4]), 0.5, { type: 'triangle', vol: 0.12 }) }); };
@@ -4077,6 +4166,89 @@ Scenes.secret.toys = S => {
   if (pal('sprinkles') && !has('bell')) give('bell', S.w * 0.64, S.sh * 0.5);
 };
 moreHints('secret', [['🧶✋🦄', 'Roll the ball of yarn to the caticorn!']]);
+
+/* =====================================================================
+   BIGGER PUZZLES
+   Things that take a few steps — and stay done for the rest of the story.
+     · Mirror Pond     build the snowman → fetch a strong friend → carry him onto the ice   (in i-pages-extra.js)
+     · Lantern Hollow  find the mushrooms → light the five lanterns with the magic light    (in e-scenes-woods.js)
+     · Moon Meadow     dig out the moon cheese → a sprout appears → a splashy friend waters it → climb the star flower
+     · Shy monsters    they peep out and hide until she brings the right thing or changes the page
+===================================================================== */
+const alsoOn = (id, fn) => { const t0 = Scenes[id].toys; Scenes[id].toys = S => { if (t0) t0(S); fn(S); }; };
+const dynHints = (id, fn) => { const h0 = Scenes[id].hints; Scenes[id].hints = S => (h0 ? h0(S) : []).concat(fn(S)).filter(Boolean); };
+const shyDone = kind => !!G.album.boo[kind];
+
+/* ---- moon meadow: the thirsty sprout ---- */
+alsoOn('moon', S => {
+  const { w, sh } = S, u = S.u, x = w * 0.64, y0 = sh * 0.665, FULL = 3, HT = [u * 4, u * 14, u * 26, u * 40];
+  let st = Math.min(FULL, flag('moonplant') | 0), h = st, wet = 0, seen = has('cheese'), j = 0;
+  const tall = k => { const i = Math.min(FULL - 1, Math.floor(k)); return lerp(HT[i], HT[i + 1], k - i); };
+  const rn = RNG(77), GARDEN = Array.from({ length: 9 }, (_, i) => [0.36 + rn() * 0.6, 0.7 + rn() * 0.26, 1.6 + rn() * 1.4, ['#ffe066', '#ff8ecb', '#7fe0ff'][i % 3], rn() * 6]);
+  S.things.unshift({                                           // once the star flower has bloomed, little star flowers grow all over the meadow
+    x: -1e4, y: -1e4, r: 1,
+    draw(g, me, t) {
+      if (st < FULL) return; const k = Math.min(1, Math.max(0, h - 2) * 1.2);
+      for (const [fx, fy, s, c, p] of GARDEN) { const gx = w * fx, gy = sh * fy, q = u * s * k; line(g, gx, gy, gx + Math.sin(t * 1.4 + p) * q * 0.3, gy - q * 2.2, u * 0.4, '#59d9b0'); g.save(); g.globalCompositeOperation = 'lighter'; glow(g, gx, gy - q * 2.2, q * 2.6, c, 0.35); g.restore(); star(g, gx + Math.sin(t * 1.4 + p) * q * 0.3, gy - q * 2.2, q, c, 5, 0.5, t * 0.4 + p); }
+    },
+  });
+  S.add({
+    x, y: y0 - HT[0], r: u * 6.5, hint: false,
+    upd(me, dt) {
+      h += (st - h) * Math.min(1, dt * 1.8); wet = Math.max(0, wet - dt); j = Math.max(0, j - dt * 2); S.away = wet > 0 ? { twinkle: 1 } : null;
+      const got = has('cheese'); if (got && !seen) { seen = true; sfx.sparkle(); FX.sparkle(x, y0 - u * 3, 14, ['#8ef0a7', '#fff']); }
+      me.y = y0 - Math.max(u * 5, tall(h) - u * 3); me.hint = got && st < FULL && pal('twinkle');
+    },
+    tap(me) {
+      if (!has('cheese')) return false;                          // nothing has sprouted yet: the tap belongs to the crater
+      j = 1;
+      if (st >= FULL) { [79, 84, 88, 91].forEach((n, i) => Snd.tone(midi(n), 0.7, { vol: 0.13, at: i * 0.09 })); FX.sparkle(x, me.y, 16, ['#ffe066', '#fff', '#ff8ecb']); return; }
+      if (!pal('twinkle')) { sfx.no(); say(x, me.y - u * 7, '🌱💧 🐳❓', 'The little moon sprout is thirsty! A splashy friend from the ice pond could water it.', true); return; }
+      st++; setFlag('moonplant', st); wet = 1.6; sfx.splash(); sfx.note(st * 2 + 1); FX.bubbles(x, me.y, 8);
+      FX.burst(x - u * 5, me.y - u * 5, { n: 22, k: 'dot', c: ['#7fd0ff', '#bfe9ff', '#fff'], v: 170, v0: 40, dir: 0.5, spread: 0.5, g: 420, s: 8, life: 1.1 });
+      if (st === FULL) {
+        badge('garden'); checkMeta(); sfx.secret(); App.flash = 0.35; Confetti.explode(x, y0 - u * 26, 130, 0.8, u / 7, { toward: 0.6 });
+        tell('Splish, splash! Twinkle watered the sprout with his magic horn. Up, up, up it grew, into a giant <b>star flower</b>, as tall as the rocket! Now {N} can climb it, all the way up to the rainbow.'); refreshChoices();
+      } else say(x, me.y - u * 9, '💧🌱⬆️', 'It grew! Water it again!', true);
+      Store.save();
+    },
+    draw(g, me, t) {
+      if (!has('cheese')) return; const H = tall(h), sway = Math.sin(t * 1.1) * u * (0.4 + h * 0.5) + Math.sin(t * 30) * j * u * 0.5, tx = x + sway, ty = y0 - H;
+      g.lineCap = 'round'; g.strokeStyle = '#3fbf98'; g.lineWidth = u * (0.9 + h * 0.5); g.beginPath(); g.moveTo(x, y0); g.quadraticCurveTo(x - sway * 0.6, y0 - H * 0.5, tx, ty); g.stroke();
+      g.strokeStyle = '#8ef0c8'; g.lineWidth = u * 0.35; g.beginPath(); g.moveTo(x - u * 0.2, y0); g.quadraticCurveTo(x - sway * 0.6 - u * 0.2, y0 - H * 0.5, tx - u * 0.2, ty); g.stroke();
+      for (let k = 0, n = Math.floor(H / (u * 7)); k < n; k++) { const q = (k + 0.7) / (n + 0.6), lx = x + sway * q * q, ly = y0 - H * q, sd = k % 2 ? 1 : -1, L = u * (2.2 + h * 0.8); g.save(); g.translate(lx, ly); g.rotate(sd * (0.5 + Math.sin(t * 1.6 + k) * 0.08)); ell(g, sd * L, 0, L, L * 0.38, 0, k % 2 ? '#59d9b0' : '#6fe6bd'); g.restore(); }
+      const bloom = clamp((h - 2.2) / 0.8, 0, 1);
+      if (bloom <= 0) { for (const sd of [-1, 1]) { g.save(); g.translate(tx, ty); g.rotate(sd * 0.7); ell(g, 0, -u * (1.6 + h * 0.6), u * (0.9 + h * 0.3), u * (1.8 + h * 0.6), 0, sd < 0 ? '#6fe6bd' : '#59d9b0'); g.restore(); } if (h > 1.2) circ(g, tx, ty - u * 1.5, u * (1 + h * 0.6), '#ffd84a'); }
+      else {
+        const Rf = u * 9 * bloom * (1 + Math.sin(t * 2) * 0.03 + j * 0.08);
+        g.save(); g.globalCompositeOperation = 'lighter'; glow(g, tx, ty, Rf * 2.6, '#ffe680', 0.5); g.restore();
+        star(g, tx, ty, Rf * 1.08, '#ff8ecb', 5, 0.55, -Math.PI / 2 + Math.PI / 5 + Math.sin(t * 0.8) * 0.1); g.lineJoin = 'round'; starPath(g, tx, ty, Rf, 5, 0.55, -Math.PI / 2 + Math.sin(t * 0.8) * 0.1); g.fillStyle = rg(g, tx, ty, Rf * 0.1, Rf, 0, '#fffbe0', 0.6, '#ffe066', 1, '#ffb629'); g.fill(); g.lineWidth = u * 0.5; g.strokeStyle = '#fff'; g.stroke();
+        circ(g, tx, ty, Rf * 0.42, '#fff3c9'); g.save(); g.translate(tx, ty); eyes(g, Rf * 0.16, -Rf * 0.05, Rf * 0.07, t, 9, true); smile(g, 0, Rf * 0.14, Rf * 0.1, 1.6); blush(g, Rf * 0.27, Rf * 0.08, Rf * 0.06); g.restore();
+        for (let i = 0; i < 4; i++) sparkle4(g, tx + Math.cos(t * 0.9 + i * 1.6) * Rf * 1.6, ty + Math.sin(t * 1.3 + i * 1.6) * Rf * 1.2, u * (0.8 + 0.5 * Math.sin(t * 3 + i)), '#fff', t + i);
+      }
+      if (wet > 0) { const k = Math.min(1, wet * 2.5, (1.6 - wet) * 5); g.save(); g.globalAlpha = k; FRIENDS.twinkle.draw(g, x - u * 13, me.y - u * 1 + Math.sin(t * 5) * u, u * 15, t, { happy: true }); g.restore(); }   // Twinkle swims over to squirt it
+    },
+  });
+});
+{ const t0 = Scenes.moon.text; Scenes.moon.text = S => t0(S) + (flag('moonplant') >= 3 ? ' And the giant star flower waved hello.' : has('cheese') ? ' A tiny green sprout peeped out of the big crater.' : ''); }
+{ const c0 = Scenes.moon.choices; Scenes.moon.choices = S => c0(S).concat(flag('moonplant') >= 3 ? [{ e: '🌟', n: 'Star flower', to: 'crossroads', gold: true }] : []); }   // a new way up, for good
+dynHints('moon', () => [
+  flag('moonplant') >= 3 ? ['🌟👆🎵', 'Tap the giant star flower. It sings!'] : !has('cheese') ? null : pal('twinkle') ? ['🌱💧👆', 'Tap the little sprout to water it. Watch it grow!'] : ['🌱💧❓', 'The sprout in the crater is thirsty. A splashy friend from the ice pond could water it!'],
+  shyDone('alien') || has('cheese') ? ['👀🕳️', 'There are eyes in that little crater!'] : ['👽🧀❓', 'The little alien is too shy to come out. He would love some moon cheese!']]);
+
+/* ---- mermaid lagoon: a poked jellyfish lights up the water for a while (the fish in the rock is scared of the dark) ---- */
+alsoOn('lagoon', S => {
+  const jl = S.things.filter(q => q.lit !== undefined && q.sp);
+  for (const q of jl) { const t0 = q.tap; q.tap = (th, x, y) => { t0(th, x, y); S.d.lightT = 9; }; }
+  S.things.unshift({
+    x: -1e4, y: -1e4, r: 1,
+    upd(me, dt) { if (S.d.lightT > 0) { S.d.lightT -= dt; for (const q of jl) q.lit = Math.max(q.lit, Math.min(1, S.d.lightT)); } },
+    draw(g) { if (!(S.d.lightT > 0)) return; g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = 'rgba(255,236,160,' + (0.13 * Math.min(1, S.d.lightT)).toFixed(3) + ')'; g.fillRect(0, 0, S.w, S.h); g.restore(); },
+  });
+});
+dynHints('lagoon', () => [shyDone('angler') ? ['👀🌑', 'Two eyes are peeping out of that rock…'] : ['👀🟣✨', 'The fish in the rock is scared of the dark. Poke a jellyfish to make it glow, then tap the rock!']]);
+dynHints('palace', () => [shyDone('ghost') ? ['👀', 'Who is hiding behind the purple curtain?'] : ['👻💎❓', 'Somebody shy is hiding behind the curtain. Carry a sparkly gem over to him!']]);
+dynHints('peak', () => [shyDone('yeti') ? ['👀❄️', 'That pile of snow is watching you!'] : ['👀⚪❓', 'The snow pile is shy. Drop a snowball right on top of it!']]);
 
 /* =====================================================================
    START-UP

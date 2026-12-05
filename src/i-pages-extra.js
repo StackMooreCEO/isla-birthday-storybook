@@ -66,43 +66,77 @@ Scenes.palace.toys = S => {
   const d = S.d, pr = S.things.find(q => q.x === S.w * 0.66 && q.y === S.sh * 0.6);
   if (pr) pr.accept = toy => { if (toy.kind !== 'gem') return false; d.spin = 1; sfx.chime(); FX.hearts(pr.x, pr.y - S.u * 12, 8); say(pr.x, pr.y - S.u * 18, '💎💖', '@princess Oh, how sparkly! Thank you!', true); flyHome(toy); };
   ['#7fe0ff', '#ff8ecb', '#ffe066'].forEach((col, i) => addToy(S, { kind: 'gem', col, fx: 0.42 + i * 0.07, fy: 0.6, r: S.u * 3, bounce: 0.35, onBounce: (m, sp) => Snd.tone(midi(88 + i * 4), 0.4, { vol: Math.min(0.15, sp / (S.u * 900)) }) }));
-  lurker(S, 0.955, 0.4, 4.6, 'ghost', 'curtain');
+  lurker(S, 0.955, 0.4, 4.6, 'ghost', 'curtain', { takes: 'gem', want: '👻 💎❓', line: 'Somebody shy peeped out, then hid again! Maybe he would come out for something sparkly.' });
 };
-moreHints('palace', [['💎✋👸', 'Give a sparkly gem to the princess!'], ['👀', 'Who is hiding behind the purple curtain?']]);
+moreHints('palace', [['💎✋👸', 'Give a sparkly gem to the princess!']]);
 
-/* ---- 9. mirror pond: build a snowman ---- */
-function addSnowman(S, x, y) {
-  const s = S.u * 6, by = y + s * 1.9; let n = flag('snowmanBuilt') ? 3 : 0;
+/* ---- 9. mirror pond: build a snowman … then, with a strong friend's help, carry him onto the ice to skate ---- */
+function addSnowman(S, x0, y0) {
+  const d = S.d, u = S.u, s = u * 6; let n = flag('snowmanBuilt') ? 3 : 0, skate = !!flag('snowmanSkate'), ang = 2.4, spin = 0, drip = 0;
+  const R3s = [1.1, 0.8, 0.6], Y3 = [-s * 0.9, -s * 2.3, -s * 3.3];                 // three snowballs, measured up from his foot
   S.add({
-    x, y, r: S.u * 9, j: 0,
-    upd(me, dt) { me.j = Math.max(0, me.j - dt * 2); },
-    accept(toy, me) {
-      if (toy.kind !== 'snowball' || n >= 3) return false; n++; toy.dead = true; me.j = 1; sfx.note(n * 2); FX.burst(x, y, { n: 12, k: 'dot', c: ['#fff'], v: 220, s: 9 });
-      if (n === 3) { setFlag('snowmanBuilt'); sfx.giggle(); give('snowman', x, y - s * 2); tell('One, two, three snowballs! The snowman blinked, wiggled his carrot nose and tipped his hat. {N} made a <b>Snowman Buddy!</b>'); }
+    x: x0, y: y0, r: u * 9, j: 0, grab: n >= 3 && !skate, dir: 1,
+    upd(me, dt) {
+      me.j = Math.max(0, me.j - dt * 2); spin = Math.max(0, spin - dt * 1.3); S.away = me.held ? { crumb: 1 } : null;   // while he is being carried, Crumb is over here helping
+      if (skate) {
+        ang += dt * 0.55; const px = d.cx + Math.cos(ang) * d.rx * 0.66, py = d.cy + Math.sin(ang) * d.ry * 0.5; me.x = px; me.y = py - s * 1.9; me.dir = Math.sin(ang) > 0 ? -1 : 1;
+        drip -= dt; if (drip <= 0) { drip = 0.26; const [rx, ry] = d.toRp(px, py); d.rp.drop(rx, ry, 2, 90); }
+      } else if (!me.held && n >= 3) { const k = Math.min(1, dt * 6); me.x += (x0 - me.x) * k; me.y += (y0 - me.y) * k; }
     },
-    tap(me) { me.j = 1; if (n < 3) { sfx.tap(); say(x, y - s * 2, '⚪⚪⚪➡️⛄', 'Bring three snowballs over here to build a snowman!', true); return; } sfx.giggle(); FX.burst(x, y, { n: 10, k: 'dot', c: ['#fff'], v: 220, s: 9 }); },
+    accept(toy, me) {
+      if (toy.kind !== 'snowball' || n >= 3) return false; n++; toy.dead = true; me.j = 1; sfx.note(n * 2); FX.burst(x0, y0, { n: 12, k: 'dot', c: ['#fff'], v: 220, s: 9 });
+      if (n === 3) { setFlag('snowmanBuilt'); me.grab = true; sfx.giggle(); give('snowman', x0, y0 - s * 2); tell('One, two, three snowballs! The snowman blinked, wiggled his carrot nose and tipped his hat. {N} made a <b>Snowman Buddy!</b> He looked at the shiny pond. He wants to skate!'); }
+    },
+    onGrab(me) {                                                 // he is far too heavy for one…
+      if (pal('crumb')) { sfx.boing(); return; }
+      App.drag = null; me.held = false; me.j = 1; sfx.no();
+      say(me.x, me.y - s * 2.4, '⛄🧊 🧸❓', 'The snowman wants to skate on the pond, but he is too heavy to lift! A big strong bear cub could help.', true);
+    },
+    onDrop(me) {
+      if (![0, s, s * 1.9].some(k => d.inPond(me.x, me.y + k))) { sfx.tap(); return; }                  // not on the pond: he slides back to his spot
+      skate = true; me.grab = false; setFlag('snowmanSkate'); ang = Math.atan2((me.y + s * 1.9 - d.cy) / (d.ry * 0.5), (me.x - d.cx) / (d.rx * 0.66));
+      spin = 1; sfx.secret(); sfx.splash(); Confetti.explode(me.x, me.y, 110, 0.7, u / 7, { toward: 0.6 }); FX.hearts(me.x, me.y - s * 2, 10); badge('skater'); checkMeta();
+      tell('Heave ho! Crumb gave a great big bear hug, and together they lifted the snowman onto the ice. Wheee! Round and round he skated. Now he can skate on the Mirror Pond for ever and ever!'); Store.save();
+    },
+    tap(me) {
+      me.j = 1;
+      if (n < 3) { sfx.tap(); say(x0, y0 - s * 2, '⚪⚪⚪➡️⛄', 'Bring three snowballs over here to build a snowman!', true); return; }
+      sfx.giggle(); FX.burst(me.x, me.y, { n: 10, k: 'dot', c: ['#fff'], v: 220, s: 9 });
+      if (skate) { spin = 1; FX.hearts(me.x, me.y - s * 2, 6); const [rx, ry] = d.toRp(me.x, me.y + s * 1.9); d.rp.drop(rx, ry, 5, 260); }
+      else say(me.x, me.y - s * 2.4, '⛄✋➡️🧊', 'Heave ho! Carry the snowman onto the pond!', true);
+    },
     draw(g, me, t) {
-      const jx = x + Math.sin(t * 30) * me.j * 4, R3s = [1.1, 0.8, 0.6], Y3 = [by - s * 0.9, by - s * 2.3, by - s * 3.3];
-      for (let i = n; i < 3; i++) { g.setLineDash([S.u, S.u * 1.2]); g.beginPath(); g.arc(x, Y3[i], s * R3s[i], 0, TAU); g.lineWidth = 2.5; g.strokeStyle = 'rgba(90,120,190,.55)'; g.stroke(); g.setLineDash([]); }
-      for (let i = 0; i < n; i++) circ(g, jx, Y3[i], s * R3s[i], rg(g, jx - s * 0.3, Y3[i] - s * 0.3, 1, s * 1.3, 0, '#fff', 0.7, '#f1f8ff', 1, '#c5dcf5'));
-      if (n < 3) return;
-      g.save(); g.translate(jx, by - s * 3.35); eyes(g, s * 0.22, 0, s * 0.1, t, 6, me.j > 0); smile(g, 0, s * 0.22, s * 0.16, 1.6);
-      g.beginPath(); g.moveTo(0, s * 0.02); g.lineTo(s * 0.5, s * 0.12); g.lineTo(0, s * 0.2); g.closePath(); g.fillStyle = '#ff9b2f'; g.fill(); rr(g, -s * 0.45, -s * 1.05, s * 0.9, s * 0.6, 3, '#5b4fa8'); rr(g, -s * 0.7, -s * 0.52, s * 1.4, s * 0.14, 3, '#5b4fa8'); g.restore();
-      rr(g, jx - s * 0.8, by - s * 2.95, s * 1.6, s * 0.3, s * 0.15, '#ff4f6e'); circ(g, jx, by - s * 2.1, s * 0.09, INK); circ(g, jx, by - s * 1.6, s * 0.09, INK);
+      const bx = me.x + Math.sin(t * 30) * me.j * 4, by = me.y + s * 1.9 - (me.held ? u * 2 : 0);
+      if (n < 3) for (let i = n; i < 3; i++) { g.setLineDash([u, u * 1.2]); g.beginPath(); g.arc(bx, by + Y3[i], s * R3s[i], 0, TAU); g.lineWidth = 2.5; g.strokeStyle = 'rgba(90,120,190,.55)'; g.stroke(); g.setLineDash([]); }
+      if (n >= 3) ell(g, bx, me.y + s * 1.9 + u * 0.4, s * 1.2, s * 0.26, 0, 'rgba(60,90,150,.22)');
+      if (me.held) FRIENDS.crumb.draw(g, bx - s * 1.75, me.y + s * 2.1, u * 17, t, { happy: true });   // Crumb, lifting
+      g.save(); g.translate(bx, by); if (n >= 3) { g.rotate(skate ? Math.sin(t * 2.2) * 0.07 : me.held ? Math.sin(t * 9) * 0.04 : 0); g.scale((spin > 0 ? Math.cos(spin * TAU * 2) : 1) * me.dir, 1); }
+      if (skate) for (const k of [-1, 1]) { line(g, k * s * 0.55 - s * 0.32, -s * 0.02, k * s * 0.55 + s * 0.4, -s * 0.02, u * 0.5, '#dfe9f5'); line(g, k * s * 0.55, -s * 0.02, k * s * 0.55, -s * 0.2, u * 0.4, '#b9c8dc'); }
+      for (let i = 0; i < n; i++) circ(g, 0, Y3[i], s * R3s[i], rg(g, -s * 0.3, Y3[i] - s * 0.3, 1, s * 1.3, 0, '#fff', 0.7, '#f1f8ff', 1, '#c5dcf5'));
+      if (n >= 3) {
+        g.save(); g.translate(0, -s * 3.35); eyes(g, s * 0.22, 0, s * 0.1, t, 6, me.j > 0 || skate); smile(g, 0, s * 0.22, s * 0.16, 1.6);
+        g.beginPath(); g.moveTo(0, s * 0.02); g.lineTo(s * 0.5, s * 0.12); g.lineTo(0, s * 0.2); g.closePath(); g.fillStyle = '#ff9b2f'; g.fill(); rr(g, -s * 0.45, -s * 1.05, s * 0.9, s * 0.6, 3, '#5b4fa8'); rr(g, -s * 0.7, -s * 0.52, s * 1.4, s * 0.14, 3, '#5b4fa8'); g.restore();
+        rr(g, -s * 0.8, -s * 2.95, s * 1.6, s * 0.3, s * 0.15, '#ff4f6e'); if (skate) { g.beginPath(); g.moveTo(-s * 0.7, -s * 2.8); g.quadraticCurveTo(-s * 1.4, -s * (2.7 + Math.sin(t * 6) * 0.15), -s * 1.9, -s * (2.5 + Math.sin(t * 6 + 1) * 0.2)); g.lineWidth = s * 0.26; g.strokeStyle = '#ff4f6e'; g.stroke(); }
+        circ(g, 0, -s * 2.1, s * 0.09, INK); circ(g, 0, -s * 1.6, s * 0.09, INK);
+      }
+      g.restore();
     },
   });
 }
 Scenes.lake.toys = S => { if (flag('snowmanBuilt')) return; [5.2, 4, 3].forEach((r, i) => addToy(S, { kind: 'snowball', fx: 0.36 + i * 0.07, fy: 0.9, r: S.u * r, bounce: 0.15 })); };
-moreHints('lake', [['⚪⚪⚪➡️⛄', 'Carry the three snowballs to the dotted circles to build a snowman!']]);
+Scenes.lake.hints = () => [pal('twinkle') ? ['💧👆', 'Draw on the water with your finger!'] : ['🐳🐳🐳', 'Tap the narwhal three times when he pops up!'],
+  flag('snowmanSkate') ? ['⛄👆🌀', 'Tap the skating snowman to make him spin!'] : !flag('snowmanBuilt') ? ['⚪⚪⚪➡️⛄', 'Carry the three snowballs to the dotted circles to build a snowman!']
+    : pal('crumb') ? ['⛄✋🧊', 'We are strong enough now! Carry the snowman onto the pond.'] : ['⛄🧸❓', 'The snowman is too heavy to lift. A gingerbread bear cub from the woods could help!']];
+{ const t0 = Scenes.lake.text; Scenes.lake.text = S => t0(S) + (flag('snowmanSkate') ? ' The snowman skated round and round on the ice, as happy as can be.' : ''); }
 
 /* ---- 10. aurora peak: snowballs, and something big in the snow ---- */
 Scenes.peak.toys = S => {
   const d = S.d;
   S.add({ x: d.mx, y: d.my - S.u * 2, r: S.u * 10, accept(toy) { if (toy.kind !== 'snowball') return false; if (d.fl) { d.fl.st = 1; d.fl.tm = 2.6; } sfx.giggle(); FX.burst(d.mx, d.my - S.u * 4, { n: 14, k: 'dot', c: ['#fff'], v: 240, s: 9 }); flyHome(toy); } });
   for (let i = 0; i < 2; i++) addToy(S, { kind: 'snowball', fx: 0.46 + i * 0.07, fy: 0.9, r: S.u * 3.4, bounce: 0.15, onBounce: splatty(S) });
-  lurker(S, 0.4, 0.71, 5.2, 'yeti', 'snow');
+  lurker(S, 0.4, 0.71, 5.2, 'yeti', 'snow', { takes: 'snowball', want: '👀 ⚪❓', line: 'Somebody shy peeped out of the snow, then hid again! Maybe he wants to play snowballs.' });
 };
-moreHints('peak', [['⚪✋🐲', 'Toss a snowball at the dragon’s hiding place!'], ['👀❄️', 'That pile of snow is watching you!']]);
+moreHints('peak', [['⚪✋🐲', 'Toss a snowball at the dragon’s hiding place!']]);
 
 /* ---- 11. crystal cavern: chiming shards, and a sleepy bat ---- */
 Scenes.cavern.toys = S => {
@@ -136,9 +170,9 @@ Scenes.moon.toys = S => {
     draw(g, me) { if (me.st && me.tm > 0.9) { g.save(); g.globalCompositeOperation = 'lighter'; glow(g, me.px + Math.sin(me.ang) * -sh * 0.03, me.py + Math.cos(me.ang) * sh * 0.03, sh * 0.12, '#ffb347', 0.8); g.restore(); } rocketArt(g, me.px, me.py, sh * 0.3, me.ang); },
     tap(me) { if (me.st) return; me.st = 1; me.tm = 0; me.hint = false; badge('launch'); sfx.whoosh(); Snd.noise(1.6, { f: 300, fto: 1400, vol: 0.4, att: 0.4 }); Snd.tone(60, 1.6, { type: 'sawtooth', vol: 0.2, to: 160 }); App.punch = 0.05; Voice.say('Three! Two! One! Blast off!', true); },
   });
-  lurker(S, 0.52, 0.76, 4.6, 'alien', 'crater');
+  lurker(S, 0.52, 0.76, 4.6, 'alien', 'crater', { ready: () => has('cheese'), want: '👽 🧀❓', line: 'A shy little alien peeped out, then hid again! Maybe he is hungry for moon cheese.' });
 };
-moreHints('moon', [['🚀👆', 'Tap the rocket for a blast off!'], ['🌑✋', 'Throw a moon rock. It floats sooo slowly!'], ['👀🕳️', 'There are eyes in that little crater!']]);
+moreHints('moon', [['🚀👆', 'Tap the rocket for a blast off!'], ['🌑✋', 'Throw a moon rock. It floats sooo slowly!']]);
 
 /* ---- 13. fluffernova: puffballs that bounce forever ---- */
 Scenes.fluff.toys = S => { ['#7fe0ff', '#ffe066', '#8ef0a7'].forEach((col, i) => addToy(S, { kind: 'puff', col, fx: 0.5 + i * 0.12, fy: 0.5, r: S.u * 3.6, grav: S.u * 80, bounce: 0.86, drag: 0.05, onBounce: (m, sp) => Snd.tone(300 + i * 90, 0.12, { vol: Math.min(0.14, sp / (S.u * 500)), to: 500 + i * 90 }) })); };
@@ -179,9 +213,9 @@ Scenes.crossroads.toys = S => { addToy(S, { kind: 'ball', col: '#b784ff', fx: 0.
 Scenes.lagoon.toys = S => {
   const u = S.u, sea = { grav: u * 42, drag: 1.7, bounce: 0.25, noShadow: 1 };
   addToy(S, Object.assign({ kind: 'starfish', fx: 0.34, fy: 0.5, r: u * 3.6 }, sea)); addToy(S, Object.assign({ kind: 'starfish', col: '#ff7fbf', fx: 0.7, fy: 0.4, r: u * 3 }, sea)); addToy(S, Object.assign({ kind: 'shell', fx: 0.52, fy: 0.3, r: u * 3.2 }, sea));
-  lurker(S, 0.51, 0.8, 4.8, 'angler', 'rock');
+  lurker(S, 0.51, 0.8, 4.8, 'angler', 'rock', { ready: Z => Z.d.lightT > 0, want: '🐟 🌑 🟣✨❓', line: 'A shy fish peeped out of the rock, then hid again! It is too dark for him. Make a jellyfish glow!' });
 };
-moreHints('lagoon', [['⭐✋🌊', 'Pick up a starfish and let it go. It sinks sooo slowly!'], ['👀🌑', 'Two eyes are peeping out of that rock…']]);
+moreHints('lagoon', [['⭐✋🌊', 'Pick up a starfish and let it go. It sinks sooo slowly!']]);
 
 /* ---- 19. nest of stars: little stars that drift and chime ---- */
 Scenes.nest.toys = S => { for (let i = 0; i < 3; i++) addToy(S, { kind: 'star', col: ['#ffe066', '#ff8ecb', '#7fe0ff'][i], fx: 0.4 + i * 0.14, fy: 0.75, r: S.u * 2.8, grav: 0, bounce: 0.9, drag: 0.25, noShadow: 1, vx: rand(-30, 30), vy: rand(-30, 30), onBounce: (m, sp) => Snd.tone(midi(TWINKLE[i * 4]), 0.5, { type: 'triangle', vol: 0.12 }) }); };

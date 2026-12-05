@@ -49,7 +49,10 @@ Things to do on the pages:
   drop them on characters. Moon rocks fall in slow motion; sea toys sink gently; apples float in honey.
 - **Friends help.** Tap a friend and they whisper a hint — each in their own voice.
 - **Hiding monsters.** A few places have eyes peeping out. Tap for a big friendly "BOO!" that
-  turns into giggles.
+  turns into giggles. Some monsters are shy: they peep out and duck back down until she brings
+  them something or changes the page.
+- **Bigger puzzles.** Each world has one that takes several steps, and two of them need the help of a
+  friend from another world. Whatever she builds, lights or grows **stays that way** in her story.
 - **Action.** Smash asteroids on the comet ride, launch the rocket on the moon, pop balloons, feed a black hole.
 - If she sits still for a few seconds, a glowing ring shows something to tap.
 
@@ -172,6 +175,18 @@ Rainbow Crossroads · Mermaid Lagoon · Nest of Stars · The Birthday Party — 
 </details>
 
 <details>
+<summary>The big puzzles (they stay solved for the rest of the story)</summary>
+
+| Where | Steps | Needs a friend? |
+| --- | --- | --- |
+| Mirror Pond | Carry 3 snowballs to build the snowman → he wants to skate but is too heavy → come back with **Crumb** → carry the snowman onto the pond. He skates there for ever. | Crumb (from the Woods) |
+| Lantern Hollow | Find the 3 glowing mushrooms → hold the magic light on each of the 5 old lanterns until it lights. The forest is never dark again. | No |
+| Moon Meadow | Tap the big crater 3 times for the moon cheese → a sprout appears → come back with **Twinkle** and tap it 3 times to water it. A giant star flower grows and becomes a new way up to the Rainbow Crossroads. | Twinkle (from the Ice world) |
+
+Each gives a badge; all three give the **Dream Team** badge. The owl, the mushrooms and the pearls also stay found.
+</details>
+
+<details>
 <summary>Secrets, monsters and action</summary>
 
 - Crystal balls pink → yellow → green → blue → purple = a golden door to the **secret page**.
@@ -182,6 +197,10 @@ Rainbow Crossroads · Mermaid Lagoon · Nest of Stars · The Birthday Party — 
 - **Monsters** hide in the tree stump (Gumdrop Path), behind the curtain (Ice Palace), in the snow pile
   (Aurora Peak), hanging in the Crystal Cavern, in a little moon crater, and in a rock in the lagoon.
   Three frights earn a badge; all six earn another.
+- **Shy monsters** only peep out until: the palace ghost is brought a **gem**; a **snowball** is dropped on
+  the snow pile; she is carrying the **moon cheese** (the little alien); a **jellyfish is poked** so it
+  lights up the water (the fish in the rock). After the first fright they come out on a tap.
+  The stump and the bat are not shy.
 - **Action:** smash 6 asteroids on the Comet Ride; tap the rocket on the moon to launch it.
 </details>
 

@@ -61,9 +61,9 @@ Scenes.lagoon = {
   choices: () => [{ e: '🍯', n: 'Swim up river', to: 'river' }, { e: '🧊', n: 'Ice pond', to: 'lake' }, { e: '🌈', n: 'Bubble ride', to: 'crossroads' }],
   hints: () => [['🐚✨👆', 'Tap a shell quickly when it is open, to get the pearl!'], ['🐴 🔼', 'Tap the seahorses. Little one, middle one, then the big one!'], ['🟣👆', 'Poke the wobbly jellyfish!']],
   enter(S) {
-    const d = S.d, { w, sh } = S, u = S.u; d.p = 0; d.seq = [];
+    const d = S.d, { w, sh } = S, u = S.u, pm = flag('pearls'); d.p = [0, 1, 2].filter(i => pm >> i & 1).length; d.seq = [];
     [[0.42, 0.9], [0.6, 0.94], [0.78, 0.9]].forEach(([fx, fy], i) => S.add({
-      x: w * fx, y: sh * fy - u * 3, by: sh * fy, r: u * 6, o: 0, ph: i * 1.3, got: 0, hint: false,
+      x: w * fx, y: sh * fy - u * 3, by: sh * fy, r: u * 6, o: 0, ph: i * 1.3, got: pm >> i & 1, hint: false,
       upd(th, dt, t) { const k = (t * 0.55 + th.ph) % 2; th.o += ((k < 0.9 ? 1 : 0) - th.o) * Math.min(1, dt * 6); th.hint = !th.got && th.o > 0.6; },
       draw(g, th, t) {
         const s = u * 6, C = ['#ff9fd0', '#c9b6ff', '#8fe0d0'][i]; g.save(); g.translate(th.x, th.by);
@@ -72,7 +72,7 @@ Scenes.lagoon = {
         g.rotate(-th.o * 1.0); g.beginPath(); g.arc(0, 0, s, Math.PI, TAU); g.closePath(); g.fillStyle = lg(g, 0, -s, 0, 0, 0, shade(C, 0.3), 1, C); g.fill(); g.strokeStyle = 'rgba(255,255,255,.6)'; g.lineWidth = 1.5; for (let k = 1; k < 6; k++) line(g, 0, 0, Math.cos(Math.PI + k * Math.PI / 6) * s, Math.sin(Math.PI + k * Math.PI / 6) * s);
         g.restore();
       },
-      tap(th) { if (th.got) { sfx.tap(); return; } if (th.o < 0.5) { Snd.noise(0.06, { f: 2500, vol: 0.2 }); sfx.no(); return; } th.got = 1; sfx.note(i * 3 + 2); FX.sparkle(th.x, th.y, 14); FX.bubbles(th.x, th.y, 6); if (++d.p >= 3) { give('pearl', th.x, th.y); badge('pearls'); } },
+      tap(th) { if (th.got) { sfx.tap(); return; } if (th.o < 0.5) { Snd.noise(0.06, { f: 2500, vol: 0.2 }); sfx.no(); return; } th.got = 1; setFlag('pearls', flag('pearls') | 1 << i); sfx.note(i * 3 + 2); FX.sparkle(th.x, th.y, 14); FX.bubbles(th.x, th.y, 6); if (++d.p >= 3) { give('pearl', th.x, th.y); badge('pearls'); } },
     }));
     [[8, '#ffb347'], [12, '#ff8ecb'], [17, '#b784ff']].forEach(([H, c], i) => mover(S, {
       r: u * H * 0.42, sp: u * (6 - i), y0: 0.14, y1: 0.6, x0: 0.3, x1: 0.92, hint: true, spin: 0,
