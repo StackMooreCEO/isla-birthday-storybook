@@ -45,12 +45,12 @@ Each of the six stories belongs to its hero: it has its **own friends, sticker b
 A sister holds **New Game**, designs her own hero, and from then on picks her own picture under Continue.
 A new story always goes into an empty slot that she picks, so it can never replace someone else's.
 
-**Deleting a story** (🗑️ on a slot) asks twice, out loud, with a huge **No!** and a tiny "yes":
+**Deleting a story** (🗑️ on a slot) asks twice, out loud, with a huge **No!** and a small "yes" that has to be **held down** until it fills up:
 
-1. "Are you sure you want to delete your sister's game?" — tiny button: *yes, I want to get in trouble*
-2. "I want to delete my sister's game and go to my room in time out and be grounded." — tiny button: *yes*
+1. "Are you sure you want to delete your sister's game?" — small button: *yes, I want to get in trouble*
+2. "I want to delete my sister's game and go to my room in time out and be grounded." — small button: *yes*
 
-Only two yeses in a row delete it. The tiny yes sits in a different corner each time and ignores a tap in the first second.
+Only two held yeses in a row delete it; a tap on yes does nothing. The yes sits in a different corner each time.
 
 Things to do on the pages:
 

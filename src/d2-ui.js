@@ -84,7 +84,7 @@ function holdBtn(b, ms, done, nudge) {
   b.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat && !t0) { e.preventDefault(); start(); } });   // at a keyboard: hold the key down
   b.addEventListener('keyup', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tooShort(); } });
 }
-const HOLD_NEW = 1400;
+const HOLD_NEW = 1400, HOLD_DEL = 1600;
 const storiesFull = () => { toast('📚', 'All 6 stories are full', 'One has to be deleted to make room'); sfx.no(); };
 /* Carry on with the story in the current slot */
 function resumeStory() {
@@ -108,7 +108,7 @@ function slotCard(i, tag) {
     '<div class="slotI">' + (def ? def.icon : '📖') + ' &nbsp;👯 ' + q.run.friends.length + '</div>');
   return box;
 }
-/* Deleting a story asks twice, out loud. "No" is enormous; "yes" is tiny, and it moves between the two questions. */
+/* Deleting a story asks twice, out loud. "No" is enormous; "yes" is small, has to be held down, and moves between the two questions. */
 const DEL_ASK1 = 'Are you sure you want to delete your sister’s game?', DEL_ASK2 = 'I want to delete my sister’s game and go to my room in time out and be grounded.';
 function confirmDelete(i, done) {
   if (!G.slots[i]) return done(false);
@@ -119,11 +119,11 @@ function confirmDelete(i, done) {
     G.slots[i] = null; Store.save(); sfx.pop(); Voice.stop(); closeOverlay(); done(true);
   };
   const ask = n => {
-    const q = n === 1 ? DEL_ASK1 : DEL_ASK2, t0 = performance.now(); sfx.no();
+    const q = n === 1 ? DEL_ASK1 : DEL_ASK2; sfx.no();
     card.innerHTML = ''; card.appendChild(slotCard(i));
-    card.insertAdjacentHTML('beforeend', '<p class="delQ">' + q + '</p><div class="delRow' + (n === 2 ? ' flip' : '') + '"><button class="delNo">No!</button><button class="delYes">' + (n === 1 ? 'yes, I want to get in trouble' : 'yes') + '</button></div>');
+    card.insertAdjacentHTML('beforeend', '<p class="delQ">' + q + '</p><div class="delRow' + (n === 2 ? ' flip' : '') + '"><button class="delNo">No!</button><button class="delYes">' + (n === 1 ? 'yes, I want to get in trouble' : 'yes') + ' <small>(hold)</small></button></div>');
     card.querySelector('.delNo').onclick = no;
-    card.querySelector('.delYes').onclick = () => { if (performance.now() - t0 < 1000) return; n === 1 ? ask(2) : remove(); };   // never on a quick double tap
+    holdBtn(card.querySelector('.delYes'), HOLD_DEL, () => { n === 1 ? ask(2) : remove(); });   // a tap does nothing: each yes has to be held down until it fills up
     Voice.say(q, true);
   };
   ask(1); openOverlay(card, null);

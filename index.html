@@ -255,7 +255,8 @@ button.slot.big.empty{animation:pulse 1.8s ease-in-out infinite;background:linea
 .delRow.flip{flex-direction:column-reverse;align-items:flex-start}
 .delNo{width:100%;padding:clamp(14px,4.5vmin,40px) 10px;border-radius:30px;background:linear-gradient(#b9f7c9,#4fd67f);box-shadow:0 .14em 0 #2a9c55,inset 0 0 0 4px #fff;font-family:"Princess","Berkshire Swash",cursive,sans-serif;font-size:clamp(46px,14vmin,130px);line-height:1;color:#fff;text-shadow:0 3px 0 #2a9c55}
 .delNo:active{transform:translateY(4px)}
-.delYes{font-size:clamp(9px,1.4vmin,11px);padding:3px 7px;border-radius:8px;background:#ece6ea;color:#8a7f86;font-weight:600}
+.delYes{font-size:clamp(12px,2.1vmin,16px);padding:8px 14px;border-radius:12px;background:#ece6ea;color:#7d7279;font-weight:700}
+.delYes small{font-weight:600;opacity:.7}
 @media (max-aspect-ratio:3/4){.slotGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #slots .slot.big{min-height:0}#slots .slot.big.empty{min-height:clamp(120px,22vmin,200px)}
 
@@ -2466,7 +2467,7 @@ function holdBtn(b, ms, done, nudge) {
   b.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat && !t0) { e.preventDefault(); start(); } });   // at a keyboard: hold the key down
   b.addEventListener('keyup', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tooShort(); } });
 }
-const HOLD_NEW = 1400;
+const HOLD_NEW = 1400, HOLD_DEL = 1600;
 const storiesFull = () => { toast('📚', 'All 6 stories are full', 'One has to be deleted to make room'); sfx.no(); };
 /* Carry on with the story in the current slot */
 function resumeStory() {
@@ -2490,7 +2491,7 @@ function slotCard(i, tag) {
     '<div class="slotI">' + (def ? def.icon : '📖') + ' &nbsp;👯 ' + q.run.friends.length + '</div>');
   return box;
 }
-/* Deleting a story asks twice, out loud. "No" is enormous; "yes" is tiny, and it moves between the two questions. */
+/* Deleting a story asks twice, out loud. "No" is enormous; "yes" is small, has to be held down, and moves between the two questions. */
 const DEL_ASK1 = 'Are you sure you want to delete your sister’s game?', DEL_ASK2 = 'I want to delete my sister’s game and go to my room in time out and be grounded.';
 function confirmDelete(i, done) {
   if (!G.slots[i]) return done(false);
@@ -2501,11 +2502,11 @@ function confirmDelete(i, done) {
     G.slots[i] = null; Store.save(); sfx.pop(); Voice.stop(); closeOverlay(); done(true);
   };
   const ask = n => {
-    const q = n === 1 ? DEL_ASK1 : DEL_ASK2, t0 = performance.now(); sfx.no();
+    const q = n === 1 ? DEL_ASK1 : DEL_ASK2; sfx.no();
     card.innerHTML = ''; card.appendChild(slotCard(i));
-    card.insertAdjacentHTML('beforeend', '<p class="delQ">' + q + '</p><div class="delRow' + (n === 2 ? ' flip' : '') + '"><button class="delNo">No!</button><button class="delYes">' + (n === 1 ? 'yes, I want to get in trouble' : 'yes') + '</button></div>');
+    card.insertAdjacentHTML('beforeend', '<p class="delQ">' + q + '</p><div class="delRow' + (n === 2 ? ' flip' : '') + '"><button class="delNo">No!</button><button class="delYes">' + (n === 1 ? 'yes, I want to get in trouble' : 'yes') + ' <small>(hold)</small></button></div>');
     card.querySelector('.delNo').onclick = no;
-    card.querySelector('.delYes').onclick = () => { if (performance.now() - t0 < 1000) return; n === 1 ? ask(2) : remove(); };   // never on a quick double tap
+    holdBtn(card.querySelector('.delYes'), HOLD_DEL, () => { n === 1 ? ask(2) : remove(); });   // a tap does nothing: each yes has to be held down until it fills up
     Voice.say(q, true);
   };
   ask(1); openOverlay(card, null);

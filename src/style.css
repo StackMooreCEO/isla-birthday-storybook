@@ -239,6 +239,7 @@ button.slot.big.empty{animation:pulse 1.8s ease-in-out infinite;background:linea
 .delRow.flip{flex-direction:column-reverse;align-items:flex-start}
 .delNo{width:100%;padding:clamp(14px,4.5vmin,40px) 10px;border-radius:30px;background:linear-gradient(#b9f7c9,#4fd67f);box-shadow:0 .14em 0 #2a9c55,inset 0 0 0 4px #fff;font-family:"Princess","Berkshire Swash",cursive,sans-serif;font-size:clamp(46px,14vmin,130px);line-height:1;color:#fff;text-shadow:0 3px 0 #2a9c55}
 .delNo:active{transform:translateY(4px)}
-.delYes{font-size:clamp(9px,1.4vmin,11px);padding:3px 7px;border-radius:8px;background:#ece6ea;color:#8a7f86;font-weight:600}
+.delYes{font-size:clamp(12px,2.1vmin,16px);padding:8px 14px;border-radius:12px;background:#ece6ea;color:#7d7279;font-weight:700}
+.delYes small{font-weight:600;opacity:.7}
 @media (max-aspect-ratio:3/4){.slotGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #slots .slot.big{min-height:0}#slots .slot.big.empty{min-height:clamp(120px,22vmin,200px)}
