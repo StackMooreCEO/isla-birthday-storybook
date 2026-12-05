@@ -181,7 +181,7 @@ const END_TEXT = {
 Scenes.party = {
   world: 'party', title: 'The Birthday Party', icon: '🎉', music: 'party', hero: { x: 0.14, y: 0.96, s: 0.3 }, noWish: true,
   text: () => END_TEXT[flag('ending') || 'cozy'] + ' <b>The End. Happy birthday, {N}!</b>',
-  choices: () => [{ e: '📖', n: 'New story!', gold: true, act: () => beginStory(true) }, { e: '🎂', n: 'Cake again', act: () => { App.intro.fresh = true; go('_cake'); } }],
+  choices: () => [{ e: '📖', n: 'New story!', gold: true, act: () => beginStory(true) }, { e: '🎂', n: 'Cake again', act: () => { go('_cake'); } }],
   hints: () => [['🎂💥', 'Tap the cake!'], ['🎈', 'Pop the balloons!']],
   enter(S) {
     const d = S.d, { w, sh } = S, u = S.u, e = flag('ending') || 'cozy'; d.e = e; d.th = PARTY_THEME[e]; d.fw = 0.5; d.W = sh * 0.3; d.cx = w * 0.6; d.cy = sh * 0.9; d.pop = 1;

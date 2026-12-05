@@ -188,3 +188,20 @@ button{font-family:inherit;border:0;cursor:pointer;color:inherit}
 .slotB{display:flex;gap:4px;margin-top:4px}.slotB .tab{padding:5px 9px;font-size:clamp(14px,2.4vmin,19px)}
 .slotNew{background:none;font-weight:800;color:#c0669c;font-size:clamp(11px,2vmin,15px);display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;height:100%;padding:20px 0}
 .slotNew i{font-style:normal;font-size:clamp(34px,7vmin,54px)}
+
+/* ---------- New Game / Continue ---------- */
+.startCard{width:min(760px,94vw)!important}
+.startRow{gap:clamp(14px,4vmin,40px);margin:18px 0 8px}
+.startB{width:clamp(130px,34vmin,290px);height:clamp(150px,38vmin,320px);border-radius:36px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  background:linear-gradient(#fff6c9,#ffd24d);box-shadow:0 .5em 0 #e09a00,0 0 30px #ffe27a,inset 0 0 0 5px #fff;font-size:clamp(16px,3.2vmin,26px);animation:pulse 1.8s ease-in-out infinite;transition:transform .1s}
+.startB.go{background:linear-gradient(#ffd9ec,#ff8cc6);box-shadow:0 .5em 0 #c9347f,0 0 30px #ffb3d9,inset 0 0 0 5px #fff;animation-delay:.9s}
+.startB:active{transform:translateY(.3em) scale(.97)}
+.startB i{font-style:normal;font-size:clamp(60px,17vmin,150px);line-height:1}
+.startB b{font-family:"Princess","Berkshire Swash",cursive,sans-serif;font-weight:400;font-size:clamp(20px,5vmin,44px);color:#8a4a00}
+.startB.go b{color:#fff;text-shadow:0 2px 0 #b92672}
+.startB canvas{width:clamp(80px,22vmin,190px)!important;height:auto!important;aspect-ratio:5/6}
+.startB.off{filter:grayscale(1);opacity:.42;animation:none;box-shadow:0 .5em 0 #9a8f95,inset 0 0 0 5px #fff;cursor:default}
+.startB.off:active{transform:none}
+button.slot{cursor:pointer;transition:transform .1s}button.slot:active{transform:scale(.95)}
+#stSlots .slot canvas{width:clamp(84px,17vmin,130px)!important;height:auto!important;aspect-ratio:5/6}
+#stSlots .slot{width:clamp(118px,21vmin,170px)}

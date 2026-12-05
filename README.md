@@ -24,9 +24,11 @@ Turn the sound on. Every page is **read aloud by a recorded storyteller**, so no
 1. A spinning 3-D present → tap it → the lid flies off towards you → **Happy Birthday Isla!**
 2. A turning 3-D cake. Tap it (or blow out the candles): it explodes into confetti and streamers that
    fly out of the screen, and the birthday wish escapes into the storybook.
-3. **Character design** opens straight away: pick one of 8 heroes, then restyle hair, colours, outfits, hats,
+3. A screen offers **New Game** or **Continue** (Continue is greyed out until there is a saved story;
+   with several saves she picks one by its hero's picture).
+4. A new game opens **character design**: pick one of 8 heroes, then restyle hair, colours, outfits, hats,
    wings/capes/wands and face extras. 🎲 makes a surprise outfit.
-4. Chase the wish through **20 pages** in any order. Choices are big picture buttons.
+5. Chase the wish through **20 pages** in any order. Choices are big picture buttons.
    Friends she makes travel with her, and what she carries changes the story and the ending.
 
 Things to do on the pages:
@@ -43,7 +45,7 @@ Things to do on the pages:
 
 | Button | What it opens |
 | --- | --- |
-| 🏠 | **Stories.** Five story slots. Each saves by itself and remembers its own hero — the hero's picture is how you tell them apart. ➕ starts a new story, ▶ returns to one, ✏️ gives it a name, 🗑️ deletes. Also the cake and sound switches. |
+| 🏠 | **Stories.** Six story slots. Each saves by itself and remembers its own hero — the hero's picture is how you tell them apart. ➕ starts a new story, ▶ returns to one, ✏️ gives it a name, 🗑️ deletes. Also the cake and sound switches. |
 | 📖 | **Sticker book:** friends, badges and endings found. |
 | 💎 | **Treasures:** the 20 collectibles, in five rarities. |
 | 👗 | **Dress up:** change the hero's look at any time. ✕, Cancel or tapping outside closes it without changing anything. |

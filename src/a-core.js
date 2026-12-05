@@ -117,7 +117,7 @@ const Store = {
 };
 function freshGame() {
   return {
-    v: 1, run: null, look: null, cur: null, slots: [null, null, null, null, null],
+    v: 1, run: null, look: null, cur: null, slots: [null, null, null, null, null, null],
     album: { items: {}, friends: {}, badges: {}, endings: {}, pages: {}, wish: {}, boo: {}, stories: 0 },
     opts: { snd: true, music: true, read: true },
   };
@@ -127,8 +127,9 @@ let G = (() => {
   const d = freshGame(), s = Store.load();
   if (!s || s.v !== 1) return d;
   s.album = Object.assign(d.album, s.album || {}); s.opts = Object.assign(d.opts, s.opts || {});
-  if (!Array.isArray(s.slots) || s.slots.length !== 5) {         // older saves had three bookmarks and one shared hero
-    const old = Array.isArray(s.slots) ? s.slots.filter(q => q && q.run) : []; s.slots = [null, null, null, null, null]; s.cur = null;
+  if (Array.isArray(s.slots) && s.slots.length >= 5 && s.slots.every(q => !q || 'look' in q)) { while (s.slots.length < 6) s.slots.push(null); }   // five slots became six
+  else {                                                         // older saves had three bookmarks and one shared hero
+    const old = Array.isArray(s.slots) ? s.slots.filter(q => q && q.run) : []; s.slots = [null, null, null, null, null, null]; s.cur = null;
     if (s.run) { s.slots[0] = { run: s.run, look: s.look, title: '' }; s.cur = 0; }
     old.forEach(q => { const i = s.slots.findIndex(z => !z); if (i >= 0) s.slots[i] = { run: q.run, look: s.look, title: '' }; });
   }
@@ -136,7 +137,7 @@ let G = (() => {
   return s;
 })();
 let R = G.run;                       // the current story run (null until a story starts)
-/* Five story slots. The story being played is always kept in its slot, together with its hero. */
+/* Six story slots. The story being played is always kept in its slot, together with its hero. */
 function syncSlot() { if (G.cur != null && G.run) { const s = G.slots[G.cur] || {}; G.slots[G.cur] = { run: G.run, look: G.look, title: s.title || '' }; } }
 function useSlot(i) { syncSlot(); const s = G.slots[i]; G.cur = i; G.run = s.run; G.look = s.look; R = G.run; }
 function newStory(i) { syncSlot(); if (i == null) i = G.slots.findIndex(s => !s); if (i < 0) return false; G.cur = i; G.slots[i] = null; G.run = newRun(); G.look = null; G.album.stories++; return true; }

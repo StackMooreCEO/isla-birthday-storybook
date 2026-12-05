@@ -66,11 +66,34 @@ Scenes._gift = {
 function beginStory(fresh, dress) {              // dress = always show the character-design page first
   if (fresh || !G.run || G.cur == null) {
     if (G.run && G.cur == null && !fresh) G.cur = Math.max(0, G.slots.findIndex(s => !s));
-    else if (!newStory()) { toast('📚', 'All 5 stories are full', 'Delete one first'); openMenu(); return; }
+    else if (!newStory()) { toast('📚', 'All 6 stories are full', 'Delete one first'); openMenu(); return; }
   }
   R = G.run;
   const start = () => { badge('open'); Store.save(); go(Scenes[R.page] ? R.page : 'room'); };
   G.look && !dress ? start() : openCreator(start, { quiet: !!dress });   // every new story gets its own hero
+}
+/* The screen after the cake: start a new game, or carry on with a saved one */
+function openStart() {
+  syncSlot(); const saves = G.slots.map((q, i) => q ? i : -1).filter(i => i >= 0), card = el('div', 'card startCard');
+  const play = i => { sfx.good(); closeOverlay(); useSlot(i); Store.save(); G.look ? go(Scenes[R.page] ? R.page : 'room') : beginStory(false); };
+  const slotBox = (i, tag) => {
+    const q = G.slots[i], def = Scenes[q.run.page], box = el(tag, 'slot');
+    box.appendChild(heroThumb(q.look || defaultLook()));
+    box.insertAdjacentHTML('beforeend', '<div class="slotT">' + (q.title ? q.title.replace(/[<>&]/g, '') : 'Story ' + (i + 1)) + '</div><div class="slotI">' + (def ? def.icon : '📖') + ' &nbsp;👯' + q.run.friends.length + ' &nbsp;💎' + Object.keys(q.run.items).length + '</div>');
+    return box;
+  };
+  const main = () => {
+    card.innerHTML = '<h2>' + NAME + '’s Storybook</h2><div class="row startRow"><button class="startB" id="stNew"><i>✨</i><b>New Game</b></button><button class="startB go' + (saves.length ? '' : ' off') + '" id="stGo"' + (saves.length ? '' : ' disabled') + '><span id="stPic"><i>▶️</i></span><b>Continue</b></button></div>';
+    if (saves.length) { const last = G.cur != null && G.slots[G.cur] ? G.cur : saves[0], pic = card.querySelector('#stPic'); pic.innerHTML = ''; pic.appendChild(heroThumb(G.slots[last].look || defaultLook())); }
+    card.querySelector('#stNew').onclick = () => { Snd.init(); sfx.good(); Voice.stop(); closeOverlay(); if (!newStory()) { toast('📚', 'All 6 stories are full', 'Delete one first'); openMenu(); return; } beginStory(false); };   // a new game goes to character design
+    card.querySelector('#stGo').onclick = () => { if (!saves.length) return; Snd.init(); Voice.stop(); if (saves.length === 1) play(saves[0]); else pickOne(); };
+  };
+  const pickOne = () => {                                    // more than one saved story: choose by the hero's picture
+    sfx.tap(); card.innerHTML = '<button class="x" id="stBack">←</button><h2>Which story?</h2><div class="row" id="stSlots"></div>';
+    const row = card.querySelector('#stSlots'); for (const i of saves) { const b = slotBox(i, 'button'); if (i === G.cur) b.classList.add('cur'); b.onclick = () => play(i); row.appendChild(b); }
+    card.querySelector('#stBack').onclick = () => { sfx.tap(); main(); };
+  };
+  main(); openOverlay(card, null);                           // she has to choose one, so tapping outside does nothing
 }
 function cakeBoom(S) {
   if (App.S !== S || S.d.gone > 0) return; const d = S.d, I = App.intro, by = d.cy - d.W * 0.45;
@@ -81,9 +104,10 @@ function cakeBoom(S) {
   FX.burst(d.cx, d.cy - d.W * 0.4, { n: 32, v: 900, s: 18, life: 1.4 }); FX.ring(d.cx, d.cy - d.W * 0.4, '#fff', S.u * 60);
   d.gone = 9; d.rain = 3; d.wish = d.wish || { t: 0 }; I.boomed = true;
   if (I.starting) return; I.starting = true;                 // no button to press: the story begins by itself
-  // the character-design page opens straight after the pop — nothing waits for the storyteller to finish
-  sfx.good(); Voice.say('Hooray! Your birthday wish flew away, into the storybook! Let us go and find it!', true);
-  setTimeout(() => { if (App.S !== S || I.started) return; I.started = true; goFull(); const fresh = !!I.fresh; I.fresh = false; beginStory(fresh, true); }, 1500);
+  // straight after the pop: New Game or Continue (nothing waits for the storyteller to finish)
+  sfx.good();
+  Voice.say('Hooray! Your birthday wish flew away, into the storybook! Let us go and find it!', true, () => { if ($('#stNew')) Voice.say(G.slots.some(Boolean) ? 'Tap the sparkles to start a new game, or tap your hero to keep playing!' : 'Tap the sparkles to start a new game!', true); });
+  setTimeout(() => { if (App.S !== S || I.started) return; I.started = true; goFull(); openStart(); }, 1500);
 }
 Scenes._cake = {
   enter(S) {
@@ -101,6 +125,7 @@ Scenes._cake = {
       setTimeout(() => Voice.say('Happy birthday {N}! Tap the candles to blow them out, and make a wish!', true), 400);
       Voice.preload('Hooray! Your birthday wish flew away, into the storybook! Let us go and find it!');
     } else Music.play('party');
+    Voice.preload('Tap the sparkles to start a new game, or tap your hero to keep playing!');
   },
   bg(g, S) {
     const { w, h } = S, rn = RNG(5);
