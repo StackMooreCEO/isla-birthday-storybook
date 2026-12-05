@@ -1,0 +1,5 @@
+.claude/
+tools/.tmp/
+_fftest/
+*.pyc
+__pycache__/

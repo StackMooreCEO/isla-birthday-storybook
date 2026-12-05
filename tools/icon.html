@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!-- Paints the app icon. Open through the local server (tools/icon.html) — add ?pad for the Android "maskable" version.
+     make-icons.sh screenshots this page and writes every icon size. -->
+<html><head><meta charset="utf-8"><title>icon</title>
+<style>html,body{margin:0;background:#ff7fbf;overflow:hidden}canvas{display:block;width:100vmin;height:100vmin}</style></head>
+<body><canvas id="c"></canvas>
+<script src="../src/a-core.js"></script>
+<script src="../src/b-art.js"></script>
+<script>
+const c = document.getElementById('c'), g = c.getContext('2d'), N = 1024, pad = /pad/.test(location.search);
+c.width = c.height = N; g.scale(N / 512, N / 512); g.lineJoin = g.lineCap = 'round';
+const rn = RNG(7);
+
+/* background */
+g.fillStyle = rg(g, 256, 250, 10, 400, 0, '#fff0f8', 0.3, '#ffa6d6', 0.72, '#ff5fa8', 1, '#c54fd6'); g.fillRect(0, 0, 512, 512);
+g.save(); g.translate(256, 262); g.fillStyle = 'rgba(255,255,255,.15)';
+for (let i = 0; i < 16; i++) { g.rotate(TAU / 16); g.beginPath(); g.moveTo(0, 0); g.lineTo(520, -46); g.lineTo(520, 46); g.closePath(); g.fill(); }
+g.restore();
+
+/* bunting along the top */
+const FL = ['#7fe0ff', '#ffe066', '#b784ff', '#8ef0a7', '#fff', '#ffe066', '#7fe0ff', '#b784ff', '#8ef0a7'];
+const by = x => 30 + Math.sin(x / 512 * Math.PI) * 44;
+g.strokeStyle = '#fff'; g.lineWidth = 4; g.beginPath(); for (let x = -10; x <= 522; x += 8) g.lineTo(x, by(x)); g.stroke();
+FL.forEach((col, i) => { const x = (i + 0.5) / FL.length * 512, y = by(x), s = 21, a = Math.cos(x / 512 * Math.PI) * 0.27; g.save(); g.translate(x, y); g.rotate(a); g.beginPath(); g.moveTo(-s, 0); g.lineTo(s, 0); g.lineTo(0, s * 1.9); g.closePath(); g.fillStyle = col; g.fill(); g.restore(); });
+
+/* cake frosting along the bottom, with sprinkles */
+g.beginPath(); g.moveTo(-10, 522); g.lineTo(-10, 452);
+for (let i = 0; i < 7; i++) { const x0 = -10 + i * 76, d = 18 + ((i * 37) % 3) * 13; g.quadraticCurveTo(x0 + 38, 452 - d * 2.2, x0 + 76, 452); }
+g.lineTo(522, 522); g.closePath(); g.fillStyle = lg(g, 0, 420, 0, 512, 0, '#ffffff', 1, '#ffe3f2'); g.fill();
+const SP = ['#ff4f9f', '#ffc93e', '#52d6c4', '#b784ff', '#5fb4ff'];
+for (let i = 0; i < 34; i++) { const x = rn() * 512, y = 462 + rn() * 44, a = rn() * TAU; g.strokeStyle = SP[i % 5]; g.lineWidth = 6; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * 11, y + Math.sin(a) * 11); g.stroke(); }
+
+/* everything important stays inside the safe middle */
+g.save(); if (pad) { g.translate(256, 256); g.scale(0.82, 0.82); g.translate(-256, -256); }
+
+/* sparkles, hearts and confetti */
+for (let i = 0; i < 16; i++) { const x = 40 + rn() * 432, y = 96 + rn() * 330; if (y > 190 && y < 400 && x > 70 && x < 440) continue; sparkle4(g, x, y, 7 + rn() * 12, 'rgba(255,255,255,.95)', rn()); }
+heart(g, 86, 190, 30, '#fff'); heart(g, 86, 190, 20, '#ff4f9f'); heart(g, 440, 408, 24, '#fff'); heart(g, 440, 408, 15, '#ff4f9f'); heart(g, 150, 118, 18, 'rgba(255,255,255,.9)');
+g.save(); g.globalCompositeOperation = 'lighter'; glow(g, 256, 300, 250, '#ffffff', 0.5); g.restore();
+
+/* the runaway wish, with its sparkle trail */
+g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = 7; g.setLineDash([2, 17]); g.beginPath(); g.moveTo(236, 196); g.quadraticCurveTo(300, 200, 344, 152); g.stroke(); g.setLineDash([]);
+drawWish(g, 388, 124, 56, 0.2, '#ff7fd0');
+sparkle4(g, 322, 180, 13, '#fff', 0.4); sparkle4(g, 280, 198, 9, '#fff', 1);
+
+/* "Isla" — hand-drawn bubble letters, so it looks the same on every device */
+const S = 0.96, X0 = 256 - 161 * S, Y0 = 380;
+const letters = () => {
+  g.beginPath();
+  g.moveTo(0, -196); g.lineTo(0, 0); g.moveTo(-28, -196); g.lineTo(28, -196); g.moveTo(-28, 0); g.lineTo(28, 0);                    // I
+  const sx = 66, h = 116, w = 76;                                                                                                    // s
+  g.moveTo(sx + w, -h + 20); g.bezierCurveTo(sx + w - 12, -h - 10, sx + 2, -h - 8, sx + 4, -h * 0.72);
+  g.bezierCurveTo(sx + 6, -h * 0.48, sx + w - 4, -h * 0.5, sx + w - 2, -h * 0.25); g.bezierCurveTo(sx + w, 8, sx + 6, 10, sx - 2, -20);
+  g.moveTo(194, -196); g.lineTo(194, 0);                                                                                             // l
+  g.moveTo(348, -56); g.arc(294, -56, 54, 0, TAU); g.moveTo(348, -112); g.lineTo(348, 0);                                              // a
+};
+g.save(); g.translate(X0, Y0); g.scale(S, S);
+letters(); g.lineWidth = 84; g.strokeStyle = '#ffffff'; g.stroke();
+letters(); g.lineWidth = 66; g.strokeStyle = '#b3125f'; g.stroke();
+letters(); g.lineWidth = 44; g.strokeStyle = lg(g, 0, -210, 0, 14, 0, '#fffbe0', 0.45, '#ffd84a', 1, '#ff9a1f'); g.stroke();
+g.save(); g.translate(-7, -8); letters(); g.lineWidth = 9; g.strokeStyle = 'rgba(255,255,255,.7)'; g.stroke(); g.restore();
+
+/* a little crown on the I */
+g.save(); g.translate(-4, -246); g.rotate(-0.2); g.scale(2.5, 2.5);
+const crown = () => { g.beginPath(); g.moveTo(-14, 8); g.lineTo(-17, -10); g.lineTo(-8, -1); g.lineTo(0, -15); g.lineTo(8, -1); g.lineTo(17, -10); g.lineTo(14, 8); g.closePath(); };
+crown(); g.lineWidth = 9; g.strokeStyle = '#fff'; g.stroke(); crown(); g.lineWidth = 4.5; g.strokeStyle = '#b3125f'; g.stroke();
+crown(); g.fillStyle = lg(g, 0, -15, 0, 8, 0, '#fff7c2', 1, '#ffb629'); g.fill();
+circ(g, 0, 1, 3.2, '#ff4f9f'); circ(g, -8.5, 3, 2.2, '#5fd0ff'); circ(g, 8.5, 3, 2.2, '#5fd0ff'); circ(g, -17, -10, 2.4, '#fff'); circ(g, 17, -10, 2.4, '#fff'); circ(g, 0, -15, 2.6, '#fff');
+g.restore(); g.restore();
+g.restore();
+document.title = 'ready';
+</script></body></html>

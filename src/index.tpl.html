@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#ff7fbf">
+<title>Happy Birthday Isla! 🎂</title>
+<meta name="apple-mobile-web-app-title" content="Isla">
+<meta name="application-name" content="Isla">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="/*FAVICON*/">
+<style>
+/*CSS*/
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="cv"></canvas>
+<canvas id="fx"></canvas>
+
+<div id="hud" class="hide">
+  <div class="hl">
+    <button id="bHome" class="hb" aria-label="Menu">🏠</button>
+    <button id="bBook" class="hb" aria-label="Sticker book">📖<i id="bookN"></i></button>
+  </div>
+  <div id="bag"></div>
+  <div class="hr">
+    <button id="bRead" class="hb" aria-label="Read aloud">🗣️</button>
+    <button id="bMusic" class="hb" aria-label="Music">🎵</button>
+    <button id="bFull" class="hb" aria-label="Full screen">⛶</button>
+  </div>
+</div>
+
+<div id="panel" class="hide">
+  <button id="pSay" aria-label="Hear the story again">🔊</button>
+  <div id="pText"></div>
+  <div id="pChoices"></div>
+</div>
+
+<div id="title" class="hide"></div>
+<div id="toasts"></div>
+<div id="overlay" class="hide"></div>
+<div id="wipe"></div>
+
+<script>window.__errs=[];addEventListener('error',function(e){__errs.push((e.message||'')+' @'+e.lineno+':'+e.colno)});
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
+<script>
+/*JS*/
+</script>
+</body>
+</html>
