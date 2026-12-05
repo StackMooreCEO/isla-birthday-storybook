@@ -28,20 +28,29 @@ Turn the sound on. Every page is **read aloud by a recorded storyteller**, so no
    with several saves it asks "Who is playing?" and she taps her own hero's picture.
    Once a story is saved, **New Game has to be pressed and held** until it fills up — a tap does nothing —
    so nobody starts over by accident.
-4. A new game opens **character design**: pick one of 8 heroes, then restyle hair, colours, outfits, hats,
+4. New Game shows the **six story slots** as big cards. Each saved one shows its hero and two progress bars
+   (🏅 badges and 💎 treasures found). She taps an **empty** slot for her new story. If every slot is full,
+   one has to be deleted first (see below).
+5. Then **character design**: pick one of 8 heroes, then restyle hair, colours, outfits, hats,
    wings/capes/wands and face extras. 🎲 makes a surprise outfit. The story is only created when she
    presses ✅; closing with ✕ goes back without using a slot.
-5. Chase the wish through **20 pages** in any order. Choices are big picture buttons.
+6. Chase the wish through **20 pages** in any order. Choices are big picture buttons.
    Friends she makes travel with her, and what she carries changes the story and which birthday party she gets.
-6. **The story never ends.** After a birthday party the wish zooms off again and she carries on exploring
+7. **The story never ends.** After a birthday party the wish zooms off again and she carries on exploring
    with the same hero, friends and treasures — there are eight different parties and plenty of secrets to find.
 
 ### Two children, one tablet
 
 Each of the six stories belongs to its hero: it has its **own friends, sticker book, badges and treasures**.
 A sister holds **New Game**, designs her own hero, and from then on picks her own picture under Continue.
-A new story always goes into an empty slot, so it can never replace someone else's. Deleting a story means
-holding 🗑️ in the 🏠 menu for two seconds.
+A new story always goes into an empty slot that she picks, so it can never replace someone else's.
+
+**Deleting a story** (🗑️ on a slot) asks twice, out loud, with a huge **No!** and a tiny "yes":
+
+1. "Are you sure you want to delete your sister's game?" — tiny button: *yes, I want to get in trouble*
+2. "I want to delete my sister's game and go to my room in time out and be grounded." — tiny button: *yes*
+
+Only two yeses in a row delete it. The tiny yes sits in a different corner each time and ignores a tap in the first second.
 
 Things to do on the pages:
 
@@ -60,7 +69,7 @@ Things to do on the pages:
 
 | Button | What it opens |
 | --- | --- |
-| 🏠 | **Stories.** Six story slots. Each saves by itself and remembers its own hero — the hero's picture is how you tell them apart. ▶ returns to one, ✏️ gives it a name. **Press and hold** ➕ to start a new story or 🗑️ to delete one. Also the cake and sound switches. |
+| 🏠 | **Stories.** Six story slots. Each saves by itself and remembers its own hero — the hero's picture is how you tell them apart. ▶ returns to one, ✏️ gives it a name. **Press and hold** ➕ on an empty slot to start a new story there; 🗑️ deletes one after asking twice. Also the cake and sound switches. |
 | 📖 | **Sticker book** of the story being played: friends, badges and birthday parties found. |
 | 💎 | **Treasures** of the story being played: the 20 collectibles, in five rarities. |
 | 👗 | **Dress up:** change the hero's look at any time. ✕, Cancel or tapping outside closes it without changing anything. |
