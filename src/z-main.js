@@ -9,8 +9,8 @@ function boot() {
   $('#bBook').onclick = () => { Snd.init(); sfx.tap(); openAlbum(); };
   $('#bGem').onclick = () => { Snd.init(); sfx.tap(); openTreasures(); };
   $('#bDress').onclick = () => { Snd.init(); sfx.tap(); Voice.stop(); openCreator(null, { edit: true }); };
-  $('#bRead').onclick = () => { Snd.init(); G.opts.read = !G.opts.read; syncHud(); Store.save(); if (G.opts.read && App.S && App.S.told) Voice.say(App.S.told); else Voice.stop(); };
-  $('#bMusic').onclick = () => { Snd.init(); G.opts.music = !G.opts.music; Snd.apply(); syncHud(); Store.save(); };
+  $('#bRead').onclick = () => toggleOpt('read');
+  $('#bMusic').onclick = () => toggleOpt('music');
   $('#bFull').onclick = () => { Snd.init(); toggleFull(); };
   $('#pSay').onclick = () => { Snd.init(); if (App.S && App.S.told) Voice.say(App.S.told, true); };
   syncHud();

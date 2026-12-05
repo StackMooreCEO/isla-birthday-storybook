@@ -73,7 +73,7 @@ Things to do on the pages:
 | 📖 | **Sticker book** of the story being played: friends, badges and birthday parties found. |
 | 💎 | **Treasures** of the story being played: the 20 collectibles, in five rarities. |
 | 👗 | **Dress up:** change the hero's look at any time. ✕, Cancel or tapping outside closes it without changing anything. |
-| 🗣️ 🎵 | Storyteller on/off, music on/off. |
+| 🗣️ 🎵 | Storyteller on/off, music on/off. A switch that is off turns grey with a red line through it; tap it again to turn it back on (the storyteller starts reading, the music starts playing). The same switches, plus 🔔 sounds, are in the top row of the 🏠 menu. |
 
 ## Personalising
 

@@ -168,22 +168,27 @@ const midi = n => 440 * Math.pow(2, (n - 69) / 12);
 const Snd = {
   ctx: null, out: null, mus: null, nbuf: null,
   init() {
-    if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; }
+    if (this.ctx) { this.wake(); return; }
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
     try {
       const c = this.ctx = new AC();
       const comp = c.createDynamicsCompressor(); comp.connect(c.destination);
       this.out = c.createGain(); this.out.gain.value = G.opts.snd ? 0.9 : 0; this.out.connect(comp);
-      this.mus = c.createGain(); this.mus.gain.value = G.opts.music ? 0.55 : 0; this.mus.connect(comp);
+      // music has its own on/off switch (msw); the voice only ever turns the two music levels down and up again, never the switch
+      this.msw = c.createGain(); this.msw.gain.value = G.opts.music ? 1 : 0; this.msw.connect(comp);
+      this.mus = c.createGain(); this.mus.gain.value = 0.55; this.mus.connect(this.msw);
       this.vox = c.createGain(); this.vox.gain.value = 1.3; this.vox.connect(comp);
-      this.song = c.createGain(); this.song.gain.value = G.opts.music ? 0.55 : 0; this.song.connect(comp);
+      this.song = c.createGain(); this.song.gain.value = 0.55; this.song.connect(this.msw);
       const dl = c.createDelay(1); dl.delayTime.value = 0.34; const fb = c.createGain(); fb.gain.value = 0.32;
-      this.mus.connect(dl); dl.connect(fb); fb.connect(dl); const wet = c.createGain(); wet.gain.value = 0.5; dl.connect(wet); wet.connect(comp);
+      this.mus.connect(dl); dl.connect(fb); fb.connect(dl); const wet = c.createGain(); wet.gain.value = 0.5; dl.connect(wet); wet.connect(this.msw);
       const len = c.sampleRate; this.nbuf = c.createBuffer(1, len, c.sampleRate);
       const d = this.nbuf.getChannelData(0); for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
     } catch (e) { this.ctx = null; }
   },
-  apply() { if (!this.ctx) return; this.out.gain.value = G.opts.snd ? 0.9 : 0; this.mus.gain.value = this.song.gain.value = G.opts.music ? 0.55 : 0; },
+  /* wake the sound up again (tablets put it to sleep when the app is left, the screen locks or another app plays) */
+  wake() { const c = this.ctx; if (!c || c.state === 'running') return Promise.resolve(); try { const p = c.resume(); return p && p.then ? p.catch(() => { }) : Promise.resolve(); } catch (e) { return Promise.resolve(); } },
+  sw(node, v) { const p = node.gain; try { p.cancelScheduledValues(0); } catch (e) { } p.value = v; try { p.setValueAtTime(v, this.ctx.currentTime); } catch (e) { } },
+  apply() { if (!this.ctx) return; this.sw(this.out, G.opts.snd ? 0.9 : 0); this.sw(this.msw, G.opts.music ? 1 : 0); },
   tone(f, d = 0.2, o = {}) {
     const c = this.ctx; if (!c) return;
     const t = c.currentTime + (o.at || 0), os = c.createOscillator(), g = c.createGain();
@@ -255,6 +260,7 @@ const Music = {
     }).catch(() => { if (my === this.tok) this.real = false; });
   },
   kick() { if (this.cur && !this.src && !this.real && Snd.ctx) this.song(this.cur); },      // called once sound is unlocked
+  wakeUp() { const S = App.S, m = S && S.def && S.def.music; if (!this.cur && m) this.play(m); else this.kick(); },   // the music button was switched on
   tick() {
     const c = Snd.ctx; if (!c || !this.cur || this.real || !G.opts.music || c.state !== 'running') return;
     const tr = this.tracks[this.cur], spb = 30 / tr.bpm;
@@ -344,7 +350,11 @@ const Voice = {
         }).catch(() => this.tts(s, my, () => next(i + 1)));
       } else this.tts(s, my, () => next(i + 1));
     };
-    next(0);
+    const c = Snd.ctx;
+    if (c && c.state !== 'running') {                        // the sound was asleep: wake it first, or the recorded voice cannot play
+      let went = false; const start = () => { if (!went) { went = true; next(0); } };
+      Snd.wake().then(start); setTimeout(start, 900);
+    } else next(0);
   },
   tts(s, my, cb) {                                           // the device's own voice
     let fired = false; const go = () => { if (!fired) { fired = true; if (my === this.seq) cb(); } };
@@ -357,7 +367,7 @@ const Voice = {
       setTimeout(go, 1500 + s.length * 110);
     } catch (e) { setTimeout(go, 300); }
   },
-  duck(on) { try { if (Snd.ctx && G.opts.music) { Snd.mus.gain.setTargetAtTime(on ? 0.16 : 0.55, Snd.ctx.currentTime, 0.25); Snd.song.gain.setTargetAtTime(on ? 0.14 : 0.55, Snd.ctx.currentTime, 0.25); } } catch (e) { } },
+  duck(on) { try { if (Snd.ctx) { Snd.mus.gain.setTargetAtTime(on ? 0.16 : 0.55, Snd.ctx.currentTime, 0.25); Snd.song.gain.setTargetAtTime(on ? 0.14 : 0.55, Snd.ctx.currentTime, 0.25); } } catch (e) { } },
   stop() {
     this.seq++; if (this.src) { try { this.src.onended = null; this.src.stop(); } catch (e) { } this.src = null; }
     try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) { }

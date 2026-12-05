@@ -196,7 +196,7 @@ Scenes._cake = {
     const cols = ['#ff5fa8', '#ffc93e', '#7fe0ff', '#b784ff', '#8ef0a7', '#ff8f4f'];
     for (let i = 0; i < 10; i++) { const left = i % 2 === 0; B3.add(S, { x: S.w * (left ? rand(0.04, 0.22) : rand(0.78, 0.96)), y: S.h * rand(0.28, 0.72), r: S.u * rand(6.5, 9.5), col: cols[i % cols.length], pat: i === 3 ? 'num' : undefined }); }
     if (!I.tune) {
-      I.tune = true; Music.stop(); const dur = playBirthdayTune(); setTimeout(() => Music.play('party'), dur * 1000 + 500);
+      I.tune = true; Music.stop(); const dur = playBirthdayTune(); setTimeout(() => { if (App.S && App.S.id === '_cake') Music.play('party'); }, dur * 1000 + 500);   // not if the story has already begun
       setTimeout(() => Voice.say('Happy birthday {N}! Tap the candles to blow them out, and make a wish!', true), 400);
       Voice.preload('Hooray! Your birthday wish flew away, into the storybook! Let us go and find it!');
     } else Music.play('party');
@@ -287,10 +287,10 @@ function openMenu() {
   Voice.stop(); syncSlot(); const card = el('div', 'card wide');
   const tog = (k, e, n) => '<button class="mb' + (G.opts[k] ? ' sel' : '') + '" data-t="' + k + '"><i>' + e + '</i>' + n + '</button>';
   card.innerHTML = '<button class="x">✕</button><h2>🏠 ' + NAME + '’s Storybook</h2>' +
-    '<div class="row"><button class="mb" data-a="back"><i>▶️</i>Keep reading</button><button class="mb" data-a="cake"><i>🎂</i>Birthday cake</button></div>' +
+    '<div class="row"><button class="mb" data-a="back"><i>▶️</i>Keep reading</button><button class="mb" data-a="cake"><i>🎂</i>Birthday cake</button>' +
+    tog('read', '🗣️', 'Read to me') + tog('music', '🎵', 'Music') + tog('snd', '🔔', 'Sounds') + '</div>' +      // the sound switches sit at the top, never below the fold
     '<h3>📚 Stories — each one saves by itself and has its own hero, friends, stickers and treasures</h3><div class="slotGrid" id="slots"></div>' +
     '<p class="note">To start a new story, <b>press and hold</b> ➕ on an empty spot. 🗑️ asks twice before it deletes a story.</p>' +
-    '<h3>Sound</h3><div class="row">' + tog('read', '🗣️', 'Read to me') + tog('music', '🎵', 'Music') + tog('snd', '🔔', 'Sounds') + '</div>' +
     '<p style="font-size:clamp(10px,1.6vmin,13px);opacity:.75;margin-top:10px">Music by Kevin MacLeod (incompetech.com), Creative Commons Attribution 4.0 · Voices made with Kokoro</p>';
   const slots = card.querySelector('#slots');
   const drawSlots = () => {
@@ -308,7 +308,7 @@ function openMenu() {
   };
   drawSlots();
   card.querySelector('.x').onclick = closeOverlay;
-  card.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { const k = b.dataset.t; G.opts[k] = !G.opts[k]; b.classList.toggle('sel', G.opts[k]); Snd.apply(); if (!G.opts.read) Voice.stop(); syncHud(); Store.save(); sfx.tap(); });
+  card.querySelectorAll('[data-t]').forEach(b => b.onclick = () => toggleOpt(b.dataset.t));
   card.querySelectorAll('[data-a]').forEach(b => b.onclick = () => {
     const a = b.dataset.a; sfx.tap();
     if (a === 'back') closeOverlay();
@@ -316,7 +316,21 @@ function openMenu() {
   });
   openOverlay(card, closeOverlay);
 }
-function syncHud() { $('#bRead').classList.toggle('off', !G.opts.read); $('#bMusic').classList.toggle('off', !G.opts.music); }
+function syncHud() {
+  for (const [id, k] of [['#bRead', 'read'], ['#bMusic', 'music']]) { const b = $(id); b.classList.toggle('off', !G.opts[k]); b.setAttribute('aria-pressed', G.opts[k] ? 'true' : 'false'); }
+  document.querySelectorAll('[data-t]').forEach(b => b.classList.toggle('sel', !!G.opts[b.dataset.t]));
+}
+/* The sound switches: 🗣️ voice, 🎵 music, 🔔 sounds.  The top-bar buttons and the menu both come through here.
+   Every press answers back, so a child can hear and see which way the switch went. */
+const optAt = {};
+function toggleOpt(k) {
+  const now = performance.now(); if (now - (optAt[k] || 0) < 350) return; optAt[k] = now;     // one press is one switch, even if a tablet reports the tap twice
+  Snd.init(); const on = G.opts[k] = !G.opts[k]; Snd.apply(); syncHud(); Store.save();
+  if (k === 'music') { if (on) { Music.wakeUp(); sfx.good(); } else sfx.puff(); }
+  else if (k === 'snd') { if (on) sfx.good(); }
+  else if (on) { const S = App.S; if (S && S.told && !overlayOpen()) Voice.say(S.told, true); else Voice.say('Okay! I will read the story to you.', true); }
+  else { Voice.stop(); sfx.puff(); }
+}
 
 /* ---------- 5. the sticker book (one per story — the hero's picture shows whose it is) ---------- */
 function whoseCard(card) { const h = card.querySelector('h2'); if (!h || !G.look) return; const c = heroThumb(G.look); c.className = 'who'; h.prepend(c); }
